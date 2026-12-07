@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-07T21:19+01:00",
+ "generato_il": "2026-12-07T22:05+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -20,6 +20,7 @@
    "preferita_a": "18:30"
   }
  ],
+ "margine_centrale_min": 30,
  "giorni": [
   {
    "data": "2026-12-09",
