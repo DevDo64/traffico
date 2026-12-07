@@ -14,6 +14,7 @@
   --text-primary: #191919;
   --text-secondary: #666666;
   --series-1: #257de0;
+  --series-2: #f47230;
   --band: #cce3fd;
   --accent-soft: #eef5fe;
   --good: #0aac23;
@@ -30,6 +31,7 @@
     --text-primary: #efefef;
     --text-secondary: #9c9c9c;
     --series-1: #338ced;
+    --series-2: #e76624;
     --band: #1d3557;
     --accent-soft: #1a2433;
     --seq: #0e3d7e,#0f4a96,#1757ac,#1b64be,#2370cd,#257de0,#338ced,#519ced,#6aabf1,#84b9f3,#9dc8f7,#b6d5f8,#cce3fd;
@@ -76,6 +78,23 @@ th { color: var(--text-secondary); font-weight: 500; }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 10px; }
 .note { font-size: 13px; color: var(--text-secondary); }
 .note li { margin-bottom: 4px; }
+.now { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .now { grid-template-columns: 1fr; } }
+.big { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+.delta { font-size: 13px; color: var(--text-secondary); }
+.inc { font-size: 13px; margin-top: 8px; color: var(--text-secondary); }
+.inc li { margin-bottom: 2px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.metric { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.metric .v { font-size: 22px; font-weight: 650; }
+.metric .k { font-size: 12px; color: var(--text-secondary); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chips button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-1);
+  color: var(--text-secondary); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
+.chips button[aria-pressed="true"] { border-color: var(--series-1); color: var(--text-primary); }
+.leg { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 8px; }
+.leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.leg i.dot { width: 8px; height: 8px; border-radius: 50%; }
 .warn { border-left: 3px solid var(--series-1); padding: 8px 12px; background: var(--accent-soft); border-radius: 6px;
   font-size: 13px; margin-bottom: 16px; }
 </style>
@@ -92,6 +111,10 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
   </div>
 
   <div id="avviso"></div>
+  <div class="card" id="adesso-card" hidden>
+    <h2 id="adesso-titolo">Adesso</h2>
+    <div class="now" id="adesso"></div>
+  </div>
   <div class="days" id="giorni"></div>
 
   <div class="card">
@@ -104,6 +127,11 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <h2>Settimana a colpo d'occhio</h2>
     <div class="heat" id="heat"></div>
     <div class="legend"><span>più scorrevole</span><span class="ramp" id="ramp"></span><span>più trafficato</span></div>
+  </div>
+
+  <div class="card" id="precisione-card">
+    <h2>Previsto vs reale</h2>
+    <div id="precisione"></div>
   </div>
 
   <div class="card">
@@ -147,7 +175,8 @@ function tipPunto(g, p) {
   return `<b>${g.breve}, partenza ${p.slot}</b><br>` +
     `<span class="k">Previsto</span> <b>${fmt(p.previsto)} min</b><br>` +
     `<span class="k">Forchetta</span> ${fmt(p.basso)}–${fmt(p.alto)} min<br>` +
-    `<span class="k">${fonte}</span>`;
+    `<span class="k">${fonte}</span>` +
+    (p.note && p.note.length ? `<br>⚠︎ ${p.note.join(' · ')}` : '');
 }
 
 function intestazione() {
@@ -172,7 +201,11 @@ function schedeGiorni() {
   DATI.giorni.forEach((g, i) => {
     const b = document.createElement('button');
     b.className = 'day'; b.setAttribute('aria-pressed', i === stato.giorno);
-    let h = `<div class="t">${g.etichetta}${g.vacanza_scolastica ? `<span class="tag">${g.vacanza_scolastica}</span>` : ''}</div>`;
+    const tags = [];
+    if (g.vacanza_scolastica) tags.push(g.vacanza_scolastica);
+    if (g.pioggia_max_mm >= 0.5) tags.push(`🌧 pioggia ${g.pioggia_max_mm} mm/h`);
+    for (const e of (g.eventi || [])) tags.push(`📍 ${e.nome} ${e.da}–${e.a}`);
+    let h = `<div class="t">${g.etichetta}${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
     for (const c of g.consigli) {
       const verso = c.direzione === 'andata' ? 'Andata' : 'Ritorno';
       h += `<div class="tip-row">${verso}: parti alle <b>${c.migliore.slot}</b> <span style="white-space:nowrap">(${fmt(c.migliore.previsto)} min)</span>` +
@@ -299,20 +332,115 @@ function infoStato() {
   li.push(`Storico raccolto: <b>${s.rilevamenti}</b> rilevamenti in <b>${s.giorni_raccolti}</b> giorni${s.primo_giorno ? ` (dal ${new Date(s.primo_giorno).toLocaleDateString('it-IT')})` : ''}. Un rilevamento ogni 15 minuti nelle fasce orarie, nei giorni lavorativi.`);
   li.push('Per ogni giorno e orario la previsione unisce la mediana dello storico (stesso giorno della settimana, stesso orario, ultime 10 settimane) con la stima TomTom per quella data. Con 4 giorni di storico sullo stesso orario le due fonti pesano uguale; poi lo storico conta sempre di più.');
   li.push(`Correzione della stima TomTom in base a quanto il percorso si è discostato finora dal traffico tipico: andata ×${f.andata.toFixed(2)}, ritorno ×${f.ritorno.toFixed(2)}.`);
+  const ep = s.effetto_pioggia;
+  li.push(ep.andata.imparato
+    ? `Effetto della pioggia imparato dai tuoi dati (${s.giorni_pioggia} giorni di pioggia): andata +${Math.round((ep.andata.fattore - 1) * 100)}%, ritorno +${Math.round((ep.ritorno.fattore - 1) * 100)}%.`
+    : `Quando è prevista pioggia (Open-Meteo) i tempi aumentano del ${Math.round((ep.andata.fattore - 1) * 100)}%: è un valore di partenza, che verrà sostituito da quello misurato sul tuo percorso dopo qualche giorno di pioggia (finora ${s.giorni_pioggia}).`);
+  li.push('Eventi (partite, scioperi, chiusure) si inseriscono in config.json e alzano la previsione nelle ore indicate. Per oggi, se il traffico misurato adesso è anomalo, le prossime ore vengono corrette e l\'effetto si attenua col passare del tempo.');
   li.push('La forchetta indica la variabilità normale (dal 20° all\'80° percentile). Incidenti, scioperi e chiusure improvvise non sono prevedibili.');
   li.push('Festivi e vacanze scolastiche sono gestiti a parte: nei giorni di vacanza si usa lo storico dei soli giorni di vacanza, se ce n\'è abbastanza.');
   $('stato').innerHTML = li.map(x => `<li>${x}</li>`).join('');
-  let t = '<table><tr><th>Quando</th><th>Direzione</th><th>Durata</th><th>Senza traffico</th></tr>';
-  for (const r of DATI.ultimi) t += `<tr><td>${new Date(r.timestamp).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td>${r.direzione}</td><td>${fmt(+r.durata_min)} min</td><td>${fmt(+r.senza_traffico_min)} min</td></tr>`;
+  let t = '<table><tr><th>Quando</th><th>Direzione</th><th>Durata</th><th>Senza traffico</th><th>Pioggia</th></tr>';
+  for (const r of DATI.ultimi) t += `<tr><td>${new Date(r.timestamp).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td>${r.direzione}</td><td>${fmt(+r.durata_min)} min</td><td>${fmt(+r.senza_traffico_min)} min</td><td>${r.pioggia_mm === '' || r.pioggia_mm == null ? '–' : r.pioggia_mm + ' mm'}</td></tr>`;
   $('ultimi').innerHTML = DATI.ultimi.length ? t + '</table>' : '<p class="note">Ancora nessun rilevamento.</p>';
+}
+
+function cardAdesso() {
+  const a = DATI.adesso;
+  if (!a) return;
+  const card = $('adesso-card'); card.hidden = false;
+  const quando = new Date(a.timestamp);
+  const fresco = a.eta_min <= 30;
+  $('adesso-titolo').textContent = fresco
+    ? `Adesso (rilevato alle ${quando.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })})`
+    : `Ultimo rilevamento: ${quando.toLocaleString('it-IT', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}`;
+  let h = '';
+  for (const d of ['andata', 'ritorno']) {
+    const x = a.direzioni[d]; if (!x) continue;
+    const diff = x.differenza_min;
+    const giudizio = Math.abs(diff) < 3 ? '● nella norma' : diff > 0 ? `▲ ${fmt(diff)} min più del solito` : `▼ ${fmt(-diff)} min meno del solito`;
+    let inc = '';
+    if (x.incidenti === null || x.incidenti === undefined) inc = '<div class="inc">Incidenti: dato non disponibile</div>';
+    else if (!x.incidenti.length) inc = '<div class="inc">Nessun incidente segnalato sul percorso</div>';
+    else inc = '<ul class="inc">' + x.incidenti.slice(0, 5).map(i =>
+      `<li>⚠︎ <b>${i.categoria}</b>${i.descrizione && i.descrizione !== i.categoria ? ' · ' + i.descrizione : ''}` +
+      `${i.ritardo_min ? ` · +${fmt(i.ritardo_min)} min` : ''}${i.lunghezza_km ? ` · ${i.lunghezza_km} km` : ''}` +
+      `${i.da ? ` · ${i.da}${i.a ? ' → ' + i.a : ''}` : ''}</li>`).join('') + '</ul>';
+    h += `<div><div class="panel-title">${nomiDir[d]}</div><div class="big">${fmt(x.durata_min)} min</div>` +
+      `<div class="delta">${giudizio} (di solito ${fmt(x.solito_min)}, senza traffico ${fmt(x.senza_traffico_min)})</div>${inc}</div>`;
+  }
+  if (fresco && a.pioggia_mm >= 0.5) h += `<div class="delta">🌧 Sta piovendo (${a.pioggia_mm} mm)</div>`;
+  $('adesso').innerHTML = h;
+}
+
+let statoConfronto = 0;
+function cardPrecisione() {
+  const P = DATI.precisione;
+  const box = $('precisione');
+  if (!P || !P.giorni) {
+    box.innerHTML = '<p class="note">Qui vedrai quanto ci ha preso la previsione del mattino rispetto ai tempi reali. Servono i primi giorni di raccolta: si riempie da solo.</p>';
+    return;
+  }
+  const tendenza = Math.abs(P.scarto_medio_min) < 1 ? 'nessuna tendenza' : P.scarto_medio_min > 0 ? `sottostima di ${fmt(P.scarto_medio_min)} min` : `sovrastima di ${fmt(-P.scarto_medio_min)} min`;
+  let h = `<div class="metrics">
+    <div class="metric"><div class="v">± ${P.errore_medio_min} min</div><div class="k">errore medio</div></div>
+    <div class="metric"><div class="v">${P.entro_5_min_pct}%</div><div class="k">previsioni entro 5 min</div></div>
+    <div class="metric"><div class="v">${P.nella_forchetta_pct}%</div><div class="k">tempi reali dentro la forchetta</div></div>
+    <div class="metric"><div class="v" style="font-size:16px;padding-top:5px">${tendenza}</div><div class="k">tendenza</div></div>
+  </div><div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni lavorativi · previsione delle 5 del mattino · ${nomiDir[stato.dir]}</div>`;
+  h += '<div class="chips">' + P.confronti.map((c, i) =>
+    `<button aria-pressed="${i === statoConfronto}" data-i="${i}">${c.etichetta} · ±${c.errore_medio_min}′</button>`).join('') + '</div>';
+  h += `<div class="leg"><span><i style="background:${css('--series-1')}"></i>Previsto (con forchetta)</span><span><i class="dot" style="background:${css('--series-2')}"></i>Reale</span></div>`;
+  h += '<div class="panels" id="conf-pannelli"></div>';
+  box.innerHTML = h;
+  box.querySelectorAll('.chips button').forEach(b => b.onclick = () => { statoConfronto = +b.dataset.i; cardPrecisione(); });
+
+  const c = P.confronti[Math.min(statoConfronto, P.confronti.length - 1)];
+  const punti = c.punti.filter(p => p.direzione === stato.dir);
+  const pann = $('conf-pannelli');
+  if (!punti.length) { pann.innerHTML = '<p class="note">Nessun confronto per questa direzione in quel giorno.</p>'; return; }
+  const yMax = Math.ceil(Math.max(...punti.map(p => Math.max(p.alto, p.reale))) / 10) * 10;
+  const yMin = Math.max(0, Math.floor(Math.min(...punti.map(p => Math.min(p.basso, p.reale))) / 10) * 10);
+  for (const f of DATI.fasce) {
+    const da = toMin(f.raccolta_da), a = toMin(f.raccolta_a);
+    const pf = punti.filter(p => toMin(p.slot) >= da && toMin(p.slot) <= a);
+    if (!pf.length) continue;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="panel-title">${f.nome}</div>`;
+    pann.appendChild(wrap);
+    const W = 480, H = 200, m = { l: 34, r: 22, t: 10, b: 26 };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `Previsto e reale, ${f.nome}` }, null);
+    wrap.appendChild(svg);
+    const x = (s) => m.l + (toMin(s) - da) / (a - da) * (W - m.l - m.r);
+    const y = (v) => m.t + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * (H - m.t - m.b);
+    const passo = yMax - yMin > 40 ? 20 : 10;
+    for (let v = yMin; v <= yMax; v += passo) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('--grid') }, svg);
+      el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg).textContent = v;
+    }
+    for (let t = Math.ceil(da / 30) * 30; t <= a; t += 30) {
+      const lab = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+      el('text', { x: x(lab), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = lab;
+    }
+    const banda = pf.map(p => `${x(p.slot)},${y(p.alto)}`).concat(pf.slice().reverse().map(p => `${x(p.slot)},${y(p.basso)}`));
+    el('polygon', { points: banda.join(' '), fill: css('--band'), opacity: 0.8 }, svg);
+    el('polyline', { points: pf.map(p => `${x(p.slot)},${y(p.previsto)}`).join(' '), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    el('polyline', { points: pf.map(p => `${x(p.slot)},${y(p.reale)}`).join(' '), fill: 'none', stroke: css('--series-2'), 'stroke-width': 1.5, opacity: 0.6 }, svg);
+    for (const p of pf) {
+      const dot = el('circle', { cx: x(p.slot), cy: y(p.reale), r: 4, fill: css('--series-2'), stroke: css('--surface-1'), 'stroke-width': 2 }, svg);
+      const hit = el('circle', { cx: x(p.slot), cy: y(p.reale), r: 11, fill: 'transparent' }, svg);
+      hit.addEventListener('mousemove', (ev) => mostraTip(ev, `<b>${c.etichetta}, partenza ${p.slot}</b><br><span class="k">Previsto</span> ${fmt(p.previsto)} min (${fmt(p.basso)}–${fmt(p.alto)})<br><span class="k">Reale</span> <b>${fmt(p.reale)} min</b><br><span class="k">Differenza</span> ${p.reale - p.previsto >= 0 ? '+' : ''}${fmt(p.reale - p.previsto)} min`));
+      hit.addEventListener('mouseleave', nascondiTip);
+    }
+  }
 }
 
 function disegna() {
   document.querySelectorAll('#dir button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === stato.dir));
-  schedeGiorni(); pannelli(); heatmap();
+  schedeGiorni(); pannelli(); heatmap(); cardPrecisione();
 }
 
-intestazione(); infoStato();
+intestazione(); infoStato(); cardAdesso();
 // di pomeriggio mostra subito il ritorno
 if (new Date().getHours() >= 13) stato.dir = 'ritorno';
 disegna();

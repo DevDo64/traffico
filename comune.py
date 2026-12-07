@@ -131,7 +131,7 @@ def coordinate(nome_env: str) -> tuple[float, float]:
     return p["lat"], p["lon"]
 
 
-def percorso(da: tuple, a: tuple, partenza: datetime | None = None) -> dict:
+def percorso(da: tuple, a: tuple, partenza: datetime | None = None, con_punti: bool = False) -> dict:
     """Tempo di percorrenza in auto. Senza 'partenza' usa il traffico di adesso;
     con una partenza futura TomTom stima il traffico tipico di quel giorno e ora."""
     params = {
@@ -146,13 +146,17 @@ def percorso(da: tuple, a: tuple, partenza: datetime | None = None) -> dict:
     luoghi = f"{da[0]},{da[1]}:{a[0]},{a[1]}"
     dati = _get(f"{BASE_URL}/routing/1/calculateRoute/{luoghi}/json", params)
     s = dati["routes"][0]["summary"]
-    return {
+    risultato = {
         "durata_min": round(s["travelTimeInSeconds"] / 60, 1),
         "senza_traffico_min": round(s.get("noTrafficTravelTimeInSeconds", s["travelTimeInSeconds"]) / 60, 1),
         "tipico_min": round(s.get("historicTrafficTravelTimeInSeconds", s["travelTimeInSeconds"]) / 60, 1),
         "ritardo_min": round(s.get("trafficDelayInSeconds", 0) / 60, 1),
         "distanza_km": round(s["lengthInMeters"] / 1000, 1),
     }
+    if con_punti:
+        risultato["_punti"] = [(p["latitude"], p["longitude"])
+                               for leg in dati["routes"][0].get("legs", []) for p in leg.get("points", [])]
+    return risultato
 
 
 def estremi() -> dict:
@@ -160,3 +164,98 @@ def estremi() -> dict:
     p = coordinate("PARTENZA")
     a = coordinate("ARRIVO")
     return {"andata": (p, a), "ritorno": (a, p)}
+
+
+# ---------------------------------------------------------------- Incidenti
+
+CATEGORIE_INCIDENTI = {
+    0: "Disagio", 1: "Incidente", 2: "Nebbia", 3: "Condizioni pericolose", 4: "Pioggia", 5: "Ghiaccio",
+    6: "Coda", 7: "Corsia chiusa", 8: "Strada chiusa", 9: "Lavori in corso", 10: "Vento", 11: "Allagamento",
+    14: "Veicolo in panne",
+}
+
+
+def _distanza_m(a, b) -> float:
+    """Distanza approssimata in metri tra due punti (lat, lon), sufficiente a poche centinaia di metri."""
+    import math
+    dx = (b[1] - a[1]) * 111_320 * math.cos(math.radians((a[0] + b[0]) / 2))
+    dy = (b[0] - a[0]) * 110_540
+    return math.hypot(dx, dy)
+
+
+def incidenti_sul_percorso(punti: list, soglia_m: float = 80) -> list[dict]:
+    """Incidenti TomTom in corso che toccano la strada del percorso."""
+    if len(punti) < 2:
+        return []
+    lats, lons = [p[0] for p in punti], [p[1] for p in punti]
+    margine = 0.005
+    bbox = f"{min(lons) - margine},{min(lats) - margine},{max(lons) + margine},{max(lats) + margine}"
+    campi = "{incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,events{description},from,to,length,delay,roadNumbers}}}"
+    dati = _get(f"{BASE_URL}/traffic/services/5/incidentDetails",
+                {"key": chiave_api(), "bbox": bbox, "fields": campi, "language": "it-IT",
+                 "timeValidityFilter": "present"})
+    campione = punti[::3] if len(punti) > 600 else punti
+    trovati = []
+    for inc in dati.get("incidents", []):
+        g = inc.get("geometry") or {}
+        coord = g.get("coordinates") or []
+        if g.get("type") == "Point":
+            coord = [coord]
+        vicino = any(min(_distanza_m((c[1], c[0]), p) for p in campione) <= soglia_m for c in coord[::max(1, len(coord) // 10)])
+        if not vicino:
+            continue
+        pr = inc.get("properties", {})
+        eventi = pr.get("events") or [{}]
+        trovati.append({
+            "categoria": CATEGORIE_INCIDENTI.get(pr.get("iconCategory"), "Disagio"),
+            "gravita": pr.get("magnitudeOfDelay", 0),
+            "descrizione": eventi[0].get("description", ""),
+            "da": pr.get("from", ""), "a": pr.get("to", ""),
+            "strade": ", ".join(pr.get("roadNumbers") or []),
+            "ritardo_min": round((pr.get("delay") or 0) / 60, 1),
+            "lunghezza_km": round((pr.get("length") or 0) / 1000, 1),
+        })
+    return sorted(trovati, key=lambda x: -x["ritardo_min"])
+
+
+# ---------------------------------------------------------------- Meteo (Open-Meteo, gratuito e senza chiave)
+
+METEO_URL = os.environ.get("OPENMETEO_BASE_URL", "https://api.open-meteo.com").rstrip("/")
+SOGLIA_PIOGGIA_MM = 0.5     # mm/ora oltre cui consideriamo "pioggia"
+
+
+def _coordinate_meteo() -> tuple[float, float]:
+    c = CONFIG.get("meteo_coordinate", [40.85, 14.27])   # centro di Napoli: nessun dato personale
+    return float(c[0]), float(c[1])
+
+
+def pioggia_adesso() -> float | None:
+    try:
+        lat, lon = _coordinate_meteo()
+        r = requests.get(f"{METEO_URL}/v1/forecast", timeout=20, params={
+            "latitude": lat, "longitude": lon, "current": "precipitation", "timezone": CONFIG["fuso_orario"]})
+        r.raise_for_status()
+        return float(r.json()["current"]["precipitation"])
+    except Exception as e:   # il meteo è un di più: se manca, si va avanti
+        print(f"Meteo non disponibile: {e}")
+        return None
+
+
+def pioggia_prevista() -> dict[str, float]:
+    """Pioggia prevista ora per ora per 7 giorni: {'2026-12-09T08:00': mm}."""
+    lat, lon = _coordinate_meteo()
+    r = requests.get(f"{METEO_URL}/v1/forecast", timeout=20, params={
+        "latitude": lat, "longitude": lon, "hourly": "precipitation", "forecast_days": 7,
+        "timezone": CONFIG["fuso_orario"]})
+    r.raise_for_status()
+    h = r.json()["hourly"]
+    return {t: (p or 0.0) for t, p in zip(h["time"], h["precipitation"])}
+
+
+def evento_attivo(g: date, slot: str) -> dict | None:
+    """Eventi inseriti a mano in config.json (partite, scioperi, chiusure...)."""
+    m = hhmm_a_minuti(slot)
+    for e in CONFIG.get("eventi", []):
+        if e.get("data") == g.isoformat() and hhmm_a_minuti(e["da"]) <= m <= hhmm_a_minuti(e["a"]):
+            return e
+    return None

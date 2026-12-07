@@ -1,55 +1,101 @@
 """Rileva il tempo di percorrenza attuale (andata e ritorno) e lo aggiunge allo storico.
+Registra anche la pioggia del momento e gli incidenti in corso sul percorso.
 
 Viene lanciato ogni 15 minuti da GitHub Actions; fuori dalle fasce orarie non fa nulla.
 Uso manuale:  python raccolta.py [--forza]
 """
 import csv
+import json
 import sys
 
-from comune import DATI, DIREZIONI, estremi, festivo, giorno_lavorativo, ora_locale, percorso, slot_piu_vicino, vacanza_scolastica
+from comune import (CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
+                    incidenti_sul_percorso, ora_locale, percorso, pioggia_adesso, slot_piu_vicino,
+                    vacanza_scolastica)
 
 FILE = DATI / "rilevamenti.csv"
+FILE_ADESSO = DATI / "adesso.json"
 CAMPI = ["timestamp", "data", "giorno_settimana", "slot", "direzione", "durata_min",
-         "senza_traffico_min", "tipico_min", "ritardo_min", "distanza_km", "festivo", "vacanza_scolastica"]
+         "senza_traffico_min", "tipico_min", "ritardo_min", "distanza_km", "festivo", "vacanza_scolastica",
+         "pioggia_mm", "evento", "incidenti", "ritardo_incidenti_min"]
+
+
+def leggi_storico() -> list[dict]:
+    if not FILE.exists():
+        return []
+    with FILE.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def assicura_intestazione(righe_esistenti: list[dict]) -> None:
+    """Se il file ha le colonne della versione precedente, lo riscrive con quelle nuove (vuote)."""
+    if not FILE.exists():
+        return
+    with FILE.open(encoding="utf-8") as f:
+        intestazione = next(csv.reader(f), [])
+    if intestazione != CAMPI:
+        with FILE.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=CAMPI, extrasaction="ignore")
+            w.writeheader()
+            w.writerows({k: r.get(k, "") for k in CAMPI} for r in righe_esistenti)
 
 
 def main() -> None:
     forza = "--forza" in sys.argv
     adesso = ora_locale()
+    oggi = adesso.date()
     slot = slot_piu_vicino(adesso)
-    if not forza and (slot is None or not giorno_lavorativo(adesso.date())):
+    if not forza and (slot is None or not giorno_lavorativo(oggi)):
         print(f"{adesso:%a %d/%m %H:%M}: fuori dalle fasce di raccolta, niente da fare.")
         return
     if slot is None:
         slot = f"{adesso:%H:%M}"
 
     DATI.mkdir(exist_ok=True)
-    gia_presenti = set()
-    if FILE.exists():
-        with FILE.open(encoding="utf-8") as f:
-            gia_presenti = {(r["data"], r["slot"], r["direzione"]) for r in csv.DictReader(f)}
+    storico = leggi_storico()
+    assicura_intestazione(storico)
+    gia_presenti = {(r["data"], r["slot"], r["direzione"]) for r in storico}
 
-    righe = []
+    pioggia = pioggia_adesso()
+    evento = evento_attivo(oggi, slot)
     punti = estremi()
+    righe, stato_adesso = [], {"timestamp": adesso.isoformat(timespec="seconds"), "slot": slot,
+                               "pioggia_mm": pioggia, "direzioni": {}}
     for direzione in DIREZIONI:
-        chiave = (adesso.date().isoformat(), slot, direzione)
-        if chiave in gia_presenti and not forza:
+        r = percorso(*punti[direzione], con_punti=True)
+        try:
+            incidenti = incidenti_sul_percorso(r.pop("_punti"))
+        except Exception as e:   # gli incidenti sono un di più: se TomTom non risponde, si va avanti
+            print(f"Incidenti non disponibili: {e}")
+            r.pop("_punti", None)
+            incidenti = None
+        if not CONFIG.get("mostra_strade_incidenti", False) and incidenti:
+            for i in incidenti:   # repository pubblico: niente nomi di strade, salvo scelta esplicita
+                i["da"] = i["a"] = i["strade"] = ""
+        stato_adesso["direzioni"][direzione] = {**r, "incidenti": incidenti}
+
+        if (oggi.isoformat(), slot, direzione) in gia_presenti and not forza:
             continue
-        r = percorso(*punti[direzione])
         righe.append({
             "timestamp": adesso.isoformat(timespec="seconds"),
-            "data": adesso.date().isoformat(),
+            "data": oggi.isoformat(),
             "giorno_settimana": adesso.weekday(),
             "slot": slot,
             "direzione": direzione,
             **r,
-            "festivo": festivo(adesso.date()) or "",
-            "vacanza_scolastica": vacanza_scolastica(adesso.date()) or "",
+            "festivo": festivo(oggi) or "",
+            "vacanza_scolastica": vacanza_scolastica(oggi) or "",
+            "pioggia_mm": "" if pioggia is None else pioggia,
+            "evento": evento["nome"] if evento else "",
+            "incidenti": "" if incidenti is None else len(incidenti),
+            "ritardo_incidenti_min": "" if incidenti is None else round(sum(i["ritardo_min"] for i in incidenti), 1),
         })
-        print(f"{slot} {direzione}: {r['durata_min']} min (senza traffico {r['senza_traffico_min']})")
+        n_inc = "?" if incidenti is None else len(incidenti)
+        print(f"{slot} {direzione}: {r['durata_min']} min (senza traffico {r['senza_traffico_min']}), "
+              f"incidenti {n_inc}, pioggia {pioggia}")
 
+    FILE_ADESSO.write_text(json.dumps(stato_adesso, ensure_ascii=False, indent=1), encoding="utf-8")
     if not righe:
-        print("Slot già rilevato, niente da aggiungere.")
+        print("Slot già rilevato, aggiornato solo lo stato attuale.")
         return
     nuovo = not FILE.exists()
     with FILE.open("a", newline="", encoding="utf-8") as f:

@@ -28,5 +28,8 @@
     {"da": "2026-12-23", "a": "2027-01-06", "nome": "Vacanze di Natale"},
     {"da": "2027-02-08", "a": "2027-02-09", "nome": "Carnevale"},
     {"da": "2027-03-25", "a": "2027-03-30", "nome": "Vacanze di Pasqua"}
-  ]
+  ],
+  "meteo_coordinate": [40.85, 14.27],
+  "mostra_strade_incidenti": false,
+  "eventi": []
 }
