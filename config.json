@@ -1,6 +1,6 @@
 {
-  "nome_partenza": "Punto 1",
-  "nome_arrivo": "Punto 2",
+  "nome_partenza": "Punto1",
+  "nome_arrivo": "Punto2",
   "fuso_orario": "Europe/Rome",
   "giorni_lavorativi": [0, 1, 2, 3, 4],
   "intervallo_minuti": 15,
