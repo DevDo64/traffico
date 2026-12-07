@@ -392,6 +392,7 @@ def main() -> None:
         "partenza": CONFIG["nome_partenza"],
         "arrivo": CONFIG["nome_arrivo"],
         "fasce": CONFIG["fasce"],
+        "margine_centrale_min": CONFIG.get("margine_centrale_min", 30),
         "giorni": out_giorni,
         "festivi_esclusi": esclusi,
         "adesso": stato_attuale(fattori, adesso),

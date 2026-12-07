@@ -5,6 +5,7 @@
   "giorni_lavorativi": [0, 1, 2, 3, 4],
   "intervallo_minuti": 15,
   "giorni_previsione": 5,
+  "margine_centrale_min": 30,
   "fasce": [
     {
       "nome": "Mattina",
