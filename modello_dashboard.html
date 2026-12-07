@@ -264,9 +264,22 @@ function pannelli() {
     const pref = pf.filter(p => toMin(p.slot) >= toMin(f.preferita_da) && toMin(p.slot) <= toMin(f.preferita_a));
     if (pref.length) {
       const best = pref.reduce((b, p) => p.previsto < b.previsto ? p : b);
-      el('circle', { cx: x(best.slot), cy: y(best.previsto), r: 5, fill: css('--series-1'), stroke: css('--surface-1'), 'stroke-width': 2 }, svg);
-      el('text', { x: x(best.slot), y: y(best.previsto) + 18, 'text-anchor': 'middle', style: `fill:${css('--text-primary')};font-weight:600` }, svg)
-        .textContent = `${best.slot} · ${fmt(best.previsto)}′`;
+      const bx = x(best.slot), by = y(best.previsto);
+      // etichetta su un "cartellino" con sfondo pieno, sopra il punto (o sotto se non c'è spazio)
+      const sopra = by - m.t > 34;
+      const g = el('g', {}, svg);
+      const bg = el('rect', { rx: 6, fill: css('--surface-1'), stroke: css('--series-1'), 'stroke-width': 1.5 }, g);
+      const tx = el('text', { x: bx, y: sopra ? by - 16 : by + 25, 'text-anchor': 'middle',
+        style: `fill:${css('--text-primary')};font-weight:600;font-size:12px` }, g);
+      tx.textContent = `Parti alle ${best.slot} · ${fmt(best.previsto)} min`;
+      const bb = tx.getBBox();
+      let dx = 0;   // non uscire dai bordi del grafico
+      if (bb.x - 6 < m.l) dx = m.l - (bb.x - 6);
+      if (bb.x + bb.width + 6 > W - m.r) dx = (W - m.r) - (bb.x + bb.width + 6);
+      tx.setAttribute('x', bx + dx);
+      Object.entries({ x: bb.x - 6 + dx, y: bb.y - 3, width: bb.width + 12, height: bb.height + 6 })
+        .forEach(([k, v]) => bg.setAttribute(k, v));
+      el('circle', { cx: bx, cy: by, r: 5, fill: css('--series-1'), stroke: css('--surface-1'), 'stroke-width': 2 }, svg);
     }
     // hover: crosshair + tooltip
     const cross = el('line', { y1: m.t, y2: H - m.b, stroke: css('--text-secondary'), 'stroke-dasharray': '3 3', opacity: 0 }, svg);
