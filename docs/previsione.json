@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-07T20:43+01:00",
+ "generato_il": "2026-12-07T21:16+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -1526,6 +1526,13 @@
    "eventi": [
     {
      "data": "2026-12-11",
+     "da": "17:30",
+     "a": "19:00",
+     "nome": "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
+     "impatto_percento": 10
+    },
+    {
+     "data": "2026-12-11",
      "da": "18:30",
      "a": "19:00",
      "nome": "Fabio Concato al Palapartenope (sera)",
@@ -1804,58 +1811,62 @@
      },
      {
       "slot": "17:30",
-      "previsto": 25.6,
-      "basso": 20.6,
-      "alto": 30.6,
+      "previsto": 28.2,
+      "basso": 21.5,
+      "alto": 34.9,
       "tomtom": 23.3,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
       "slot": "17:45",
-      "previsto": 25.3,
-      "basso": 20.4,
-      "alto": 30.2,
+      "previsto": 27.8,
+      "basso": 21.2,
+      "alto": 34.4,
       "tomtom": 23.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
       "slot": "18:00",
-      "previsto": 24.9,
-      "basso": 20.0,
-      "alto": 29.7,
+      "previsto": 27.3,
+      "basso": 20.9,
+      "alto": 33.8,
       "tomtom": 22.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
       "slot": "18:15",
-      "previsto": 24.3,
-      "basso": 19.6,
-      "alto": 29.1,
+      "previsto": 26.7,
+      "basso": 20.4,
+      "alto": 33.1,
       "tomtom": 22.1,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
@@ -1870,7 +1881,7 @@
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
@@ -1885,7 +1896,7 @@
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
@@ -1900,7 +1911,7 @@
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      }
     ],
@@ -2175,58 +2186,62 @@
      },
      {
       "slot": "17:30",
-      "previsto": 31.5,
-      "basso": 25.3,
-      "alto": 37.6,
+      "previsto": 34.6,
+      "basso": 26.4,
+      "alto": 42.8,
       "tomtom": 28.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
       "slot": "17:45",
-      "previsto": 31.5,
-      "basso": 25.3,
-      "alto": 37.6,
+      "previsto": 34.6,
+      "basso": 26.4,
+      "alto": 42.8,
       "tomtom": 28.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
       "slot": "18:00",
-      "previsto": 31.0,
-      "basso": 25.0,
-      "alto": 37.1,
+      "previsto": 34.1,
+      "basso": 26.0,
+      "alto": 42.2,
       "tomtom": 28.2,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
       "slot": "18:15",
-      "previsto": 30.4,
-      "basso": 24.4,
-      "alto": 36.3,
+      "previsto": 33.4,
+      "basso": 25.5,
+      "alto": 41.3,
       "tomtom": 27.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
-       "pioggia prevista (0.7 mm)"
+       "pioggia prevista (0.7 mm)",
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
@@ -2241,7 +2256,7 @@
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
@@ -2256,7 +2271,7 @@
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      {
@@ -2271,7 +2286,7 @@
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      }
     ]
@@ -2325,18 +2340,18 @@
       ]
      },
      "peggiore": {
-      "slot": "18:30",
-      "previsto": 32.3,
-      "basso": 24.7,
-      "alto": 40.0,
-      "tomtom": 26.7,
+      "slot": "17:30",
+      "previsto": 34.6,
+      "basso": 26.4,
+      "alto": 42.8,
+      "tomtom": 28.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.7,
       "note": [
        "pioggia prevista (0.7 mm)",
-       "Fabio Concato al Palapartenope (sera)"
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare"
       ]
      },
      "da": "16:00",
@@ -3098,44 +3113,65 @@
    "breve": "Mar 15",
    "vacanza_scolastica": null,
    "pioggia_max_mm": 0.0,
-   "eventi": [],
+   "eventi": [
+    {
+     "data": "2026-12-15",
+     "da": "07:30",
+     "a": "08:00",
+     "nome": "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)",
+     "impatto_percento": 20
+    },
+    {
+     "data": "2026-12-15",
+     "da": "17:30",
+     "a": "18:30",
+     "nome": "Esame avvocato alla Mostra d'Oltremare (uscita)",
+     "impatto_percento": 15
+    }
+   ],
    "direzioni": {
     "andata": [
      {
       "slot": "07:30",
-      "previsto": 25.1,
-      "basso": 21.3,
-      "alto": 28.9,
+      "previsto": 30.1,
+      "basso": 23.1,
+      "alto": 37.1,
       "tomtom": 25.1,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      {
       "slot": "07:45",
-      "previsto": 27.6,
-      "basso": 23.5,
-      "alto": 31.7,
+      "previsto": 33.1,
+      "basso": 25.4,
+      "alto": 40.8,
       "tomtom": 27.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      {
       "slot": "08:00",
-      "previsto": 28.7,
-      "basso": 24.4,
-      "alto": 33.0,
+      "previsto": 34.4,
+      "basso": 26.4,
+      "alto": 42.5,
       "tomtom": 28.7,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      {
       "slot": "08:15",
@@ -3355,63 +3391,73 @@
      },
      {
       "slot": "17:30",
-      "previsto": 23.4,
-      "basso": 19.9,
-      "alto": 26.9,
+      "previsto": 26.9,
+      "basso": 21.1,
+      "alto": 32.7,
       "tomtom": 23.4,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "17:45",
-      "previsto": 23.3,
-      "basso": 19.8,
-      "alto": 26.8,
+      "previsto": 26.8,
+      "basso": 21.0,
+      "alto": 32.6,
       "tomtom": 23.3,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:00",
-      "previsto": 22.9,
-      "basso": 19.5,
-      "alto": 26.3,
+      "previsto": 26.3,
+      "basso": 20.7,
+      "alto": 32.0,
       "tomtom": 22.9,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:15",
-      "previsto": 22.5,
-      "basso": 19.1,
-      "alto": 25.9,
+      "previsto": 25.9,
+      "basso": 20.3,
+      "alto": 31.4,
       "tomtom": 22.5,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:30",
-      "previsto": 22.0,
-      "basso": 18.7,
-      "alto": 25.3,
+      "previsto": 25.3,
+      "basso": 19.9,
+      "alto": 30.7,
       "tomtom": 22.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:45",
@@ -3441,39 +3487,45 @@
     "ritorno": [
      {
       "slot": "07:30",
-      "previsto": 26.4,
-      "basso": 22.4,
-      "alto": 30.4,
+      "previsto": 31.7,
+      "basso": 24.3,
+      "alto": 39.1,
       "tomtom": 26.4,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      {
       "slot": "07:45",
-      "previsto": 28.2,
-      "basso": 24.0,
-      "alto": 32.4,
+      "previsto": 33.8,
+      "basso": 25.9,
+      "alto": 41.7,
       "tomtom": 28.2,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      {
       "slot": "08:00",
-      "previsto": 29.1,
-      "basso": 24.7,
-      "alto": 33.5,
+      "previsto": 34.9,
+      "basso": 26.8,
+      "alto": 43.1,
       "tomtom": 29.1,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      {
       "slot": "08:15",
@@ -3693,63 +3745,73 @@
      },
      {
       "slot": "17:30",
-      "previsto": 29.0,
-      "basso": 24.6,
-      "alto": 33.4,
+      "previsto": 33.3,
+      "basso": 26.2,
+      "alto": 40.5,
       "tomtom": 29.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "17:45",
-      "previsto": 29.0,
-      "basso": 24.6,
-      "alto": 33.4,
+      "previsto": 33.3,
+      "basso": 26.2,
+      "alto": 40.5,
       "tomtom": 29.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:00",
-      "previsto": 28.4,
-      "basso": 24.1,
-      "alto": 32.7,
+      "previsto": 32.7,
+      "basso": 25.6,
+      "alto": 39.7,
       "tomtom": 28.4,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:15",
-      "previsto": 27.6,
-      "basso": 23.5,
-      "alto": 31.7,
+      "previsto": 31.7,
+      "basso": 24.9,
+      "alto": 38.6,
       "tomtom": 27.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:30",
-      "previsto": 26.5,
-      "basso": 22.5,
-      "alto": 30.5,
+      "previsto": 30.5,
+      "basso": 23.9,
+      "alto": 37.0,
       "tomtom": 26.5,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      {
       "slot": "18:45",
@@ -3795,15 +3857,17 @@
      },
      "peggiore": {
       "slot": "08:00",
-      "previsto": 28.7,
-      "basso": 24.4,
-      "alto": 33.0,
+      "previsto": 34.4,
+      "basso": 26.4,
+      "alto": 42.5,
       "tomtom": 28.7,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)"
+      ]
      },
      "da": "08:00",
      "a": "10:00"
@@ -3825,15 +3889,17 @@
      },
      "peggiore": {
       "slot": "17:30",
-      "previsto": 29.0,
-      "basso": 24.6,
-      "alto": 33.4,
+      "previsto": 33.3,
+      "basso": 26.2,
+      "alto": 40.5,
       "tomtom": 29.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": []
+      "note": [
+       "Esame avvocato alla Mostra d'Oltremare (uscita)"
+      ]
      },
      "da": "16:00",
      "a": "18:30"
