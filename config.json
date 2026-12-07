@@ -1,0 +1,32 @@
+{
+  "nome_partenza": "Punto 1",
+  "nome_arrivo": "Punto 2",
+  "fuso_orario": "Europe/Rome",
+  "giorni_lavorativi": [0, 1, 2, 3, 4],
+  "intervallo_minuti": 15,
+  "giorni_previsione": 5,
+  "fasce": [
+    {
+      "nome": "Mattina",
+      "direzione_principale": "andata",
+      "raccolta_da": "07:30",
+      "raccolta_a": "10:30",
+      "preferita_da": "08:00",
+      "preferita_a": "10:00"
+    },
+    {
+      "nome": "Pomeriggio",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "15:30",
+      "raccolta_a": "19:00",
+      "preferita_da": "16:00",
+      "preferita_a": "18:30"
+    }
+  ],
+  "vacanze_scolastiche": [
+    {"da": "2026-12-07", "a": "2026-12-07", "nome": "Ponte dell'Immacolata"},
+    {"da": "2026-12-23", "a": "2027-01-06", "nome": "Vacanze di Natale"},
+    {"da": "2027-02-08", "a": "2027-02-09", "nome": "Carnevale"},
+    {"da": "2027-03-25", "a": "2027-03-30", "nome": "Vacanze di Pasqua"}
+  ]
+}

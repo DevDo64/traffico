@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsione traffico</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e4e4e0;
+  --grid: #ececec;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --series-1: #257de0;
+  --band: #cce3fd;
+  --accent-soft: #eef5fe;
+  --good: #0aac23;
+  --critical: #dc3c3d;
+  --seq: #cce3fd,#b6d5f8,#9dc8f7,#84b9f3,#6aabf1,#519ced,#338ced,#257de0,#2370cd,#1b64be,#1757ac,#0f4a96,#0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --bg: #111111;
+    --surface-1: #191919;
+    --border: #2c2c2c;
+    --grid: #2a2a2a;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --series-1: #338ced;
+    --band: #1d3557;
+    --accent-soft: #1a2433;
+    --seq: #0e3d7e,#0f4a96,#1757ac,#1b64be,#2370cd,#257de0,#338ced,#519ced,#6aabf1,#84b9f3,#9dc8f7,#b6d5f8,#cce3fd;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+.viz-root { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text-primary);
+  background: var(--bg); min-height: 100vh; padding: 24px 16px 48px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 20px 0 16px; }
+.seg { display: inline-flex; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 14px;
+  padding: 7px 14px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--series-1); color: #fff; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.day { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer;
+  text-align: left; font: inherit; color: inherit; }
+.day[aria-pressed="true"] { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1); }
+.day .t { font-weight: 600; }
+.day .tag { display: inline-block; font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border);
+  border-radius: 99px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
+.tip-row { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+.tip-row b { color: var(--text-primary); font-size: 15px; }
+.heat { width: 100%; overflow-x: auto; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.legend .ramp { width: 160px; height: 10px; border-radius: 3px; }
+#tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; z-index: 10; min-width: 150px; }
+#tooltip .k { color: var(--text-secondary); }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
+.panel-title { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-family: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 500; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 10px; }
+.note { font-size: 13px; color: var(--text-secondary); }
+.note li { margin-bottom: 4px; }
+.warn { border-left: 3px solid var(--series-1); padding: 8px 12px; background: var(--accent-soft); border-radius: 6px;
+  font-size: 13px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <h1 id="titolo"></h1>
+  <div class="sub" id="aggiornato"></div>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Direzione" id="dir"></div>
+    <div class="sub">Tempi in minuti, partenza all'orario indicato</div>
+  </div>
+
+  <div id="avviso"></div>
+  <div class="days" id="giorni"></div>
+
+  <div class="card">
+    <h2 id="dettaglio-titolo"></h2>
+    <div class="panels" id="pannelli"></div>
+    <details><summary>Mostra come tabella</summary><div id="tabella"></div></details>
+  </div>
+
+  <div class="card">
+    <h2>Settimana a colpo d'occhio</h2>
+    <div class="heat" id="heat"></div>
+    <div class="legend"><span>più scorrevole</span><span class="ramp" id="ramp"></span><span>più trafficato</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Come è fatta la previsione</h2>
+    <ul class="note" id="stato"></ul>
+    <details><summary>Ultimi rilevamenti reali</summary><div id="ultimi"></div></details>
+  </div>
+</div>
+</div>
+<div id="tooltip"></div>
+
+<script>
+const DATI = __DATI_JSON__;
+
+const $ = (id) => document.getElementById(id);
+const css = (n) => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const NS = 'http://www.w3.org/2000/svg';
+const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const fmt = (v) => v == null ? '–' : (Math.round(v)).toString();
+const nomiDir = { andata: `${DATI.partenza} → ${DATI.arrivo}`, ritorno: `${DATI.arrivo} → ${DATI.partenza}` };
+let stato = { dir: 'andata', giorno: 0 };
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+const tip = $('tooltip');
+function mostraTip(ev, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  const y = ev.clientY + 14 + tip.offsetHeight > window.innerHeight ? ev.clientY - tip.offsetHeight - 10 : ev.clientY + 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const nascondiTip = () => { tip.style.opacity = 0; };
+
+function tipPunto(g, p) {
+  const fonte = p.n === 0 ? 'solo stima TomTom' : `${p.n} giorn${p.n === 1 ? 'o' : 'i'} di storico (peso ${Math.round(p.peso_storico * 100)}%)`;
+  return `<b>${g.breve}, partenza ${p.slot}</b><br>` +
+    `<span class="k">Previsto</span> <b>${fmt(p.previsto)} min</b><br>` +
+    `<span class="k">Forchetta</span> ${fmt(p.basso)}–${fmt(p.alto)} min<br>` +
+    `<span class="k">${fonte}</span>`;
+}
+
+function intestazione() {
+  $('titolo').textContent = `Traffico ${DATI.partenza} ⇄ ${DATI.arrivo}`;
+  const d = new Date(DATI.generato_il);
+  $('aggiornato').textContent = 'Aggiornato ' + d.toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const seg = $('dir');
+  for (const k of ['andata', 'ritorno']) {
+    const b = document.createElement('button');
+    b.textContent = (k === 'andata' ? 'Andata · ' : 'Ritorno · ') + nomiDir[k];
+    b.onclick = () => { stato.dir = k; disegna(); };
+    b.dataset.k = k; seg.appendChild(b);
+  }
+  const avvisi = [];
+  if (DATI.stato.giorni_raccolti < 10) avvisi.push(`Lo storico è ancora giovane (${DATI.stato.giorni_raccolti} giorni raccolti): per ora la previsione si basa soprattutto sulla stima TomTom e diventa più precisa settimana dopo settimana.`);
+  if (DATI.festivi_esclusi.length) avvisi.push('Festivi esclusi: ' + DATI.festivi_esclusi.join(' · '));
+  $('avviso').innerHTML = avvisi.map(a => `<div class="warn">${a}</div>`).join('');
+}
+
+function schedeGiorni() {
+  const box = $('giorni'); box.innerHTML = '';
+  DATI.giorni.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'day'; b.setAttribute('aria-pressed', i === stato.giorno);
+    let h = `<div class="t">${g.etichetta}${g.vacanza_scolastica ? `<span class="tag">${g.vacanza_scolastica}</span>` : ''}</div>`;
+    for (const c of g.consigli) {
+      const verso = c.direzione === 'andata' ? 'Andata' : 'Ritorno';
+      h += `<div class="tip-row">${verso}: parti alle <b>${c.migliore.slot}</b> <span style="white-space:nowrap">(${fmt(c.migliore.previsto)} min)</span>` +
+        (c.peggiore.previsto - c.migliore.previsto >= 3 ? `<br>evita le ${c.peggiore.slot} (${fmt(c.peggiore.previsto)} min)` : '') + `</div>`;
+    }
+    b.innerHTML = h;
+    b.onclick = () => { stato.giorno = i; disegna(); };
+    box.appendChild(b);
+  });
+}
+
+function pannelli() {
+  const g = DATI.giorni[stato.giorno];
+  const punti = g.direzioni[stato.dir];
+  $('dettaglio-titolo').textContent = `${g.etichetta} · ${nomiDir[stato.dir]}`;
+  const box = $('pannelli'); box.innerHTML = '';
+  if (!punti.length) { box.textContent = 'Nessun dato disponibile per questo giorno.'; return; }
+  const tutti = DATI.giorni.flatMap(x => x.direzioni[stato.dir]);
+  const yMax = Math.ceil(Math.max(...tutti.map(p => p.alto)) / 10) * 10;
+  const yMin = Math.max(0, Math.floor(Math.min(...tutti.map(p => p.basso)) / 10) * 10 - 0);
+
+  for (const f of DATI.fasce) {
+    const da = toMin(f.raccolta_da), a = toMin(f.raccolta_a);
+    const pf = punti.filter(p => toMin(p.slot) >= da && toMin(p.slot) <= a);
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="panel-title">${f.nome} · fascia preferita ${f.preferita_da}–${f.preferita_a}</div>`;
+    box.appendChild(wrap);
+    if (!pf.length) continue;
+    const W = 480, H = 230, m = { l: 34, r: 22, t: 10, b: 26 };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img',
+      'aria-label': `Tempo previsto ${f.nome.toLowerCase()}` }, null);
+    wrap.appendChild(svg);
+    const x = (s) => m.l + (toMin(s) - da) / (a - da) * (W - m.l - m.r);
+    const y = (v) => m.t + (1 - (v - yMin) / (yMax - yMin)) * (H - m.t - m.b);
+
+    // fascia preferita
+    el('rect', { x: x(f.preferita_da), y: m.t, width: x(f.preferita_a) - x(f.preferita_da), height: H - m.t - m.b,
+      fill: css('--accent-soft') }, svg);
+    // griglia
+    const passo = yMax - yMin > 40 ? 20 : 10;
+    for (let v = yMin; v <= yMax; v += passo) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('--grid') }, svg);
+      el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg).textContent = v;
+    }
+    for (let t = Math.ceil(da / 30) * 30; t <= a; t += 30) {
+      el('text', { x: x(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`), y: H - 8, 'text-anchor': 'middle' }, svg)
+        .textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+    }
+    // banda
+    const banda = pf.map(p => `${x(p.slot)},${y(p.alto)}`).concat(pf.slice().reverse().map(p => `${x(p.slot)},${y(p.basso)}`));
+    el('polygon', { points: banda.join(' '), fill: css('--band'), opacity: 0.8 }, svg);
+    // linea
+    el('polyline', { points: pf.map(p => `${x(p.slot)},${y(p.previsto)}`).join(' '), fill: 'none',
+      stroke: css('--series-1'), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    // migliore orario nella fascia preferita
+    const pref = pf.filter(p => toMin(p.slot) >= toMin(f.preferita_da) && toMin(p.slot) <= toMin(f.preferita_a));
+    if (pref.length) {
+      const best = pref.reduce((b, p) => p.previsto < b.previsto ? p : b);
+      el('circle', { cx: x(best.slot), cy: y(best.previsto), r: 5, fill: css('--series-1'), stroke: css('--surface-1'), 'stroke-width': 2 }, svg);
+      el('text', { x: x(best.slot), y: y(best.previsto) + 18, 'text-anchor': 'middle', style: `fill:${css('--text-primary')};font-weight:600` }, svg)
+        .textContent = `${best.slot} · ${fmt(best.previsto)}′`;
+    }
+    // hover: crosshair + tooltip
+    const cross = el('line', { y1: m.t, y2: H - m.b, stroke: css('--text-secondary'), 'stroke-dasharray': '3 3', opacity: 0 }, svg);
+    const dot = el('circle', { r: 4, fill: css('--series-1'), stroke: css('--surface-1'), 'stroke-width': 2, opacity: 0 }, svg);
+    const hit = el('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent' }, svg);
+    hit.addEventListener('mousemove', (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) / r.width * W;
+      const p = pf.reduce((b, q) => Math.abs(x(q.slot) - px) < Math.abs(x(b.slot) - px) ? q : b);
+      cross.setAttribute('x1', x(p.slot)); cross.setAttribute('x2', x(p.slot)); cross.setAttribute('opacity', 0.6);
+      dot.setAttribute('cx', x(p.slot)); dot.setAttribute('cy', y(p.previsto)); dot.setAttribute('opacity', 1);
+      mostraTip(ev, tipPunto(g, p));
+    });
+    hit.addEventListener('mouseleave', () => { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); nascondiTip(); });
+  }
+
+  // tabella
+  let t = '<table><tr><th>Partenza</th><th>Previsto</th><th>Forchetta</th><th>Stima TomTom</th><th>Storico</th><th>Giorni storico</th></tr>';
+  for (const p of punti) t += `<tr><td>${p.slot}</td><td>${fmt(p.previsto)}</td><td>${fmt(p.basso)}–${fmt(p.alto)}</td><td>${fmt(p.tomtom)}</td><td>${fmt(p.storico)}</td><td>${p.n}</td></tr>`;
+  $('tabella').innerHTML = t + '</table>';
+}
+
+function heatmap() {
+  const box = $('heat'); box.innerHTML = '';
+  const slots = [...new Set(DATI.giorni.flatMap(g => g.direzioni[stato.dir].map(p => p.slot)))].sort();
+  if (!slots.length) return;
+  const vals = DATI.giorni.flatMap(g => g.direzioni[stato.dir].map(p => p.previsto));
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const ramp = css('--seq').split(',').map(s => s.trim());
+  const colore = (v) => ramp[Math.min(ramp.length - 1, Math.floor((v - lo) / Math.max(1, hi - lo) * ramp.length))];
+  $('ramp').style.background = `linear-gradient(90deg, ${ramp.join(',')})`;
+
+  // spazio tra mattina e pomeriggio
+  const cols = []; let gap = 0;
+  slots.forEach((s, i) => { if (i && toMin(s) - toMin(slots[i - 1]) > 60) gap += 14; cols.push({ s, off: gap }); });
+  const cw = 22, ch = 30, lw = 70, top = 22;
+  const W = lw + cols.length * cw + gap + 4, H = top + DATI.giorni.length * ch + 4;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: Math.max(W, 600), style: 'max-width:100%;min-width:560px', role: 'img',
+    'aria-label': 'Mappa di calore dei tempi previsti per giorno e orario' }, box);
+  cols.forEach((c, i) => {
+    if (c.s.endsWith(':00')) el('text', { x: lw + i * cw + c.off + cw / 2, y: 14, 'text-anchor': 'middle' }, svg).textContent = c.s.replace(':00', '');
+  });
+  DATI.giorni.forEach((g, r) => {
+    const yy = top + r * ch;
+    const lab = el('text', { x: 0, y: yy + ch / 2 + 4, style: r === stato.giorno ? `fill:${css('--text-primary')};font-weight:600` : '' }, svg);
+    lab.textContent = g.breve;
+    const per = Object.fromEntries(g.direzioni[stato.dir].map(p => [p.slot, p]));
+    cols.forEach((c, i) => {
+      const p = per[c.s]; if (!p) return;
+      const rect = el('rect', { x: lw + i * cw + c.off + 1, y: yy + 1, width: cw - 2, height: ch - 2, rx: 3, fill: colore(p.previsto) }, svg);
+      rect.style.cursor = 'pointer';
+      rect.addEventListener('mousemove', (ev) => mostraTip(ev, tipPunto(g, p)));
+      rect.addEventListener('mouseleave', nascondiTip);
+      rect.addEventListener('click', () => { stato.giorno = r; disegna(); });
+    });
+  });
+}
+
+function infoStato() {
+  const s = DATI.stato;
+  const f = s.fattori_correzione;
+  const li = [];
+  li.push(`Storico raccolto: <b>${s.rilevamenti}</b> rilevamenti in <b>${s.giorni_raccolti}</b> giorni${s.primo_giorno ? ` (dal ${new Date(s.primo_giorno).toLocaleDateString('it-IT')})` : ''}. Un rilevamento ogni 15 minuti nelle fasce orarie, nei giorni lavorativi.`);
+  li.push('Per ogni giorno e orario la previsione unisce la mediana dello storico (stesso giorno della settimana, stesso orario, ultime 10 settimane) con la stima TomTom per quella data. Con 4 giorni di storico sullo stesso orario le due fonti pesano uguale; poi lo storico conta sempre di più.');
+  li.push(`Correzione della stima TomTom in base a quanto il percorso si è discostato finora dal traffico tipico: andata ×${f.andata.toFixed(2)}, ritorno ×${f.ritorno.toFixed(2)}.`);
+  li.push('La forchetta indica la variabilità normale (dal 20° all\'80° percentile). Incidenti, scioperi e chiusure improvvise non sono prevedibili.');
+  li.push('Festivi e vacanze scolastiche sono gestiti a parte: nei giorni di vacanza si usa lo storico dei soli giorni di vacanza, se ce n\'è abbastanza.');
+  $('stato').innerHTML = li.map(x => `<li>${x}</li>`).join('');
+  let t = '<table><tr><th>Quando</th><th>Direzione</th><th>Durata</th><th>Senza traffico</th></tr>';
+  for (const r of DATI.ultimi) t += `<tr><td>${new Date(r.timestamp).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td>${r.direzione}</td><td>${fmt(+r.durata_min)} min</td><td>${fmt(+r.senza_traffico_min)} min</td></tr>`;
+  $('ultimi').innerHTML = DATI.ultimi.length ? t + '</table>' : '<p class="note">Ancora nessun rilevamento.</p>';
+}
+
+function disegna() {
+  document.querySelectorAll('#dir button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === stato.dir));
+  schedeGiorni(); pannelli(); heatmap();
+}
+
+intestazione(); infoStato();
+// di pomeriggio mostra subito il ritorno
+if (new Date().getHours() >= 13) stato.dir = 'ritorno';
+disegna();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', disegna);
+</script>
+</body>
+</html>
