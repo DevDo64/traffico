@@ -33,15 +33,24 @@
   "mostra_strade_incidenti": false,
   "eventi": [
     {"data": "2026-12-08", "da": "18:00", "a": "19:00", "nome": "Napoli-Club Brugge (Champions, ore 21, Maradona)", "impatto_percento": 15},
+    {"data": "2026-12-11", "da": "17:30", "a": "19:00", "nome": "Vesuvio Tattoo Festival alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2026-12-11", "da": "18:30", "a": "19:00", "nome": "Fabio Concato al Palapartenope (sera)", "impatto_percento": 10},
-    {"data": "2026-12-16", "da": "16:30", "a": "19:00", "nome": "Napoli-Fiorentina (Coppa Italia, Maradona, orario da confermare)", "impatto_percento": 20},
+    {"data": "2026-12-15", "da": "07:30", "a": "08:00", "nome": "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)", "impatto_percento": 20},
+    {"data": "2026-12-15", "da": "17:30", "a": "18:30", "nome": "Esame avvocato alla Mostra d'Oltremare (uscita)", "impatto_percento": 15},
+    {"data": "2026-12-16", "da": "07:30", "a": "08:00", "nome": "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)", "impatto_percento": 20},
+    {"data": "2026-12-16", "da": "17:30", "a": "18:30", "nome": "Esame avvocato alla Mostra d'Oltremare (uscita)", "impatto_percento": 15},
+    {"data": "2026-12-16", "da": "18:00", "a": "19:00", "nome": "Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)", "impatto_percento": 20},
     {"data": "2026-12-23", "da": "18:30", "a": "19:00", "nome": "Irama al Palapartenope (ore 21)", "impatto_percento": 10},
+    {"data": "2026-12-28", "da": "18:30", "a": "19:00", "nome": "Rosario Miraggio al Palapartenope (ore 21)", "impatto_percento": 10},
+    {"data": "2027-01-07", "da": "18:00", "a": "19:00", "nome": "Napoli-Cagliari (Serie A, ore 20:45, Maradona)", "impatto_percento": 15},
     {"data": "2027-01-18", "da": "09:00", "a": "10:30", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-18", "da": "17:30", "a": "19:00", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-19", "da": "09:00", "a": "10:30", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-19", "da": "17:30", "a": "19:00", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-20", "da": "09:00", "a": "10:30", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-20", "da": "17:30", "a": "19:00", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
+    {"data": "2027-01-25", "da": "09:00", "a": "10:30", "nome": "Meet Italian Brands alla Mostra d'Oltremare", "impatto_percento": 10},
+    {"data": "2027-01-26", "da": "09:00", "a": "10:30", "nome": "Meet Italian Brands alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-27", "da": "18:00", "a": "19:00", "nome": "Napoli-Viking (Champions, ore 21, Maradona)", "impatto_percento": 15}
   ]
 }
