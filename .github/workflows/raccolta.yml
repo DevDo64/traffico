@@ -1,0 +1,43 @@
+name: Raccolta traffico
+
+on:
+  schedule:
+    # ogni 15 minuti, lun-ven, 5:00-18:59 UTC (copre le fasce orarie italiane sia con l'ora solare che legale)
+    - cron: "*/15 5-18 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati-traffico
+  cancel-in-progress: false
+
+jobs:
+  raccolta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Rileva il traffico attuale
+        env:
+          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+          PARTENZA: ${{ secrets.PARTENZA }}
+          ARRIVO: ${{ secrets.ARRIVO }}
+        run: python raccolta.py
+      - name: Aggiorna la dashboard
+        run: python previsione.py
+      - name: Salva i dati
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet && exit 0
+          git commit -m "Rilevamento $(TZ=Europe/Rome date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push
