@@ -1,0 +1,166 @@
+{
+ "aggiornato_il": "2026-12-07T23:28+01:00",
+ "notti": [
+  {
+   "dal": "2026-12-09",
+   "al": "2026-12-10",
+   "voci": [
+    {
+     "luogo": "Galleria Solfatara est",
+     "orario": null,
+     "chiusure": [
+      "tratto Arco Felice/Pozzuoli - Agnano verso Autostrade",
+      "ingressi Arco Felice e Via Campana verso Autostrade"
+     ]
+    },
+    {
+     "luogo": "Galleria Solfatara ovest",
+     "orario": null,
+     "chiusure": [
+      "tratto Agnano - Cuma verso Pozzuoli",
+      "ingresso Agnano verso Pozzuoli",
+      "svincolo Italia '90 in entrambe le direzioni"
+     ]
+    },
+    {
+     "luogo": "Sottopasso Viale Ruffo",
+     "orario": "24:00–06:00",
+     "chiusure": [
+      "tratto Capodichino Aeroporto - Doganella verso Pozzuoli",
+      "ingresso Capodichino/Aeroporto verso Pozzuoli"
+     ]
+    },
+    {
+     "luogo": "Svincolo Doganella",
+     "orario": null,
+     "chiusure": [
+      "uscita Doganella verso Autostrade",
+      "ingresso Doganella verso Autostrade"
+     ]
+    },
+    {
+     "luogo": "Svincolo Capodimonte",
+     "orario": null,
+     "chiusure": [
+      "uscita Capodimonte verso Pozzuoli"
+     ]
+    },
+    {
+     "luogo": "Svincolo Capodimonte",
+     "orario": null,
+     "chiusure": [
+      "ingresso Capodimonte verso Autostrade",
+      "uscita Capodimonte verso Autostrade"
+     ]
+    }
+   ]
+  },
+  {
+   "dal": "2026-12-10",
+   "al": "2026-12-11",
+   "voci": [
+    {
+     "luogo": "Galleria Solfatara est",
+     "orario": null,
+     "chiusure": [
+      "tratto Arco Felice/Pozzuoli - Agnano verso Autostrade",
+      "ingressi Arco Felice e Via Campana verso Autostrade"
+     ]
+    },
+    {
+     "luogo": "Galleria Solfatara ovest",
+     "orario": null,
+     "chiusure": [
+      "tratto Agnano - Cuma verso Pozzuoli",
+      "ingresso Agnano verso Pozzuoli",
+      "svincolo Italia '90 in entrambe le direzioni"
+     ]
+    },
+    {
+     "luogo": "Svincolo Capodichino",
+     "orario": "24:00–06:00",
+     "chiusure": [
+      "ingresso Capodichino verso Pozzuoli"
+     ]
+    },
+    {
+     "luogo": "Svincolo Secondigliano",
+     "orario": null,
+     "chiusure": [
+      "uscita Secondigliano verso Pozzuoli"
+     ]
+    },
+    {
+     "luogo": "Svincolo Doganella",
+     "orario": null,
+     "chiusure": [
+      "uscita Doganella verso Autostrade",
+      "ingresso Doganella verso Autostrade"
+     ]
+    },
+    {
+     "luogo": "Svincolo Camaldoli",
+     "orario": null,
+     "chiusure": [
+      "uscita Camaldoli verso Pozzuoli",
+      "ingresso Camaldoli verso Pozzuoli"
+     ]
+    },
+    {
+     "luogo": "Svincolo Capodimonte",
+     "orario": null,
+     "chiusure": [
+      "ingresso Capodimonte verso Autostrade",
+      "uscita Capodimonte verso Autostrade"
+     ]
+    }
+   ]
+  },
+  {
+   "dal": "2026-12-11",
+   "al": "2026-12-12",
+   "voci": [
+    {
+     "luogo": "Galleria Solfatara est",
+     "orario": null,
+     "chiusure": [
+      "tratto Arco Felice/Pozzuoli - Agnano verso Autostrade",
+      "ingressi Arco Felice e Via Campana verso Autostrade"
+     ]
+    },
+    {
+     "luogo": "Galleria Solfatara ovest",
+     "orario": null,
+     "chiusure": [
+      "tratto Agnano - Cuma verso Pozzuoli",
+      "ingresso Agnano verso Pozzuoli",
+      "svincolo Italia '90 in entrambe le direzioni"
+     ]
+    },
+    {
+     "luogo": "Sottopasso Viale Ruffo",
+     "orario": null,
+     "chiusure": [
+      "tratto Capodichino Aeroporto - Secondigliano verso Pozzuoli"
+     ]
+    },
+    {
+     "luogo": "Svincolo Doganella",
+     "orario": "23:00–06:00",
+     "chiusure": [
+      "uscita Doganella verso Autostrade",
+      "ingresso Doganella verso Autostrade"
+     ]
+    },
+    {
+     "luogo": "Svincolo Capodimonte",
+     "orario": null,
+     "chiusure": [
+      "ingresso Capodimonte verso Autostrade",
+      "uscita Capodimonte verso Autostrade"
+     ]
+    }
+   ]
+  }
+ ]
+}
