@@ -29,6 +29,10 @@
     {"da": "2027-02-08", "a": "2027-02-09", "nome": "Carnevale"},
     {"da": "2027-03-25", "a": "2027-03-30", "nome": "Vacanze di Pasqua"}
   ],
+  "periodi_shopping": [
+    {"da": "2026-12-09", "a": "2026-12-24", "nome": "Shopping di Natale", "fasce": ["Pomeriggio"]},
+    {"da": "2027-01-05", "a": "2027-01-16", "nome": "Primi giorni di saldi (data Campania da confermare)", "fasce": ["Pomeriggio"]}
+  ],
   "meteo_coordinate": [40.85, 14.27],
   "mostra_strade_incidenti": false,
   "eventi": [

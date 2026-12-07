@@ -2,8 +2,16 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Previsione traffico</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#257de0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Traffico">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Traffico</title>
 <style>
 .viz-root {
   color-scheme: light;
@@ -95,6 +103,26 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .leg { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 8px; }
 .leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
 .leg i.dot { width: 8px; height: 8px; border-radius: 50%; }
+.hero { background: var(--series-1); color: #fff; border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; }
+.hero .k { font-size: 13px; opacity: .9; }
+.hero .ora { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 2px 0; }
+.hero .min { font-size: 17px; font-weight: 600; }
+.hero .det { font-size: 14px; opacity: .92; margin-top: 4px; }
+.hero .sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.35); font-size: 14px; }
+.hero .tag { display: inline-block; font-size: 12px; background: rgba(255,255,255,.2); border-radius: 99px; padding: 2px 8px; margin: 6px 4px 0 0; }
+svg rect[fill="transparent"], svg circle[fill="transparent"] { touch-action: pan-y; }
+@media (max-width: 640px) {
+  .viz-root { padding: max(14px, env(safe-area-inset-top)) 12px max(28px, env(safe-area-inset-bottom)); font-size: 14px; }
+  h1 { font-size: 20px; }
+  .bar { margin: 10px 0 12px; }
+  .bar > .sub:last-child { display: none; }
+  .days { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -12px 16px; padding: 0 12px 6px; }
+  .day { min-width: 78%; scroll-snap-align: start; }
+  .card { padding: 14px; border-radius: 12px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .big { font-size: 26px; }
+  .hero .ora { font-size: 40px; }
+}
 .warn { border-left: 3px solid var(--series-1); padding: 8px 12px; background: var(--accent-soft); border-radius: 6px;
   font-size: 13px; margin-bottom: 16px; }
 </style>
@@ -110,6 +138,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <div class="sub">Tempi in minuti, partenza all'orario indicato</div>
   </div>
 
+  <div id="hero"></div>
   <div id="avviso"></div>
   <div class="card" id="adesso-card" hidden>
     <h2 id="adesso-titolo">Adesso</h2>
@@ -175,6 +204,10 @@ function mostraTip(ev, html) {
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
 const nascondiTip = () => { tip.style.opacity = 0; };
+// mouse e dito: il riquadro compare passando col mouse o toccando, e sparisce toccando altrove
+function onPunta(e, fn) { e.addEventListener('pointermove', fn); e.addEventListener('pointerdown', fn); }
+function onEsci(e, fn) { e.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') fn(ev); }); }
+document.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('svg')) nascondiTip(); });
 
 function tipPunto(g, p) {
   const fonte = p.n === 0 ? 'solo stima TomTom' : `${p.n} giorn${p.n === 1 ? 'o' : 'i'} di storico (peso ${Math.round(p.peso_storico * 100)}%)`;
@@ -285,7 +318,7 @@ function pannelli() {
     const cross = el('line', { y1: m.t, y2: H - m.b, stroke: css('--text-secondary'), 'stroke-dasharray': '3 3', opacity: 0 }, svg);
     const dot = el('circle', { r: 4, fill: css('--series-1'), stroke: css('--surface-1'), 'stroke-width': 2, opacity: 0 }, svg);
     const hit = el('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent' }, svg);
-    hit.addEventListener('mousemove', (ev) => {
+    onPunta(hit, (ev) => {
       const r = svg.getBoundingClientRect();
       const px = (ev.clientX - r.left) / r.width * W;
       const p = pf.reduce((b, q) => Math.abs(x(q.slot) - px) < Math.abs(x(b.slot) - px) ? q : b);
@@ -293,7 +326,7 @@ function pannelli() {
       dot.setAttribute('cx', x(p.slot)); dot.setAttribute('cy', y(p.previsto)); dot.setAttribute('opacity', 1);
       mostraTip(ev, tipPunto(g, p));
     });
-    hit.addEventListener('mouseleave', () => { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); nascondiTip(); });
+    onEsci(hit, () => { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); nascondiTip(); });
   }
 
   // tabella
@@ -331,8 +364,8 @@ function heatmap() {
       const p = per[c.s]; if (!p) return;
       const rect = el('rect', { x: lw + i * cw + c.off + 1, y: yy + 1, width: cw - 2, height: ch - 2, rx: 3, fill: colore(p.previsto) }, svg);
       rect.style.cursor = 'pointer';
-      rect.addEventListener('mousemove', (ev) => mostraTip(ev, tipPunto(g, p)));
-      rect.addEventListener('mouseleave', nascondiTip);
+      onPunta(rect, (ev) => mostraTip(ev, tipPunto(g, p)));
+      onEsci(rect, nascondiTip);
       rect.addEventListener('click', () => { stato.giorno = r; disegna(); });
     });
   });
@@ -345,11 +378,13 @@ function infoStato() {
   li.push(`Storico raccolto: <b>${s.rilevamenti}</b> rilevamenti in <b>${s.giorni_raccolti}</b> giorni${s.primo_giorno ? ` (dal ${new Date(s.primo_giorno).toLocaleDateString('it-IT')})` : ''}. Un rilevamento ogni 15 minuti nelle fasce orarie, nei giorni lavorativi.`);
   li.push('Per ogni giorno e orario la previsione unisce la mediana dello storico (stesso giorno della settimana, stesso orario, ultime 10 settimane) con la stima TomTom per quella data. Con 4 giorni di storico sullo stesso orario le due fonti pesano uguale; poi lo storico conta sempre di più.');
   li.push(`Correzione della stima TomTom in base a quanto il percorso si è discostato finora dal traffico tipico: andata ×${f.andata.toFixed(2)}, ritorno ×${f.ritorno.toFixed(2)}.`);
-  const ep = s.effetto_pioggia;
-  li.push(ep.andata.imparato
-    ? `Effetto della pioggia imparato dai tuoi dati (${s.giorni_pioggia} giorni di pioggia): andata +${Math.round((ep.andata.fattore - 1) * 100)}%, ritorno +${Math.round((ep.ritorno.fattore - 1) * 100)}%.`
-    : `Quando è prevista pioggia (Open-Meteo) i tempi aumentano del ${Math.round((ep.andata.fattore - 1) * 100)}%: è un valore di partenza, che verrà sostituito da quello misurato sul tuo percorso dopo qualche giorno di pioggia (finora ${s.giorni_pioggia}).`);
-  li.push('Eventi (partite, scioperi, chiusure) si inseriscono in config.json e alzano la previsione nelle ore indicate. Per oggi, se il traffico misurato adesso è anomalo, le prossime ore vengono corrette e l\'effetto si attenua col passare del tempo.');
+  const righe = (s.effetti || []).map(e => {
+    const valore = e.aumento_pct !== undefined ? `+${e.aumento_pct}%` : `×${e.coefficiente.toFixed(2)} sull'impatto indicato`;
+    const stato = e.imparato ? `<b>misurato</b> sul tuo percorso (${e.giorni} giorni)` : `valore di partenza (finora ${e.giorni} giorni osservati)`;
+    return `<tr><td>${e.nome}</td><td>${valore}</td><td style="text-align:left">${stato}</td></tr>`;
+  }).join('');
+  li.push(`Variabili locali che Google Maps e Waze non considerano. Ognuna parte da un valore prudente e, quando si è verificata abbastanza volte, l'app usa l'effetto misurato sul tuo tragitto:<table style="margin-top:6px"><tr><th>Variabile</th><th>Effetto</th><th style="text-align:left">Fonte</th></tr>${righe}</table>`);
+  li.push('Gli eventi (partite, concorsi, fiere, concerti, scioperi) vengono aggiornati ogni mese in automatico. Per oggi, se il traffico misurato adesso è anomalo, le prossime ore vengono corrette e l\'effetto si attenua col passare del tempo.');
   li.push('La forchetta indica la variabilità normale (dal 20° all\'80° percentile). Incidenti, scioperi e chiusure improvvise non sono prevedibili.');
   li.push('Festivi e vacanze scolastiche sono gestiti a parte: nei giorni di vacanza si usa lo storico dei soli giorni di vacanza, se ce n\'è abbastanza.');
   $('stato').innerHTML = li.map(x => `<li>${x}</li>`).join('');
@@ -400,10 +435,13 @@ function cardPrecisione() {
     <div class="metric"><div class="v">${P.entro_5_min_pct}%</div><div class="k">previsioni entro 5 min</div></div>
     <div class="metric"><div class="v">${P.nella_forchetta_pct}%</div><div class="k">tempi reali dentro la forchetta</div></div>
     <div class="metric"><div class="v" style="font-size:16px;padding-top:5px">${tendenza}</div><div class="k">tendenza</div></div>
-  </div><div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni lavorativi · previsione delle 5 del mattino · mattina andata, pomeriggio ritorno</div>`;
+  </div>${confrontoTomTom(P.confronto_tomtom)}<div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni lavorativi · previsione delle 5 del mattino · mattina andata, pomeriggio ritorno</div>`;
   h += '<div class="chips">' + P.confronti.map((c, i) =>
     `<button aria-pressed="${i === statoConfronto}" data-i="${i}">${c.etichetta} · ±${c.errore_medio_min}′</button>`).join('') + '</div>';
-  h += `<div class="leg"><span><i style="background:${css('--series-1')}"></i>Previsto (con forchetta)</span><span><i class="dot" style="background:${css('--series-2')}"></i>Reale</span></div>`;
+  const haTT = P.confronti.some(c => c.punti.some(p => p.tomtom));
+  h += `<div class="leg"><span><i style="background:${css('--series-1')}"></i>Previsto da questa app (con forchetta)</span>` +
+    (haTT ? `<span><i style="background:repeating-linear-gradient(90deg,${css('--text-secondary')} 0 4px,transparent 4px 7px)"></i>TomTom da solo</span>` : '') +
+    `<span><i class="dot" style="background:${css('--series-2')}"></i>Reale</span></div>`;
   h += '<div class="panels" id="conf-pannelli"></div>';
   box.innerHTML = h;
   box.querySelectorAll('.chips button').forEach(b => b.onclick = () => { statoConfronto = +b.dataset.i; cardPrecisione(); });
@@ -412,8 +450,8 @@ function cardPrecisione() {
   const punti = c.punti.filter(p => p.direzione === fasciaDi(p.slot).direzione_principale);
   const pann = $('conf-pannelli');
   if (!punti.length) { pann.innerHTML = '<p class="note">Nessun confronto per questa direzione in quel giorno.</p>'; return; }
-  const yMax = Math.ceil(Math.max(...punti.map(p => Math.max(p.alto, p.reale))) / 10) * 10;
-  const yMin = Math.max(0, Math.floor(Math.min(...punti.map(p => Math.min(p.basso, p.reale))) / 10) * 10);
+  const yMax = Math.ceil(Math.max(...punti.map(p => Math.max(p.alto, p.reale, p.tomtom || 0))) / 10) * 10;
+  const yMin = Math.max(0, Math.floor(Math.min(...punti.map(p => Math.min(p.basso, p.reale, p.tomtom || 999))) / 10) * 10);
   for (const f of DATI.fasce) {
     const da = toMin(f.raccolta_da), a = toMin(f.raccolta_a);
     const pf = punti.filter(p => toMin(p.slot) >= da && toMin(p.slot) <= a);
@@ -437,23 +475,67 @@ function cardPrecisione() {
     }
     const banda = pf.map(p => `${x(p.slot)},${y(p.alto)}`).concat(pf.slice().reverse().map(p => `${x(p.slot)},${y(p.basso)}`));
     el('polygon', { points: banda.join(' '), fill: css('--band'), opacity: 0.8 }, svg);
+    const ptt = pf.filter(p => p.tomtom);
+    if (ptt.length > 1) el('polyline', { points: ptt.map(p => `${x(p.slot)},${y(p.tomtom)}`).join(' '), fill: 'none',
+      stroke: css('--text-secondary'), 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
     el('polyline', { points: pf.map(p => `${x(p.slot)},${y(p.previsto)}`).join(' '), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
     el('polyline', { points: pf.map(p => `${x(p.slot)},${y(p.reale)}`).join(' '), fill: 'none', stroke: css('--series-2'), 'stroke-width': 1.5, opacity: 0.6 }, svg);
     for (const p of pf) {
       const dot = el('circle', { cx: x(p.slot), cy: y(p.reale), r: 4, fill: css('--series-2'), stroke: css('--surface-1'), 'stroke-width': 2 }, svg);
       const hit = el('circle', { cx: x(p.slot), cy: y(p.reale), r: 11, fill: 'transparent' }, svg);
-      hit.addEventListener('mousemove', (ev) => mostraTip(ev, `<b>${c.etichetta}, partenza ${p.slot}</b><br><span class="k">Previsto</span> ${fmt(p.previsto)} min (${fmt(p.basso)}–${fmt(p.alto)})<br><span class="k">Reale</span> <b>${fmt(p.reale)} min</b><br><span class="k">Differenza</span> ${p.reale - p.previsto >= 0 ? '+' : ''}${fmt(p.reale - p.previsto)} min`));
-      hit.addEventListener('mouseleave', nascondiTip);
+      onPunta(hit, (ev) => mostraTip(ev, `<b>${c.etichetta}, partenza ${p.slot}</b><br><span class="k">Previsto</span> ${fmt(p.previsto)} min (${fmt(p.basso)}–${fmt(p.alto)})<br><span class="k">Reale</span> <b>${fmt(p.reale)} min</b><br><span class="k">Differenza</span> ${p.reale - p.previsto >= 0 ? '+' : ''}${fmt(p.reale - p.previsto)} min` + (p.tomtom ? `<br><span class="k">TomTom da solo</span> ${fmt(p.tomtom)} min` : '')));
+      onEsci(hit, nascondiTip);
     }
   }
+}
+
+function confrontoTomTom(t) {
+  if (!t) return '<div class="sub" style="margin:-4px 0 12px">Il confronto con TomTom da solo comparirà dopo qualche giorno di raccolta.</div>';
+  const meglio = t.miglioramento_pct > 0;
+  return `<div class="warn" style="margin-bottom:14px">${meglio ? '✔︎' : '●'} <b>${meglio ? `${t.miglioramento_pct}% più precisa di TomTom da solo` : 'Per ora non più precisa di TomTom da solo'}</b>: ` +
+    `errore medio ${t.errore_nostro_min} min contro ${t.errore_tomtom_min} min. In ${t.nostra_piu_vicina_pct}% dei casi questa app è andata più vicina al tempo reale (${t.giorni} giorni).</div>`;
+}
+
+function hero() {
+  const ora = new Date();
+  const iso = (d) => d.toLocaleDateString('sv-SE');
+  const oggi = iso(ora), domani = iso(new Date(ora.getTime() + 864e5));
+  const adesso = ora.getHours() * 60 + ora.getMinutes();
+  const scelte = [];
+  for (const g of DATI.giorni) {
+    for (const f of DATI.fasce) {
+      if (g.data < oggi) continue;
+      let pf = puntiFascia(g, f).filter(p => toMin(p.slot) >= toMin(f.preferita_da) && toMin(p.slot) <= toMin(f.preferita_a));
+      if (g.data === oggi) pf = pf.filter(p => toMin(p.slot) >= adesso);
+      if (!pf.length) continue;
+      scelte.push({ g, f, migliore: pf.reduce((b, p) => p.previsto < b.previsto ? p : b), peggiore: pf.reduce((b, p) => p.previsto > b.previsto ? p : b) });
+    }
+  }
+  if (!scelte.length) { $('hero').innerHTML = ''; return; }
+  const s = scelte[0];
+  const quando = s.g.data === oggi ? 'Oggi' : s.g.data === domani ? 'Domani' : s.g.etichetta;
+  const d = s.f.direzione_principale;
+  const tags = [...new Set(s.migliore.note || [])].map(n => `<span class="tag">${n}</span>`).join('');
+  let h = `<div class="k">${quando} · ${verso(d)} ${nomiDir[d]}</div>
+    <div class="ora">Parti alle ${s.migliore.slot}</div>
+    <div class="min">${fmt(s.migliore.previsto)} min di viaggio</div>
+    <div class="det">di solito tra ${fmt(s.migliore.basso)} e ${fmt(s.migliore.alto)} min` +
+    (s.peggiore.previsto - s.migliore.previsto >= 3 ? ` · evita le ${s.peggiore.slot} (${fmt(s.peggiore.previsto)} min)` : '') + `</div>${tags}`;
+  const dopo = scelte[1];
+  if (dopo) {
+    const q2 = dopo.g === s.g ? (dopo.f.nome === 'Pomeriggio' ? 'nel pomeriggio' : dopo.f.nome.toLowerCase())
+      : dopo.g.data === domani ? 'domani' : dopo.g.etichetta;
+    h += `<div class="sec">Poi, ${q2}: ${verso(dopo.f.direzione_principale).toLowerCase()} alle <b>${dopo.migliore.slot}</b> (${fmt(dopo.migliore.previsto)} min)</div>`;
+  }
+  $('hero').innerHTML = `<div class="hero">${h}</div>`;
 }
 
 function disegna() {
   schedeGiorni(); pannelli(); heatmap(); cardPrecisione();
 }
 
-intestazione(); infoStato(); cardAdesso();
-// di pomeriggio mostra subito il ritorno
+intestazione(); infoStato(); cardAdesso(); hero();
+setInterval(hero, 60000);   // l'orario consigliato si aggiorna da solo col passare del tempo
 disegna();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', disegna);
 </script>

@@ -17,6 +17,7 @@ import statistics
 import sys
 from datetime import date, datetime, timedelta
 
+import contesto
 from comune import (CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
                     festivo, giorno_lavorativo, hhmm_a_minuti, ora_locale, percorso, pioggia_prevista,
                     slot_di_raccolta, vacanza_scolastica)
@@ -27,13 +28,11 @@ FILE_ARCHIVIO = DATI / "archivio_previsioni.csv"
 FILE_METEO = DATI / "meteo_previsto.json"
 FILE_ADESSO = DATI / "adesso.json"
 CAMPI_TOMTOM = ["data", "slot", "direzione", "tomtom_min", "scaricato_il"]
-CAMPI_ARCHIVIO = ["creata_il", "data", "slot", "direzione", "previsto", "basso", "alto"]
+CAMPI_ARCHIVIO = ["creata_il", "data", "slot", "direzione", "previsto", "basso", "alto", "tomtom"]
 GIORNI_IT = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
 MESI_IT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
 SETTIMANE_STORICO = 10        # si usano solo le ultime N settimane
 PESO_MEZZO = 4                # con 4 giorni di storico sullo stesso orario, storico e TomTom pesano uguale
-EFFETTO_PIOGGIA_INIZIALE = 1.10   # ipotesi di partenza (+10%) finché non ci sono abbastanza giorni di pioggia
-MIN_RILEVAMENTI_PIOGGIA = 8
 ATTENUAZIONE_MIN = 60         # dopo 60 minuti l'anomalia di adesso conta circa un terzo
 GIORNI_PRECISIONE = 15
 
@@ -124,12 +123,8 @@ def percentile(valori, p):
     return v[i] if i + 1 >= len(v) else v[i] + (v[i + 1] - v[i]) * (k - i)
 
 
-def piove(r) -> bool:
-    return (num(r.get("pioggia_mm"), 0.0) or 0.0) >= SOGLIA_PIOGGIA_MM
-
-
-def normale(r) -> bool:
-    return not piove(r) and not r.get("evento")
+piove = contesto.piove
+normale = contesto.normale
 
 
 def fattore_correzione(storico, direzione):
@@ -139,17 +134,6 @@ def fattore_correzione(storico, direzione):
     if len(rapporti) < 10:
         return 1.0
     return min(1.5, max(0.7, statistics.median(rapporti)))
-
-
-def effetto_pioggia(storico, direzione):
-    """Quanto rallenta la pioggia su questo percorso: rapporto tra giorni piovosi e asciutti."""
-    def rapporti(filtro):
-        return [num(r["durata_min"]) / num(r["tipico_min"]) for r in storico
-                if r["direzione"] == direzione and filtro(r) and not r.get("evento") and num(r["tipico_min"], 0) > 0]
-    bagnati, asciutti = rapporti(piove), rapporti(lambda r: not piove(r))
-    if len(bagnati) < MIN_RILEVAMENTI_PIOGGIA or len(asciutti) < 20:
-        return EFFETTO_PIOGGIA_INIZIALE, False
-    return round(min(1.6, max(1.0, statistics.median(bagnati) / statistics.median(asciutti))), 3), True
 
 
 def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fattori):
@@ -166,6 +150,7 @@ def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fatto
     n = len({r["data"] for r in simili})
 
     t = tomtom.get((giorno.isoformat(), slot, direzione))
+    t_puro = round(float(t), 1) if t else None          # TomTom da solo, per il confronto
     t_corr = round(float(t) * fattori[direzione], 1) if t else None
     storico_med = round(statistics.median(valori), 1) if valori else None
 
@@ -185,7 +170,7 @@ def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fatto
     else:   # poco storico: forchetta prudente
         sotto = sopra = max(3.0, previsto * 0.15)
     return {"slot": slot, "previsto": previsto, "sotto": sotto, "sopra": sopra,
-            "tomtom": t_corr, "storico": storico_med, "n": n, "peso_storico": round(peso, 2)}
+            "tomtom": t_corr, "tomtom_puro": t_puro, "storico": storico_med, "n": n, "peso_storico": round(peso, 2)}
 
 
 def correzione_adesso(adesso: datetime, base_oggi: dict) -> dict:
@@ -210,12 +195,19 @@ def finalizza(g, base, direzione, meteo_prev, effetti, nowcast, adesso):
     mm = pioggia_alle(meteo_prev, g, p["slot"])
     fattore = 1.0
     if mm >= SOGLIA_PIOGGIA_MM:
-        fattore *= effetti[direzione][0]
+        fattore *= 1 + effetti["pioggia"]["aumento"]
         note.append(f"pioggia prevista ({mm:.1f} mm)")
     ev = evento_attivo(g, p["slot"])
     if ev:
-        fattore *= 1 + ev.get("impatto_percento", 20) / 100
+        fattore *= 1 + contesto.impatto_evento(ev, effetti)
         note.append(ev["nome"])
+    if contesto.rientro(g):
+        fattore *= 1 + effetti["rientro"]["aumento"]
+        note.append("rientro dopo festivi o vacanze")
+    sh = contesto.shopping(g, p["slot"])
+    if sh:
+        fattore *= 1 + effetti["shopping"]["aumento"]
+        note.append(sh)
     nc = nowcast.get(direzione)
     if nc and g == adesso.date():
         dt = hhmm_a_minuti(p["slot"]) - nc["minuti"]
@@ -231,7 +223,8 @@ def finalizza(g, base, direzione, meteo_prev, effetti, nowcast, adesso):
         "previsto": round(previsto, 1),
         "basso": round(max(1.0, previsto - p["sotto"] * fattore - allarga), 1),
         "alto": round(previsto + p["sopra"] * fattore + allarga, 1),
-        "tomtom": p["tomtom"], "storico": p["storico"], "n": p["n"], "peso_storico": p["peso_storico"],
+        "tomtom": p["tomtom"], "tomtom_puro": p["tomtom_puro"], "storico": p["storico"], "n": p["n"],
+        "peso_storico": p["peso_storico"],
         "pioggia_mm": round(mm, 1),
         "note": note,
     }
@@ -261,6 +254,11 @@ def archivia(giorno_out, adesso):
     esistenti = leggi_csv(FILE_ARCHIVIO)
     if any(r["data"] == giorno_out["data"] for r in esistenti):
         return
+    if esistenti and list(esistenti[0].keys()) != CAMPI_ARCHIVIO:   # file della versione precedente
+        with FILE_ARCHIVIO.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=CAMPI_ARCHIVIO)
+            w.writeheader()
+            w.writerows({k: r.get(k, "") for k in CAMPI_ARCHIVIO} for r in esistenti)
     nuovo = not FILE_ARCHIVIO.exists()
     with FILE_ARCHIVIO.open("a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=CAMPI_ARCHIVIO)
@@ -270,7 +268,7 @@ def archivia(giorno_out, adesso):
             for p in giorno_out["direzioni"][d]:
                 w.writerow({"creata_il": adesso.isoformat(timespec="minutes"), "data": giorno_out["data"],
                             "slot": p["slot"], "direzione": d, "previsto": p["previsto"],
-                            "basso": p["basso"], "alto": p["alto"]})
+                            "basso": p["basso"], "alto": p["alto"], "tomtom": p.get("tomtom_puro") or ""})
     print("Previsione di oggi archiviata per il controllo di precisione.")
 
 
@@ -287,13 +285,23 @@ def precisione(rilevamenti, adesso):
             continue
         per_giorno.setdefault(r["data"], []).append({
             "slot": r["slot"], "direzione": r["direzione"], "previsto": num(r["previsto"]),
-            "basso": num(r["basso"]), "alto": num(r["alto"]), "reale": reale})
+            "basso": num(r["basso"]), "alto": num(r["alto"]), "reale": reale, "tomtom": num(r.get("tomtom"))})
     date_ok = sorted(per_giorno)[-GIORNI_PRECISIONE:]
     tutti = [x for d in date_ok for x in per_giorno[d]]
     if not tutti:
         return {"giorni": 0, "confronti": []}
     errori = [abs(x["reale"] - x["previsto"]) for x in tutti]
+    con_tt = [x for x in tutti if x["tomtom"]]
+    confronto_tt = None
+    if len(con_tt) >= 20:
+        nostro = statistics.mean(abs(x["reale"] - x["previsto"]) for x in con_tt)
+        solo_tt = statistics.mean(abs(x["reale"] - x["tomtom"]) for x in con_tt)
+        confronto_tt = {"errore_nostro_min": round(nostro, 1), "errore_tomtom_min": round(solo_tt, 1),
+                        "miglioramento_pct": round(100 * (solo_tt - nostro) / solo_tt) if solo_tt else 0,
+                        "nostra_piu_vicina_pct": round(100 * sum(abs(x["reale"] - x["previsto"]) < abs(x["reale"] - x["tomtom"]) for x in con_tt) / len(con_tt)),
+                        "giorni": len({d for d in date_ok if any(x["tomtom"] for x in per_giorno[d])})}
     return {
+        "confronto_tomtom": confronto_tt,
         "giorni": len(date_ok),
         "errore_medio_min": round(statistics.mean(errori), 1),
         "nella_forchetta_pct": round(100 * sum(x["basso"] <= x["reale"] <= x["alto"] for x in tutti) / len(tutti)),
@@ -336,7 +344,7 @@ def main() -> None:
     storico = [r for r in tutti if r["data"] >= limite and not r["festivo"]]
     tomtom = {(r["data"], r["slot"], r["direzione"]): r["tomtom_min"] for r in leggi_csv(FILE_TOMTOM)}
     fattori = {d: fattore_correzione(storico, d) for d in DIREZIONI}
-    effetti = {d: effetto_pioggia(storico, d) for d in DIREZIONI}
+    effetti = contesto.impara(storico)
     meteo_prev = meteo()
 
     basi = {}
@@ -393,7 +401,12 @@ def main() -> None:
             "giorni_raccolti": len({r["data"] for r in tutti}),
             "primo_giorno": min((r["data"] for r in tutti), default=None),
             "fattori_correzione": fattori,
-            "effetto_pioggia": {d: {"fattore": e[0], "imparato": e[1]} for d, e in effetti.items()},
+            "effetti": [
+                {"nome": "Pioggia", **effetti["pioggia"], "aumento_pct": round(effetti["pioggia"]["aumento"] * 100)},
+                {"nome": "Rientro dopo feste e vacanze", **effetti["rientro"], "aumento_pct": round(effetti["rientro"]["aumento"] * 100)},
+                {"nome": "Periodi di shopping (pomeriggio)", **effetti["shopping"], "aumento_pct": round(effetti["shopping"]["aumento"] * 100)},
+            ] + [{"nome": contesto.NOMI_CATEGORIE.get(c, c), "coefficiente": v["coefficiente"], "imparato": v["imparato"],
+                  "giorni": v["giorni"]} for c, v in sorted(effetti["eventi"].items())],
             "giorni_pioggia": len({r["data"] for r in tutti if piove(r)}),
         },
         "ultimi": [{k: r.get(k, "") for k in ("timestamp", "slot", "direzione", "durata_min", "senza_traffico_min", "pioggia_mm")}

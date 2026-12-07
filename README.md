@@ -59,6 +59,23 @@ Da lì in poi tutto è automatico.
 La sezione **Previsto vs reale** confronta ogni giorno la previsione delle 5 del mattino con i tempi misurati
 e mostra l'errore medio degli ultimi 15 giorni lavorativi.
 
+## Sul cellulare
+Apri la dashboard dal telefono e aggiungila alla schermata Home: si apre a schermo intero come un'app,
+con l'icona "Traffico".
+- **iPhone (Safari)**: tasto Condividi → "Aggiungi alla schermata Home".
+- **Android (Chrome)**: menu ⋮ → "Aggiungi a schermata Home" (o "Installa app").
+
+In cima trovi subito la prossima partenza consigliata (si aggiorna da sola col passare delle ore);
+toccando i grafici compaiono i dettagli di ogni orario.
+
+## Altre variabili locali
+- **Rientro dopo festivi, ponti e vacanze scolastiche** (+8% di partenza, poi misurato).
+- **Periodi di shopping** (`periodi_shopping` in `config.json`, solo pomeriggio, +5% di partenza, poi misurato).
+- **Eventi per categoria**: per partite, concorsi, fiere, concerti, scioperi e chiusure l'app impara
+  quanto pesano davvero rispetto all'impatto scritto in `config.json` (dopo 2 giorni con quel tipo di evento).
+- **Confronto con TomTom da solo** nella sezione "Previsto vs reale": mostra se e quanto questa app
+  è più precisa della stima "di serie" (simile a quella dei navigatori).
+
 ## Cosa aspettarsi
 - **Prima settimana**: la previsione è quella di TomTom, già utile.
 - **Dalla 2ª–4ª settimana**: lo storico reale del tuo percorso pesa sempre di più e la stima TomTom viene corretta
