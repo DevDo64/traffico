@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Leggi le chiusure della Tangenziale
+        run: python chiusure.py
       - name: Scarica le stime TomTom e calcola la previsione
         env:
           TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}

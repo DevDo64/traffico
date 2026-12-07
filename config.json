@@ -36,6 +36,7 @@
   ],
   "meteo_coordinate": [40.85, 14.27],
   "mostra_strade_incidenti": false,
+  "tangenziale_percorso": [],
   "eventi": [
     {"data": "2026-12-08", "da": "18:00", "a": "19:00", "nome": "Napoli-Club Brugge (Champions, ore 21, Maradona)", "impatto_percento": 15},
     {"data": "2026-12-11", "da": "17:30", "a": "19:00", "nome": "Vesuvio Tattoo Festival alla Mostra d'Oltremare", "impatto_percento": 10},

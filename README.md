@@ -68,6 +68,13 @@ con l'icona "Traffico".
 In cima trovi subito la prossima partenza consigliata (si aggiorna da sola col passare delle ore);
 toccando i grafici compaiono i dettagli di ogni orario.
 
+## Chiusure della Tangenziale
+Ogni mattina l'app legge gli avvisi settimanali su tangenzialedinapoli.it e mostra le chiusure notturne
+nella scheda "Chiusure notturne Tangenziale" e sulla scheda del giorno (🚧).
+Per vedere solo quelle che ti riguardano, elenca in `config.json` gli svincoli/gallerie del tuo tragitto, es.
+`"tangenziale_percorso": ["SvincoloA", "SvincoloB"]` (lista vuota = tutte).
+Le chiusure sono notturne (23–6), fuori dalle fasce della previsione: sono solo informative.
+
 ## Altre variabili locali
 - **Rientro dopo festivi, ponti e vacanze scolastiche** (+8% di partenza, poi misurato).
 - **Periodi di shopping** (`periodi_shopping` in `config.json`, solo pomeriggio, +5% di partenza, poi misurato).

@@ -17,6 +17,7 @@ import statistics
 import sys
 from datetime import date, datetime, timedelta
 
+import chiusure
 import contesto
 from comune import (CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
                     festivo, giorno_lavorativo, hhmm_a_minuti, ora_locale, percorso, pioggia_prevista,
@@ -395,6 +396,7 @@ def main() -> None:
         "margine_centrale_min": CONFIG.get("margine_centrale_min", 30),
         "giorni": out_giorni,
         "festivi_esclusi": esclusi,
+        "chiusure_tangenziale": chiusure.leggi(),
         "adesso": stato_attuale(fattori, adesso),
         "precisione": precisione(tutti, adesso),
         "stato": {

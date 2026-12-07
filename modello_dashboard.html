@@ -146,6 +146,11 @@ svg rect[fill="transparent"], svg circle[fill="transparent"] { touch-action: pan
   </div>
   <div class="days" id="giorni"></div>
 
+  <div class="card" id="chiusure-card" hidden>
+    <h2>Chiusure notturne Tangenziale</h2>
+    <div id="chiusure"></div>
+  </div>
+
   <div class="card">
     <h2 id="dettaglio-titolo"></h2>
     <div class="panels" id="pannelli"></div>
@@ -250,6 +255,7 @@ function schedeGiorni() {
     if (g.vacanza_scolastica) tags.push(g.vacanza_scolastica);
     if (g.pioggia_max_mm >= 0.5) tags.push(`🌧 pioggia ${g.pioggia_max_mm} mm/h`);
     for (const e of (g.eventi || [])) tags.push(`📍 ${e.nome} ${e.da}–${e.a}`);
+    if (notteDopo(g.data)) tags.push(`🚧 Tangenziale: chiusure stanotte`);
     let h = `<div class="t">${g.etichetta}${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
     for (const f of DATI.fasce) {
       const centro = minimo(puntiCentrali(g, f)), bordo = minimo(puntiPreferiti(g, f));
@@ -388,6 +394,21 @@ function heatmap() {
       rect.addEventListener('click', () => { stato.giorno = r; disegna(); });
     });
   });
+}
+
+function notteDopo(data) {
+  return (DATI.chiusure_tangenziale || []).find(n => n.dal === data && n.voci.some(v => v.sul_percorso));
+}
+
+function cardChiusure() {
+  const notti = (DATI.chiusure_tangenziale || []).map(n => ({ ...n, voci: n.voci.filter(v => v.sul_percorso) }))
+    .filter(n => n.voci.length);
+  if (!notti.length) return;
+  const giorno = d => new Date(d + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+  $('chiusure').innerHTML = notti.map(n => `<div class="tip-row" style="margin-bottom:10px"><b>Notte tra ${giorno(n.dal)} e ${giorno(n.al)}</b>` +
+    n.voci.map(v => `<br>${v.luogo ? `${v.luogo} ` : ''}${v.orario ? `<span class="sub">${v.orario}</span>` : ''}` +
+      `<br><span class="sub">${v.chiusure.join(' · ')}</span>`).join('') + '</div>').join('');
+  $('chiusure-card').hidden = false;
 }
 
 function infoStato() {
@@ -557,7 +578,7 @@ function disegna() {
   schedeGiorni(); pannelli(); heatmap(); cardPrecisione();
 }
 
-intestazione(); infoStato(); cardAdesso(); hero();
+intestazione(); infoStato(); cardAdesso(); cardChiusure(); hero();
 setInterval(hero, 60000);   // l'orario consigliato si aggiorna da solo col passare del tempo
 disegna();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', disegna);
