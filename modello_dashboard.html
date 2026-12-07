@@ -63,9 +63,9 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .heat { width: 100%; overflow-x: auto; }
 .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 .legend .ramp { width: 160px; height: 10px; border-radius: 3px; }
-#tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+#tooltip { position: fixed; pointer-events: none; background: var(--surface-1, #fff); color: var(--text-primary, #191919);
   border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35;
-  box-shadow: 0 4px 16px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; z-index: 10; min-width: 150px; }
+  box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; transition: opacity .08s; z-index: 10; min-width: 150px; }
 #tooltip .k { color: var(--text-secondary); }
 .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
@@ -140,8 +140,8 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <details><summary>Ultimi rilevamenti reali</summary><div id="ultimi"></div></details>
   </div>
 </div>
+<div id="tooltip" role="tooltip"></div>
 </div>
-<div id="tooltip"></div>
 
 <script>
 const DATI = __DATI_JSON__;
