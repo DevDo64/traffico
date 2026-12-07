@@ -31,6 +31,7 @@ jobs:
           TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
           PARTENZA: ${{ secrets.PARTENZA }}
           ARRIVO: ${{ secrets.ARRIVO }}
+          TANGENZIALE_PERCORSO: ${{ secrets.TANGENZIALE_PERCORSO }}
         run: python previsione.py --scarica
       - name: Salva i dati
         run: |

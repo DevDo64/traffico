@@ -4,6 +4,7 @@ Salva in data/chiusure_tangenziale.json le notti con chiusure (da oggi in poi).
 Se il sito non risponde o cambia formato, tiene il file precedente e non blocca il resto.
 """
 import json
+import os
 import re
 import sys
 from datetime import date, datetime
@@ -12,7 +13,7 @@ from urllib.parse import urljoin
 
 import requests
 
-from comune import CONFIG, DATI, ora_locale
+from comune import DATI, ora_locale
 
 SITO = "https://www.tangenzialedinapoli.it"
 PAGINA_VIABILITA = SITO + "/viabilit%C3%A0"
@@ -140,7 +141,8 @@ def analizza(righe: list[str], oggi: date) -> list[dict]:
 
 
 def sul_percorso(voce: dict) -> bool:
-    nomi = [s.lower() for s in CONFIG.get("tangenziale_percorso", [])]
+    # dal secret TANGENZIALE_PERCORSO (es. "SvincoloA, SvincoloB"): il repository è pubblico
+    nomi = [s.strip().lower() for s in os.environ.get("TANGENZIALE_PERCORSO", "").split(",") if s.strip()]
     if not nomi:
         return True
     testo = (voce["luogo"] + " " + " ".join(voce["chiusure"])).lower()
@@ -180,9 +182,8 @@ def leggi() -> list[dict]:
     oggi = ora_locale().date().isoformat()
     notti = [n for n in dati.get("notti", []) if n["al"] > oggi]
     for n in notti:
-        for v in n["voci"]:
-            v["sul_percorso"] = sul_percorso(v)
-    return notti
+        n["voci"] = [dict(v, sul_percorso=True) for v in n["voci"] if sul_percorso(v)]
+    return [n for n in notti if n["voci"]]
 
 
 if __name__ == "__main__":

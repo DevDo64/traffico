@@ -27,10 +27,10 @@ l'orario di partenza migliore. Tutto gira gratis su GitHub, anche a computer spe
 | Nome | Valore |
 |---|---|
 | `TOMTOM_API_KEY` | la chiave TomTom |
-| `PARTENZA` | `Via Roma 1, Città` |
+| `PARTENZA` | l'indirizzo di partenza, con numero civico (es. `Via Roma 1, Città`) |
 | `ARRIVO` | l'indirizzo preciso di arrivo, con numero civico (es. `Via Verdi 10, Città`) |
 
-Se la strada è lunga: senza civico TomTom sceglie un punto qualsiasi.
+Se la strada è lunga, senza civico TomTom sceglie un punto qualsiasi.
 In alternativa puoi mettere le coordinate prese da Google Maps (tasto destro sul punto), es. `41.9028,12.4964`.
 
 ### 4. Dashboard
@@ -71,8 +71,9 @@ toccando i grafici compaiono i dettagli di ogni orario.
 ## Chiusure della Tangenziale
 Ogni mattina l'app legge gli avvisi settimanali su tangenzialedinapoli.it e mostra le chiusure notturne
 nella scheda "Chiusure notturne Tangenziale" e sulla scheda del giorno (🚧).
-Per vedere solo quelle che ti riguardano, elenca in `config.json` gli svincoli/gallerie del tuo tragitto, es.
-`"tangenziale_percorso": ["SvincoloA", "SvincoloB"]` (lista vuota = tutte).
+Per vedere solo quelle che ti riguardano, crea il secret `TANGENZIALE_PERCORSO` con gli svincoli/gallerie
+del tuo tragitto separati da virgola, es. `SvincoloA, SvincoloB, SvincoloC` (senza secret = tutte).
+Il repository è pubblico: non scrivere il percorso nei file.
 Le chiusure sono notturne (23–6), fuori dalle fasce della previsione: sono solo informative.
 
 ## Altre variabili locali

@@ -31,6 +31,8 @@ jobs:
           ARRIVO: ${{ secrets.ARRIVO }}
         run: python raccolta.py
       - name: Aggiorna la dashboard
+        env:
+          TANGENZIALE_PERCORSO: ${{ secrets.TANGENZIALE_PERCORSO }}
         run: python previsione.py
       - name: Salva i dati
         run: |
