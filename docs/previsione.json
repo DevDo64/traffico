@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-08T06:15+01:00",
+ "generato_il": "2026-12-08T06:59+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -1914,7 +1914,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -1927,7 +1927,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -1940,7 +1940,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -1953,7 +1953,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -1966,7 +1966,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -1979,7 +1979,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -1992,7 +1992,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2005,7 +2005,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2018,7 +2018,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2031,7 +2031,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2044,7 +2044,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2145,151 +2145,142 @@
      },
      {
       "slot": "17:00",
-      "previsto": 27.3,
-      "basso": 21.3,
-      "alto": 33.2,
+      "previsto": 24.8,
+      "basso": 20.5,
+      "alto": 29.1,
       "tomtom": 23.6,
       "tomtom_puro": 23.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "17:15",
-      "previsto": 27.3,
-      "basso": 21.3,
-      "alto": 33.2,
+      "previsto": 24.8,
+      "basso": 20.5,
+      "alto": 29.1,
       "tomtom": 23.6,
       "tomtom_puro": 23.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "17:30",
-      "previsto": 29.6,
-      "basso": 22.0,
-      "alto": 37.2,
+      "previsto": 26.9,
+      "basso": 21.1,
+      "alto": 32.8,
       "tomtom": 23.3,
       "tomtom_puro": 23.3,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "17:45",
-      "previsto": 29.2,
-      "basso": 21.7,
-      "alto": 36.7,
+      "previsto": 26.6,
+      "basso": 20.8,
+      "alto": 32.3,
       "tomtom": 23.0,
       "tomtom_puro": 23.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:00",
-      "previsto": 28.7,
-      "basso": 21.3,
-      "alto": 36.1,
+      "previsto": 26.1,
+      "basso": 20.4,
+      "alto": 31.8,
       "tomtom": 22.6,
       "tomtom_puro": 22.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:15",
-      "previsto": 28.1,
-      "basso": 20.9,
-      "alto": 35.3,
+      "previsto": 25.5,
+      "basso": 20.0,
+      "alto": 31.1,
       "tomtom": 22.1,
       "tomtom_puro": 22.1,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:30",
-      "previsto": 27.4,
-      "basso": 20.4,
-      "alto": 34.5,
+      "previsto": 24.9,
+      "basso": 19.5,
+      "alto": 30.4,
       "tomtom": 21.6,
       "tomtom_puro": 21.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:45",
-      "previsto": 26.7,
-      "basso": 19.8,
-      "alto": 33.5,
+      "previsto": 24.3,
+      "basso": 19.0,
+      "alto": 29.5,
       "tomtom": 21.0,
       "tomtom_puro": 21.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "19:00",
-      "previsto": 26.0,
-      "basso": 19.4,
-      "alto": 32.7,
+      "previsto": 23.7,
+      "basso": 18.5,
+      "alto": 28.8,
       "tomtom": 20.5,
       "tomtom_puro": 20.5,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
@@ -2332,7 +2323,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2345,7 +2336,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2358,7 +2349,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2371,7 +2362,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2384,7 +2375,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2397,7 +2388,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2410,7 +2401,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2423,7 +2414,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2436,7 +2427,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2449,7 +2440,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2462,7 +2453,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      {
@@ -2563,22 +2554,68 @@
      },
      {
       "slot": "17:00",
-      "previsto": 31.9,
-      "basso": 25.0,
-      "alto": 38.8,
+      "previsto": 29.0,
+      "basso": 23.9,
+      "alto": 34.0,
       "tomtom": 27.6,
       "tomtom_puro": 27.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "17:15",
+      "previsto": 29.6,
+      "basso": 24.5,
+      "alto": 34.8,
+      "tomtom": 28.2,
+      "tomtom_puro": 28.2,
+      "storico": null,
+      "n": 0,
+      "peso_storico": 0.0,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Shopping di Natale"
+      ]
+     },
+     {
+      "slot": "17:30",
+      "previsto": 33.0,
+      "basso": 25.9,
+      "alto": 40.2,
+      "tomtom": 28.6,
+      "tomtom_puro": 28.6,
+      "storico": null,
+      "n": 0,
+      "peso_storico": 0.0,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
+       "Shopping di Natale"
+      ]
+     },
+     {
+      "slot": "17:45",
+      "previsto": 33.0,
+      "basso": 25.9,
+      "alto": 40.2,
+      "tomtom": 28.6,
+      "tomtom_puro": 28.6,
+      "storico": null,
+      "n": 0,
+      "peso_storico": 0.0,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
+       "Shopping di Natale"
+      ]
+     },
+     {
+      "slot": "18:00",
       "previsto": 32.6,
       "basso": 25.5,
       "alto": 39.6,
@@ -2587,127 +2624,72 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
-       "Shopping di Natale"
-      ]
-     },
-     {
-      "slot": "17:30",
-      "previsto": 36.3,
-      "basso": 27.0,
-      "alto": 45.7,
-      "tomtom": 28.6,
-      "tomtom_puro": 28.6,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
-      "note": [
-       "pioggia prevista (0.6 mm)",
-       "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
-       "Shopping di Natale"
-      ]
-     },
-     {
-      "slot": "17:45",
-      "previsto": 36.3,
-      "basso": 27.0,
-      "alto": 45.7,
-      "tomtom": 28.6,
-      "tomtom_puro": 28.6,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
-      "note": [
-       "pioggia prevista (0.6 mm)",
-       "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
-       "Shopping di Natale"
-      ]
-     },
-     {
-      "slot": "18:00",
-      "previsto": 35.8,
-      "basso": 26.6,
-      "alto": 45.0,
-      "tomtom": 28.2,
-      "tomtom_puro": 28.2,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
-      "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:15",
-      "previsto": 35.1,
-      "basso": 26.1,
-      "alto": 44.1,
+      "previsto": 31.9,
+      "basso": 25.0,
+      "alto": 38.8,
       "tomtom": 27.6,
       "tomtom_puro": 27.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:30",
-      "previsto": 33.9,
-      "basso": 25.2,
-      "alto": 42.6,
+      "previsto": 30.8,
+      "basso": 24.1,
+      "alto": 37.5,
       "tomtom": 26.7,
       "tomtom_puro": 26.7,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "18:45",
-      "previsto": 32.7,
-      "basso": 24.3,
-      "alto": 41.0,
+      "previsto": 29.7,
+      "basso": 23.2,
+      "alto": 36.1,
       "tomtom": 25.7,
       "tomtom_puro": 25.7,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
      },
      {
       "slot": "19:00",
-      "previsto": 31.3,
-      "basso": 23.2,
-      "alto": 39.3,
+      "previsto": 28.4,
+      "basso": 22.2,
+      "alto": 34.6,
       "tomtom": 24.6,
       "tomtom_puro": 24.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
@@ -2728,7 +2710,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      "peggiore": {
@@ -2741,7 +2723,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.1,
       "note": []
      },
      "da": "08:00",
@@ -2768,17 +2750,16 @@
      },
      "peggiore": {
       "slot": "17:30",
-      "previsto": 36.3,
-      "basso": 27.0,
-      "alto": 45.7,
+      "previsto": 33.0,
+      "basso": 25.9,
+      "alto": 40.2,
       "tomtom": 28.6,
       "tomtom_puro": 28.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.6,
+      "pioggia_mm": 0.0,
       "note": [
-       "pioggia prevista (0.6 mm)",
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale"
       ]
