@@ -40,5 +40,9 @@ jobs:
           git add data docs
           git diff --cached --quiet && exit 0
           git commit -m "Previsione $(TZ=Europe/Rome date '+%Y-%m-%d')"
-          git pull --rebase
-          git push
+          # la raccolta può aver salvato nel frattempo: si riprova qualche volta
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep 15
+          done
+          exit 1

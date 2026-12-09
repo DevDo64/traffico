@@ -1,45 +1,78 @@
 name: Raccolta traffico
 
+# GitHub non garantisce gli avvii programmati ogni 15 minuti (li ritarda o li salta).
+# Per questo il job parte più volte al giorno ma, una volta partito, resta acceso per tutta
+# la fascia oraria e rileva da solo ogni 15 minuti (vedi turno.py). Gli avvii successivi,
+# se trovano un turno già in corso, si chiudono subito; se un turno manca, il primo avvio
+# utile lo riprende da dove serve.
 on:
   schedule:
-    # ogni 15 minuti, lun-ven, 5:00-18:59 UTC (copre le fasce orarie italiane sia con l'ora solare che legale)
-    - cron: "*/15 5-18 * * 1-5"
+    # ogni 20 minuti, lun-ven, 4:00-17:59 UTC (copre le fasce italiane con ora solare e legale)
+    - cron: "*/20 4-17 * * 1-5"
   workflow_dispatch:
 
 permissions:
   contents: write
-
-concurrency:
-  group: dati-traffico
-  cancel-in-progress: false
+  actions: read
 
 jobs:
   raccolta:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 300
     steps:
+      - name: Controlla se c'è già un turno in corso
+        id: turno
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          altri=$(gh api "repos/${{ github.repository }}/actions/workflows/raccolta.yml/runs?status=in_progress&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }})] | length")
+          if [ "$altri" -gt 0 ]; then
+            echo "C'è già un turno di raccolta in corso: questo avvio si chiude."
+            echo "attivo=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "attivo=si" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v5
+        if: steps.turno.outputs.attivo == 'si'
       - uses: actions/setup-python@v6
+        if: steps.turno.outputs.attivo == 'si'
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Rileva il traffico attuale
+        if: steps.turno.outputs.attivo == 'si'
+      - name: Rileva il traffico ogni 15 minuti fino a fine fascia
+        if: steps.turno.outputs.attivo == 'si'
         env:
           TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
           PARTENZA: ${{ secrets.PARTENZA }}
           ARRIVO: ${{ secrets.ARRIVO }}
-        run: python raccolta.py
-      - name: Aggiorna la dashboard
-        env:
           TANGENZIALE_PERCORSO: ${{ secrets.TANGENZIALE_PERCORSO }}
-        run: python previsione.py
-      - name: Salva i dati
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs
-          git diff --cached --quiet && exit 0
-          git commit -m "Rilevamento $(TZ=Europe/Rome date '+%Y-%m-%d %H:%M')"
-          git pull --rebase
-          git push
+          ultimo=""
+          while prossimo=$(python turno.py ${ultimo:+--dopo "$ultimo"}); do
+            read -r slot attesa <<< "$prossimo"
+            echo "Prossimo rilevamento: $slot (tra ${attesa}s)"
+            sleep "$attesa"
+            sleep 5
+            # prende eventuali modifiche (config, previsione TomTom) arrivate nel frattempo
+            git pull --rebase -X theirs -q || { git rebase --abort; git reset -q --hard origin/main; }
+            if python raccolta.py && python previsione.py; then
+              git add data docs
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Rilevamento $(TZ=Europe/Rome date '+%Y-%m-%d %H:%M')"
+                for i in 1 2 3 4 5; do
+                  git pull --rebase -X theirs -q && git push -q && break
+                  sleep 10
+                done
+              fi
+            else
+              echo "::warning::Rilevamento delle $slot non riuscito, si riprova al prossimo slot."
+              git reset -q --hard HEAD
+            fi
+            ultimo="$slot"
+          done
+          echo "Nessun altro slot nei prossimi 75 minuti: turno finito."
