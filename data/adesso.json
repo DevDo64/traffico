@@ -1,14 +1,14 @@
 {
- "timestamp": "2026-12-09T07:40:57+01:00",
- "slot": "07:45",
+ "timestamp": "2026-12-09T09:45:05+01:00",
+ "slot": "09:45",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 27.7,
-   "senza_traffico_min": 15.6,
-   "tipico_min": 27.4,
-   "ritardo_min": 5.9,
-   "distanza_km": 15.1,
+   "durata_min": 26.3,
+   "senza_traffico_min": 18.2,
+   "tipico_min": 23.8,
+   "ritardo_min": 4.4,
+   "distanza_km": 18.5,
    "incidenti": [
     {
      "categoria": "Coda",
@@ -17,18 +17,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 13.4,
-     "lunghezza_km": 2.3
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 8.1,
-     "lunghezza_km": 7.2
+     "ritardo_min": 7.2,
+     "lunghezza_km": 1.2
     },
     {
      "categoria": "Coda",
@@ -37,37 +27,7 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 6.7,
-     "lunghezza_km": 2.2
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 6.2,
-     "lunghezza_km": 0.9
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 3.7,
-     "lunghezza_km": 0.5
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 3.4,
+     "ritardo_min": 6.1,
      "lunghezza_km": 0.6
     },
     {
@@ -77,7 +37,37 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 2.5,
+     "ritardo_min": 5.7,
+     "lunghezza_km": 0.5
+    },
+    {
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 5.2,
+     "lunghezza_km": 0.6
+    },
+    {
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 4.1,
+     "lunghezza_km": 0.4
+    },
+    {
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 3.7,
      "lunghezza_km": 0.4
     },
     {
@@ -87,37 +77,7 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 1.8,
-     "lunghezza_km": 0.8
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 1.2,
-     "lunghezza_km": 2.3
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 1.1,
-     "lunghezza_km": 0.5
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.9,
+     "ritardo_min": 3.7,
      "lunghezza_km": 0.7
     },
     {
@@ -127,18 +87,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 0.8,
-     "lunghezza_km": 0.3
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 2,
-     "descrizione": "Code",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.7,
-     "lunghezza_km": 0.4
+     "ritardo_min": 3.7,
+     "lunghezza_km": 1.5
     },
     {
      "categoria": "Coda",
@@ -147,8 +97,18 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 0.7,
-     "lunghezza_km": 0.4
+     "ritardo_min": 3.4,
+     "lunghezza_km": 3.6
+    },
+    {
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.3,
+     "lunghezza_km": 0.3
     },
     {
      "categoria": "Lavori in corso",
@@ -161,14 +121,34 @@
      "lunghezza_km": 0.1
     },
     {
-     "categoria": "Incidente",
+     "categoria": "Veicolo in panne",
      "gravita": 0,
-     "descrizione": "Incidente",
+     "descrizione": "Veicolo in avaria",
      "da": "",
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 2.3
+     "lunghezza_km": 1.4
+    },
+    {
+     "categoria": "Veicolo in panne",
+     "gravita": 0,
+     "descrizione": "Veicolo in avaria",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
+    },
+    {
+     "categoria": "Strada chiusa",
+     "gravita": 4,
+     "descrizione": "Chiuso",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
     },
     {
      "categoria": "Strada chiusa",
@@ -183,11 +163,11 @@
    ]
   },
   "ritorno": {
-   "durata_min": 35.4,
-   "senza_traffico_min": 17.9,
-   "tipico_min": 31.3,
-   "ritardo_min": 9.5,
-   "distanza_km": 16.1,
+   "durata_min": 22.4,
+   "senza_traffico_min": 17.5,
+   "tipico_min": 24.5,
+   "ritardo_min": 0.0,
+   "distanza_km": 16.7,
    "incidenti": [
     {
      "categoria": "Coda",
@@ -196,97 +176,7 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 13.4,
-     "lunghezza_km": 2.3
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 8.1,
-     "lunghezza_km": 7.2
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 7.7,
-     "lunghezza_km": 0.2
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 6.8,
-     "lunghezza_km": 1.1
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 6.7,
-     "lunghezza_km": 2.2
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 6.0,
-     "lunghezza_km": 0.9
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 4.9,
-     "lunghezza_km": 0.7
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 3.7,
-     "lunghezza_km": 0.5
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 3.4,
-     "lunghezza_km": 0.5
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 3.4,
+     "ritardo_min": 6.1,
      "lunghezza_km": 0.6
     },
     {
@@ -296,8 +186,18 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 2.5,
-     "lunghezza_km": 0.4
+     "ritardo_min": 5.7,
+     "lunghezza_km": 0.5
+    },
+    {
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 5.2,
+     "lunghezza_km": 0.6
     },
     {
      "categoria": "Coda",
@@ -306,8 +206,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 1.8,
-     "lunghezza_km": 0.8
+     "ritardo_min": 3.7,
+     "lunghezza_km": 0.7
     },
     {
      "categoria": "Coda",
@@ -316,8 +216,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 1.2,
-     "lunghezza_km": 2.3
+     "ritardo_min": 3.4,
+     "lunghezza_km": 3.6
     },
     {
      "categoria": "Coda",
@@ -326,27 +226,7 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 1.1,
-     "lunghezza_km": 0.1
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.8,
-     "lunghezza_km": 0.3
-    },
-    {
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.7,
+     "ritardo_min": 2.5,
      "lunghezza_km": 0.4
     },
     {
@@ -360,14 +240,24 @@
      "lunghezza_km": 0.1
     },
     {
-     "categoria": "Incidente",
+     "categoria": "Veicolo in panne",
      "gravita": 0,
-     "descrizione": "Incidente",
+     "descrizione": "Veicolo in avaria",
      "da": "",
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 2.3
+     "lunghezza_km": 1.4
+    },
+    {
+     "categoria": "Veicolo in panne",
+     "gravita": 0,
+     "descrizione": "Veicolo in avaria",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
     },
     {
      "categoria": "Strada chiusa",
@@ -377,7 +267,17 @@
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 0.2
+     "lunghezza_km": 0.0
+    },
+    {
+     "categoria": "Strada chiusa",
+     "gravita": 4,
+     "descrizione": "Chiuso",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
     }
    ]
   }
