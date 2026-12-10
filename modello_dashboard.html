@@ -449,11 +449,13 @@ function cardAdesso() {
     const giudizio = Math.abs(diff) < 3 ? '● nella norma' : diff > 0 ? `▲ ${fmt(diff)} min più del solito` : `▼ ${fmt(-diff)} min meno del solito`;
     let inc = '';
     if (x.incidenti === null || x.incidenti === undefined) inc = '<div class="inc">Incidenti: dato non disponibile</div>';
-    else if (!x.incidenti.length) inc = '<div class="inc">Nessun incidente segnalato sul percorso</div>';
+    else if (!x.incidenti.length) inc = '<div class="inc">Nessun incidente sul percorso</div>';
     else inc = '<ul class="inc">' + x.incidenti.slice(0, 5).map(i =>
       `<li>⚠︎ <b>${i.categoria}</b>${i.descrizione && i.descrizione !== i.categoria ? ' · ' + i.descrizione : ''}` +
       `${i.ritardo_min ? ` · +${fmt(i.ritardo_min)} min` : ''}${i.lunghezza_km ? ` · ${i.lunghezza_km} km` : ''}` +
-      `${i.da ? ` · ${i.da}${i.a ? ' → ' + i.a : ''}` : ''}</li>`).join('') + '</ul>';
+      `${i.da ? ` · ${i.da}${i.a ? ' → ' + i.a : ''}` : ''}</li>`).join('') + '</ul>' +
+      (x.code !== undefined ? '<div class="inc">Questo rilevamento non verrà usato per le previsioni dei prossimi giorni.</div>' : '');
+    if (x.code) inc += `<div class="inc">${x.code} ${x.code === 1 ? 'coda segnalata' : 'code segnalate'} da TomTom nella zona</div>`;
     h += `<div><div class="panel-title">${nomiDir[d]}</div><div class="big">${fmt(x.durata_min)} min</div>` +
       `<div class="delta">${giudizio} (di solito ${fmt(x.solito_min)}, senza traffico ${fmt(x.senza_traffico_min)})</div>${inc}</div>`;
   }
@@ -475,7 +477,7 @@ function cardPrecisione() {
     <div class="metric"><div class="v">${P.entro_5_min_pct}%</div><div class="k">previsioni entro 5 min</div></div>
     <div class="metric"><div class="v">${P.nella_forchetta_pct}%</div><div class="k">tempi reali dentro la forchetta</div></div>
     <div class="metric"><div class="v" style="font-size:16px;padding-top:5px">${tendenza}</div><div class="k">tendenza</div></div>
-  </div>${confrontoTomTom(P.confronto_tomtom)}<div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni lavorativi · previsione delle 5 del mattino · mattina andata, pomeriggio ritorno</div>`;
+  </div>${confrontoTomTom(P.confronto_tomtom)}<div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni lavorativi · previsione delle 5 del mattino · mattina andata, pomeriggio ritorno${P.esclusi_per_incidenti ? ` · ${P.esclusi_per_incidenti} orari con incidenti sul percorso esclusi dal calcolo` : ''}</div>`;
   h += '<div class="chips">' + P.confronti.map((c, i) =>
     `<button aria-pressed="${i === statoConfronto}" data-i="${i}">${c.etichetta} · ±${c.errore_medio_min}′</button>`).join('') + '</div>';
   const haTT = P.confronti.some(c => c.punti.some(p => p.tomtom));

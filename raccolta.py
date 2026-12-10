@@ -1,5 +1,7 @@
 """Rileva il tempo di percorrenza attuale (andata e ritorno) e lo aggiunge allo storico.
-Registra anche la pioggia del momento e gli incidenti in corso sul percorso.
+Registra anche la pioggia del momento e gli incidenti in corso sul percorso: quelli veri
+(incidente, chiusura, veicolo in panne...) che stanno sul tracciato marcano il rilevamento,
+che poi non viene usato per costruire le previsioni.
 
 Viene lanciato ogni 15 minuti da GitHub Actions; fuori dalle fasce orarie non fa nulla.
 Uso manuale:  python raccolta.py [--forza]
@@ -16,7 +18,7 @@ FILE = DATI / "rilevamenti.csv"
 FILE_ADESSO = DATI / "adesso.json"
 CAMPI = ["timestamp", "data", "giorno_settimana", "slot", "direzione", "durata_min",
          "senza_traffico_min", "tipico_min", "ritardo_min", "distanza_km", "festivo", "vacanza_scolastica",
-         "pioggia_mm", "evento", "incidenti", "ritardo_incidenti_min"]
+         "pioggia_mm", "evento", "incidenti", "ritardo_incidenti_min", "incidenti_rilevanti"]
 
 
 def leggi_storico() -> list[dict]:
@@ -88,8 +90,10 @@ def main() -> None:
             "evento": evento["nome"] if evento else "",
             "incidenti": "" if incidenti is None else len(incidenti),
             "ritardo_incidenti_min": "" if incidenti is None else round(sum(i["ritardo_min"] for i in incidenti), 1),
+            # incidenti veri sul percorso (non le code): questo rilevamento resta fuori dallo storico delle previsioni
+            "incidenti_rilevanti": "" if incidenti is None else sum(i["rilevante"] for i in incidenti),
         })
-        n_inc = "?" if incidenti is None else len(incidenti)
+        n_inc = "?" if incidenti is None else f"{sum(i['rilevante'] for i in incidenti)} sul percorso su {len(incidenti)} segnalazioni"
         print(f"{slot} {direzione}: {r['durata_min']} min (senza traffico {r['senza_traffico_min']}), "
               f"incidenti {n_inc}, pioggia {pioggia}")
 

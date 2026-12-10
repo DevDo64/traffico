@@ -175,6 +175,15 @@ CATEGORIE_INCIDENTI = {
 }
 
 
+# Segnalazioni che sono un fatto anomalo (non il traffico normale): se toccano davvero il percorso,
+# quel rilevamento non deve entrare nello storico usato per le previsioni.
+# "Coda" (6) è il traffico stesso; il meteo (2, 4, 5, 10) è già gestito con Open-Meteo.
+CATEGORIE_ANOMALE = {1, 3, 7, 8, 11, 14}
+CATEGORIA_LAVORI = 9               # i lavori contano solo se TomTom stima un ritardo
+SOGLIA_SUL_PERCORSO_M = 30         # distanza massima dal tracciato per dire che l'incidente è SUL percorso
+RITARDO_MIN_LAVORI = 2.0
+
+
 def _distanza_m(a, b) -> float:
     """Distanza approssimata in metri tra due punti (lat, lon), sufficiente a poche centinaia di metri."""
     import math
@@ -201,21 +210,27 @@ def incidenti_sul_percorso(punti: list, soglia_m: float = 80) -> list[dict]:
         coord = g.get("coordinates") or []
         if g.get("type") == "Point":
             coord = [coord]
-        vicino = any(min(_distanza_m((c[1], c[0]), p) for p in campione) <= soglia_m for c in coord[::max(1, len(coord) // 10)])
-        if not vicino:
+        distanze = [min(_distanza_m((c[1], c[0]), p) for p in campione) for c in coord[::max(1, len(coord) // 10)]]
+        if not distanze or min(distanze) > soglia_m:
             continue
         pr = inc.get("properties", {})
         eventi = pr.get("events") or [{}]
+        cat = pr.get("iconCategory")
+        ritardo = round((pr.get("delay") or 0) / 60, 1)
+        # sul percorso = gran parte del tratto segnalato corre lungo il tracciato (non una strada che lo incrocia)
+        sul_percorso = sum(d <= SOGLIA_SUL_PERCORSO_M for d in distanze) >= 0.7 * len(distanze)
+        anomalo = cat in CATEGORIE_ANOMALE or (cat == CATEGORIA_LAVORI and ritardo >= RITARDO_MIN_LAVORI)
         trovati.append({
-            "categoria": CATEGORIE_INCIDENTI.get(pr.get("iconCategory"), "Disagio"),
+            "rilevante": bool(sul_percorso and anomalo),
+            "categoria": CATEGORIE_INCIDENTI.get(cat, "Disagio"),
             "gravita": pr.get("magnitudeOfDelay", 0),
             "descrizione": eventi[0].get("description", ""),
             "da": pr.get("from", ""), "a": pr.get("to", ""),
             "strade": ", ".join(pr.get("roadNumbers") or []),
-            "ritardo_min": round((pr.get("delay") or 0) / 60, 1),
+            "ritardo_min": ritardo,
             "lunghezza_km": round((pr.get("length") or 0) / 1000, 1),
         })
-    return sorted(trovati, key=lambda x: -x["ritardo_min"])
+    return sorted(trovati, key=lambda x: (not x["rilevante"], -x["ritardo_min"]))
 
 
 # ---------------------------------------------------------------- Meteo (Open-Meteo, gratuito e senza chiave)

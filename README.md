@@ -52,7 +52,13 @@ Da lì in poi tutto è automatico.
   `"eventi": [{"data": "2026-12-16", "da": "16:30", "a": "19:00", "nome": "Partita al Maradona", "impatto_percento": 25}]`
 - **Traffico di adesso**: per le ore successive di oggi, se il traffico misurato è anomalo la previsione si corregge
   e la correzione si attenua col passare del tempo.
-- **Incidenti in corso** sul percorso (TomTom), mostrati nella scheda "Adesso". Per privacy i nomi delle strade
+- **Incidenti in corso** sul percorso (TomTom), mostrati nella scheda "Adesso". Contano solo quelli veri
+  (incidente, corsia o strada chiusa, veicolo in panne, allagamento, lavori con ritardo) che corrono lungo il
+  tracciato; le "code" segnalate da TomTom sono il traffico stesso e non contano. Un rilevamento fatto durante
+  un incidente non entra nello storico (né nella misura di pioggia ed eventi) e non conta nell'errore della
+  sezione "Previsto vs reale": un incidente di un giorno non sposta le previsioni dei giorni dopo.
+  Per le ore successive di oggi, invece, il rallentamento c'è davvero e la previsione si corregge
+  (nota "incidente in corso"). Per privacy i nomi delle strade
   non vengono salvati; per vederli metti `"mostra_strade_incidenti": true` in `config.json`
   (ma il repository è pubblico: diventerebbero visibili a tutti).
 

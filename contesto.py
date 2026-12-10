@@ -7,6 +7,9 @@ verificata, l'app misura quanto ha davvero rallentato il TUO percorso e usa quel
   - eventi da config.json, raggruppati per categoria (partite, concorsi, fiere, concerti, scioperi, chiusure)
   - primo giorno di rientro dopo festivi, ponti o vacanze scolastiche
   - periodi di shopping (Natale, saldi) definiti in config.json
+
+I rilevamenti con un incidente vero sul percorso (incidente, chiusura, veicolo in panne...) sono
+imprevedibili: non entrano nella base "normale" né nella misura degli effetti delle altre variabili.
 """
 import statistics
 from datetime import date, timedelta
@@ -73,6 +76,11 @@ def evento_di(r: dict, g: date, slot: str):
     return evento_attivo(g, slot)
 
 
+def con_incidente(r: dict) -> bool:
+    """Rilevamento fatto mentre c'era un incidente vero sul percorso."""
+    return (num(r.get("incidenti_rilevanti"), 0) or 0) > 0
+
+
 def piove(r) -> bool:
     return (num(r.get("pioggia_mm"), 0.0) or 0.0) >= SOGLIA_PIOGGIA_MM
 
@@ -82,13 +90,14 @@ def etichette(r: dict) -> dict:
     if "_et" not in r:
         g = date.fromisoformat(r["data"])
         ev = evento_di(r, g, r["slot"])
-        r["_et"] = {"pioggia": piove(r), "evento": ev, "rientro": rientro(g), "shopping": shopping(g, r["slot"])}
+        r["_et"] = {"pioggia": piove(r), "evento": ev, "rientro": rientro(g), "shopping": shopping(g, r["slot"]),
+                    "incidente": con_incidente(r)}
     return r["_et"]
 
 
 def normale(r: dict) -> bool:
     e = etichette(r)
-    return not (e["pioggia"] or e["evento"] or e["rientro"] or e["shopping"])
+    return not (e["pioggia"] or e["evento"] or e["rientro"] or e["shopping"] or e["incidente"])
 
 
 def _rapporto(r):
@@ -108,7 +117,7 @@ def impara(storico: list[dict]) -> dict:
         for r in storico:
             b = base.get(r["direzione"])
             x = _rapporto(r)
-            if b and x and filtro(etichette(r)):
+            if b and x and not etichette(r)["incidente"] and filtro(etichette(r)):
                 out.append((r["data"], x / b, r))
         return out
 

@@ -4,7 +4,8 @@
   python previsione.py             ricalcola previsione e dashboard senza chiamare TomTom
 
 Come si forma la previsione di ogni orario:
-  1. base storica: mediana dei giorni "normali" (stesso giorno della settimana e orario, senza pioggia né eventi);
+  1. base storica: mediana dei giorni "normali" (stesso giorno della settimana e orario, senza pioggia né eventi,
+     e senza incidenti veri sul percorso: un incidente di un giorno non deve spostare le previsioni dei successivi);
   2. stima TomTom per quella data e ora, corretta con lo scarto medio osservato sul percorso;
   3. le due si fondono: più giorni di storico ci sono, più pesa lo storico;
   4. correzioni: pioggia prevista (effetto imparato dai dati), eventi inseriti in config.json,
@@ -141,6 +142,9 @@ def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fatto
     in_vacanza = vacanza_scolastica(giorno) is not None
     simili = [r for r in storico if r["direzione"] == direzione
               and int(r["giorno_settimana"]) == giorno.weekday() and r["slot"] == slot]
+    senza_incidenti = [r for r in simili if not contesto.con_incidente(r)]
+    if senza_incidenti:   # se c'è solo quello, meglio un dato con incidente che nessun dato (pesa poco: n=1)
+        simili = senza_incidenti
     puliti = [r for r in simili if normale(r)]
     if len(puliti) >= 3:
         simili = puliti
@@ -186,7 +190,9 @@ def correzione_adesso(adesso: datetime, base_oggi: dict) -> dict:
     for d, info in a.get("direzioni", {}).items():
         p = base_oggi.get((a["slot"], d))
         if p and info.get("durata_min"):
-            out[d] = {"rapporto": info["durata_min"] / p["previsto"], "minuti": hhmm_a_minuti(a["slot"])}
+            incidente = any(i.get("rilevante") for i in (info.get("incidenti") or []))
+            out[d] = {"rapporto": info["durata_min"] / p["previsto"], "minuti": hhmm_a_minuti(a["slot"]),
+                      "incidente": incidente}
     return out
 
 
@@ -216,7 +222,7 @@ def finalizza(g, base, direzione, meteo_prev, effetti, nowcast, adesso):
             peso = math.exp(-dt / ATTENUAZIONE_MIN)
             fattore *= 1 + (nc["rapporto"] - 1) * peso
             if abs(nc["rapporto"] - 1) >= 0.08 and peso > 0.2:
-                note.append("corretto col traffico di adesso")
+                note.append("corretto col traffico di adesso" + (" (incidente in corso)" if nc.get("incidente") else ""))
     previsto = p["previsto"] * fattore
     allarga = max(0.0, previsto - p["previsto"]) * 0.5   # più incertezza quando correggiamo
     return {
@@ -276,6 +282,8 @@ def archivia(giorno_out, adesso):
 def precisione(rilevamenti, adesso):
     archivio = leggi_csv(FILE_ARCHIVIO)
     reali = {(r["data"], r["slot"], r["direzione"]): num(r["durata_min"]) for r in rilevamenti}
+    # un incidente non si può prevedere: quei confronti si mostrano ma non contano negli errori
+    con_inc = {(r["data"], r["slot"], r["direzione"]) for r in rilevamenti if contesto.con_incidente(r)}
     limite = (adesso.date() - timedelta(days=GIORNI_PRECISIONE * 7 // 5 + 3)).isoformat()
     per_giorno = {}
     for r in archivio:
@@ -286,9 +294,11 @@ def precisione(rilevamenti, adesso):
             continue
         per_giorno.setdefault(r["data"], []).append({
             "slot": r["slot"], "direzione": r["direzione"], "previsto": num(r["previsto"]),
-            "basso": num(r["basso"]), "alto": num(r["alto"]), "reale": reale, "tomtom": num(r.get("tomtom"))})
+            "basso": num(r["basso"]), "alto": num(r["alto"]), "reale": reale, "tomtom": num(r.get("tomtom")),
+            "incidente": (r["data"], r["slot"], r["direzione"]) in con_inc})
     date_ok = sorted(per_giorno)[-GIORNI_PRECISIONE:]
-    tutti = [x for d in date_ok for x in per_giorno[d]]
+    tutti = [x for d in date_ok for x in per_giorno[d] if not x["incidente"]]
+    esclusi = sum(x["incidente"] for d in date_ok for x in per_giorno[d])
     if not tutti:
         return {"giorni": 0, "confronti": []}
     errori = [abs(x["reale"] - x["previsto"]) for x in tutti]
@@ -304,14 +314,17 @@ def precisione(rilevamenti, adesso):
     return {
         "confronto_tomtom": confronto_tt,
         "giorni": len(date_ok),
+        "esclusi_per_incidenti": esclusi,
         "errore_medio_min": round(statistics.mean(errori), 1),
         "nella_forchetta_pct": round(100 * sum(x["basso"] <= x["reale"] <= x["alto"] for x in tutti) / len(tutti)),
         "scarto_medio_min": round(statistics.mean(x["reale"] - x["previsto"] for x in tutti), 1),
         "entro_5_min_pct": round(100 * sum(e <= 5 for e in errori) / len(errori)),
         "confronti": [{"data": d, "etichetta": etichetta(date.fromisoformat(d)),
-                       "errore_medio_min": round(statistics.mean(abs(x["reale"] - x["previsto"]) for x in per_giorno[d]), 1),
+                       "errore_medio_min": round(statistics.mean(abs(x["reale"] - x["previsto"])
+                                                                 for x in (validi or per_giorno[d])), 1),
                        "punti": sorted(per_giorno[d], key=lambda x: (x["direzione"], x["slot"]))}
-                      for d in reversed(date_ok[-10:])],
+                      for d in reversed(date_ok[-10:])
+                      for validi in [[x for x in per_giorno[d] if not x["incidente"]]]],
     }
 
 
@@ -328,6 +341,10 @@ def stato_attuale(fattori, adesso):
                                "senza_traffico_min": info["senza_traffico_min"],
                                "differenza_min": round(info["durata_min"] - solito, 1),
                                "incidenti": info.get("incidenti")}
+        inc = info.get("incidenti")
+        if inc is not None and inc and "rilevante" in inc[0]:   # dato della nuova versione
+            out["direzioni"][d]["incidenti"] = [i for i in inc if i["rilevante"]]
+            out["direzioni"][d]["code"] = sum(i["categoria"] == "Coda" for i in inc)
     return out
 
 
