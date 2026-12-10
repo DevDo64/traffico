@@ -190,7 +190,8 @@ def correzione_adesso(adesso: datetime, base_oggi: dict) -> dict:
     for d, info in a.get("direzioni", {}).items():
         p = base_oggi.get((a["slot"], d))
         if p and info.get("durata_min"):
-            incidente = any(i.get("rilevante") for i in (info.get("incidenti") or []))
+            incidente = (any(i.get("rilevante") for i in (info.get("incidenti") or []))
+                         and info["durata_min"] >= (info.get("tipico_min") or 0) * contesto.RALLENTAMENTO_INCIDENTE)
             out[d] = {"rapporto": info["durata_min"] / p["previsto"], "minuti": hhmm_a_minuti(a["slot"]),
                       "incidente": incidente}
     return out
@@ -345,6 +346,7 @@ def stato_attuale(fattori, adesso):
         if inc is not None and inc and "rilevante" in inc[0]:   # dato della nuova versione
             out["direzioni"][d]["incidenti"] = [i for i in inc if i["rilevante"]]
             out["direzioni"][d]["code"] = sum(i["categoria"] == "Coda" for i in inc)
+            out["direzioni"][d]["tipico_min"] = info["tipico_min"]
     return out
 
 

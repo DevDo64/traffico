@@ -454,7 +454,7 @@ function cardAdesso() {
       `<li>⚠︎ <b>${i.categoria}</b>${i.descrizione && i.descrizione !== i.categoria ? ' · ' + i.descrizione : ''}` +
       `${i.ritardo_min ? ` · +${fmt(i.ritardo_min)} min` : ''}${i.lunghezza_km ? ` · ${i.lunghezza_km} km` : ''}` +
       `${i.da ? ` · ${i.da}${i.a ? ' → ' + i.a : ''}` : ''}</li>`).join('') + '</ul>' +
-      (x.code !== undefined ? '<div class="inc">Questo rilevamento non verrà usato per le previsioni dei prossimi giorni.</div>' : '');
+      (x.code !== undefined && x.durata_min >= x.tipico_min * 1.10 ? '<div class="inc">Questo rilevamento non verrà usato per le previsioni dei prossimi giorni.</div>' : '');
     if (x.code) inc += `<div class="inc">${x.code} ${x.code === 1 ? 'coda segnalata' : 'code segnalate'} da TomTom nella zona</div>`;
     h += `<div><div class="panel-title">${nomiDir[d]}</div><div class="big">${fmt(x.durata_min)} min</div>` +
       `<div class="delta">${giudizio} (di solito ${fmt(x.solito_min)}, senza traffico ${fmt(x.senza_traffico_min)})</div>${inc}</div>`;

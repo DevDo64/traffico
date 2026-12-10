@@ -54,8 +54,8 @@ Da lì in poi tutto è automatico.
   e la correzione si attenua col passare del tempo.
 - **Incidenti in corso** sul percorso (TomTom), mostrati nella scheda "Adesso". Contano solo quelli veri
   (incidente, corsia o strada chiusa, veicolo in panne, allagamento, lavori con ritardo) che corrono lungo il
-  tracciato; le "code" segnalate da TomTom sono il traffico stesso e non contano. Un rilevamento fatto durante
-  un incidente non entra nello storico (né nella misura di pioggia ed eventi) e non conta nell'errore della
+  tracciato; le "code" segnalate da TomTom sono il traffico stesso e non contano. Un rilevamento in cui un
+  incidente ha davvero rallentato il viaggio (almeno il 10% sopra il traffico tipico) non entra nello storico (né nella misura di pioggia ed eventi) e non conta nell'errore della
   sezione "Previsto vs reale": un incidente di un giorno non sposta le previsioni dei giorni dopo.
   Per le ore successive di oggi, invece, il rallentamento c'è davvero e la previsione si corregge
   (nota "incidente in corso"). Per privacy i nomi delle strade

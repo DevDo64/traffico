@@ -76,9 +76,17 @@ def evento_di(r: dict, g: date, slot: str):
     return evento_attivo(g, slot)
 
 
+RALLENTAMENTO_INCIDENTE = 1.10   # l'incidente conta se il viaggio è stato almeno il 10% sopra il tipico
+
+
 def con_incidente(r: dict) -> bool:
-    """Rilevamento fatto mentre c'era un incidente vero sul percorso."""
-    return (num(r.get("incidenti_rilevanti"), 0) or 0) > 0
+    """Rilevamento fatto mentre un incidente vero sul percorso ha davvero rallentato il viaggio.
+    Se c'era un incidente ma il traffico era normale, il dato resta buono e si usa."""
+    if (num(r.get("incidenti_rilevanti"), 0) or 0) <= 0:
+        return False
+    tipico = num(r.get("tipico_min"), 0) or 0
+    durata = num(r.get("durata_min"), 0) or 0
+    return not tipico or durata >= tipico * RALLENTAMENTO_INCIDENTE
 
 
 def piove(r) -> bool:

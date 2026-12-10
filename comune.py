@@ -178,10 +178,12 @@ CATEGORIE_INCIDENTI = {
 # Segnalazioni che sono un fatto anomalo (non il traffico normale): se toccano davvero il percorso,
 # quel rilevamento non deve entrare nello storico usato per le previsioni.
 # "Coda" (6) è il traffico stesso; il meteo (2, 4, 5, 10) è già gestito con Open-Meteo.
-CATEGORIE_ANOMALE = {1, 3, 7, 8, 11, 14}
-CATEGORIA_LAVORI = 9               # i lavori contano solo se TomTom stima un ritardo
-SOGLIA_SUL_PERCORSO_M = 30         # distanza massima dal tracciato per dire che l'incidente è SUL percorso
+CATEGORIE_ANOMALE = {1, 3, 11, 14}   # incidente, condizioni pericolose, allagamento, veicolo in panne
+CATEGORIE_CHIUSURE = {7, 8}          # corsia/strada chiusa: contano se hanno ritardo o una lunghezza reale
+CATEGORIA_LAVORI = 9                 # i lavori contano solo se TomTom stima un ritardo
+SOGLIA_SUL_PERCORSO_M = 30           # distanza massima dal tracciato per dire che l'incidente è SUL percorso
 RITARDO_MIN_LAVORI = 2.0
+LUNGHEZZA_MIN_CHIUSURE_KM = 0.2
 
 
 def _distanza_m(a, b) -> float:
@@ -219,7 +221,10 @@ def incidenti_sul_percorso(punti: list, soglia_m: float = 80) -> list[dict]:
         ritardo = round((pr.get("delay") or 0) / 60, 1)
         # sul percorso = gran parte del tratto segnalato corre lungo il tracciato (non una strada che lo incrocia)
         sul_percorso = sum(d <= SOGLIA_SUL_PERCORSO_M for d in distanze) >= 0.7 * len(distanze)
-        anomalo = cat in CATEGORIE_ANOMALE or (cat == CATEGORIA_LAVORI and ritardo >= RITARDO_MIN_LAVORI)
+        lunghezza = round((pr.get("length") or 0) / 1000, 1)
+        anomalo = (cat in CATEGORIE_ANOMALE
+                   or (cat in CATEGORIE_CHIUSURE and (ritardo >= 1 or lunghezza >= LUNGHEZZA_MIN_CHIUSURE_KM))
+                   or (cat == CATEGORIA_LAVORI and ritardo >= RITARDO_MIN_LAVORI))
         trovati.append({
             "rilevante": bool(sul_percorso and anomalo),
             "categoria": CATEGORIE_INCIDENTI.get(cat, "Disagio"),
@@ -228,7 +233,7 @@ def incidenti_sul_percorso(punti: list, soglia_m: float = 80) -> list[dict]:
             "da": pr.get("from", ""), "a": pr.get("to", ""),
             "strade": ", ".join(pr.get("roadNumbers") or []),
             "ritardo_min": ritardo,
-            "lunghezza_km": round((pr.get("length") or 0) / 1000, 1),
+            "lunghezza_km": lunghezza,
         })
     return sorted(trovati, key=lambda x: (not x["rilevante"], -x["ritardo_min"]))
 
