@@ -141,3 +141,5 @@ timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tip
 2026-12-11T17:45:06+01:00,2026-12-11,4,17:45,ritorno,29.8,16.3,28.6,7.3,16.2,,,0.0,Vesuvio Tattoo Festival alla Mostra d'Oltremare,27,73.9,1
 2026-12-11T18:00:06+01:00,2026-12-11,4,18:00,andata,23.9,15.6,22.6,1.3,15.1,,,0.0,Vesuvio Tattoo Festival alla Mostra d'Oltremare,23,51.5,1
 2026-12-11T18:00:06+01:00,2026-12-11,4,18:00,ritorno,28.7,16.3,28.2,6.3,16.2,,,0.0,Vesuvio Tattoo Festival alla Mostra d'Oltremare,22,49.2,1
+2026-12-11T18:15:05+01:00,2026-12-11,4,18:15,andata,23.7,15.6,22.1,1.9,15.1,,,0.0,Vesuvio Tattoo Festival alla Mostra d'Oltremare,24,55.3,2
+2026-12-11T18:15:05+01:00,2026-12-11,4,18:15,ritorno,29.7,16.3,27.6,6.4,16.2,,,0.0,Vesuvio Tattoo Festival alla Mostra d'Oltremare,24,55.3,2
