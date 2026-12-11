@@ -10,7 +10,7 @@ slot nei prossimi ATTESA_MAX_MIN minuti (il turno è finito: ci pensa il prossim
 """
 import sys
 
-from comune import giorno_lavorativo, hhmm_a_minuti, ora_locale, slot_di_raccolta
+from comune import hhmm_a_minuti, ora_locale, slot_di_raccolta
 
 ATTESA_MAX_MIN = 75   # oltre questa attesa il job si chiude (es. tra fascia mattina e pomeriggio)
 RITARDO_OK_MIN = 5    # uno slot appena passato di pochi minuti si rileva ancora
@@ -21,10 +21,8 @@ def main() -> None:
     if "--dopo" in sys.argv:
         dopo = hhmm_a_minuti(sys.argv[sys.argv.index("--dopo") + 1])
     adesso = ora_locale()
-    if not giorno_lavorativo(adesso.date()):
-        sys.exit(1)
     minuti = adesso.hour * 60 + adesso.minute + adesso.second / 60
-    for s in slot_di_raccolta():
+    for s in slot_di_raccolta(adesso.date()):   # feriali: due fasce; weekend e festivi: 8-21
         m = hhmm_a_minuti(s)
         if dopo is not None and m <= dopo:
             continue

@@ -24,6 +24,10 @@
       "preferita_a": "18:30"
     }
   ],
+  "fasce_festivi": [
+    {"nome": "Andata", "direzione_principale": "andata", "raccolta_da": "08:00", "raccolta_a": "21:00", "preferita_da": "08:00", "preferita_a": "21:00"},
+    {"nome": "Ritorno", "direzione_principale": "ritorno", "raccolta_da": "08:00", "raccolta_a": "21:00", "preferita_da": "08:00", "preferita_a": "21:00"}
+  ],
   "vacanze_scolastiche": [
     {"da": "2026-12-07", "a": "2026-12-07", "nome": "Ponte dell'Immacolata"},
     {"da": "2026-12-23", "a": "2027-01-06", "nome": "Vacanze di Natale"},
@@ -31,8 +35,8 @@
     {"da": "2027-03-25", "a": "2027-03-30", "nome": "Vacanze di Pasqua"}
   ],
   "periodi_shopping": [
-    {"da": "2026-12-09", "a": "2026-12-24", "nome": "Shopping di Natale", "fasce": ["Pomeriggio"]},
-    {"da": "2027-01-05", "a": "2027-01-16", "nome": "Primi giorni di saldi (data Campania da confermare)", "fasce": ["Pomeriggio"]}
+    {"da": "2026-12-09", "a": "2026-12-24", "nome": "Shopping di Natale", "orari": ["15:30", "21:00"]},
+    {"da": "2027-01-05", "a": "2027-01-16", "nome": "Primi giorni di saldi (data Campania da confermare)", "orari": ["15:30", "21:00"]}
   ],
   "meteo_coordinate": [40.85, 14.27],
   "mostra_strade_incidenti": false,
@@ -40,6 +44,7 @@
     {"data": "2026-12-08", "da": "18:00", "a": "19:00", "nome": "Napoli-Club Brugge (Champions, ore 21, Maradona)", "impatto_percento": 15},
     {"data": "2026-12-11", "da": "17:30", "a": "19:00", "nome": "Vesuvio Tattoo Festival alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2026-12-11", "da": "18:30", "a": "19:00", "nome": "Fabio Concato al Palapartenope (sera)", "impatto_percento": 10},
+    {"data": "2026-12-13", "da": "16:00", "a": "21:00", "nome": "Napoli-Milan (Serie A, Maradona, orario da confermare: 18:30 o 20:45)", "impatto_percento": 20},
     {"data": "2026-12-15", "da": "07:30", "a": "08:00", "nome": "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)", "impatto_percento": 20},
     {"data": "2026-12-15", "da": "17:30", "a": "18:30", "nome": "Esame avvocato alla Mostra d'Oltremare (uscita)", "impatto_percento": 15},
     {"data": "2026-12-16", "da": "07:30", "a": "08:00", "nome": "Esame avvocato alla Mostra d'Oltremare (inizio ore 8)", "impatto_percento": 20},

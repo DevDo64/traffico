@@ -65,6 +65,11 @@ Da lì in poi tutto è automatico.
 La sezione **Previsto vs reale** confronta ogni giorno la previsione delle 5 del mattino con i tempi misurati
 e mostra l'errore medio degli ultimi 15 giorni lavorativi.
 
+## Weekend e festivi
+Sabato, domenica e festivi hanno una previsione propria per tutta la giornata (8:00-21:00), sia
+all'andata sia al ritorno, con il momento migliore per partire. Le fasce si cambiano in `config.json`
+(`fasce_festivi`).
+
 ## Sul cellulare
 Apri la dashboard dal telefono e aggiungila alla schermata Home: si apre a schermo intero come un'app,
 con l'icona "Traffico".

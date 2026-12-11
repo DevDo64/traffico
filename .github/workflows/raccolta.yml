@@ -7,8 +7,9 @@ name: Raccolta traffico
 # utile lo riprende da dove serve.
 on:
   schedule:
-    # ogni 20 minuti, lun-ven, 4:00-17:59 UTC (copre le fasce italiane con ora solare e legale)
-    - cron: "*/20 4-17 * * 1-5"
+    # ogni 20 minuti, tutti i giorni, 4:00-20:59 UTC: feriali 7:30-10:30 e 15:30-19:00,
+    # weekend e festivi 8:00-21:00 (ora italiana, sia solare che legale)
+    - cron: "*/20 4-20 * * *"
   workflow_dispatch:
 
 permissions:

@@ -46,7 +46,7 @@ def main() -> None:
     adesso = ora_locale()
     oggi = adesso.date()
     slot = slot_piu_vicino(adesso)
-    if not forza and (slot is None or not giorno_lavorativo(oggi)):
+    if not forza and slot is None:
         print(f"{adesso:%a %d/%m %H:%M}: fuori dalle fasce di raccolta, niente da fare.")
         return
     if slot is None:

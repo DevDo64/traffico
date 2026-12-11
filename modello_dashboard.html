@@ -60,7 +60,7 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .seg button[aria-pressed="true"] { background: var(--series-1); color: #fff; }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
 .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.day { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer;
+.day { display: flex; flex-direction: column; justify-content: flex-start; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer;
   text-align: left; font: inherit; color: inherit; }
 .day[aria-pressed="true"] { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1); }
 .day .t { font-weight: 600; }
@@ -168,11 +168,6 @@ svg rect[fill="transparent"], svg circle[fill="transparent"] { touch-action: pan
     <div id="precisione"></div>
   </div>
 
-  <div class="card">
-    <h2>Come è fatta la previsione</h2>
-    <ul class="note" id="stato"></ul>
-    <details><summary>Ultimi rilevamenti reali</summary><div id="ultimi"></div></details>
-  </div>
 </div>
 <div id="tooltip" role="tooltip"></div>
 </div>
@@ -197,9 +192,13 @@ function el(tag, attrs = {}, parent) {
 
 // ogni fascia mostra la sua direzione: mattina = andata, pomeriggio = ritorno (da config.json)
 const verso = (d) => d === 'andata' ? 'Andata' : 'Ritorno';
-const fasciaDi = (slot) => DATI.fasce.find(f => toMin(slot) >= toMin(f.raccolta_da) && toMin(slot) <= toMin(f.raccolta_a)) || DATI.fasce[0];
+// feriali: mattina andata e pomeriggio ritorno; weekend e festivi: tutto il giorno, andata e ritorno
+const fasceDi = (g) => g.fasce || DATI.fasce;
+const festivoG = (g) => g.tipo === 'festivo';
+const nomeFascia = (g, f) => festivoG(g) ? `${verso(f.direzione_principale)} ${nomiDir[f.direzione_principale]}` : `${f.nome} · ${verso(f.direzione_principale)} ${nomiDir[f.direzione_principale]}`;
 const puntiFascia = (g, f) => g.direzioni[f.direzione_principale].filter(p => toMin(p.slot) >= toMin(f.raccolta_da) && toMin(p.slot) <= toMin(f.raccolta_a));
-const puntiPrincipali = (g) => DATI.fasce.flatMap(f => puntiFascia(g, f));
+const puntiPrincipali = (g) => fasceDi(g).flatMap(f => puntiFascia(g, f));
+const passoOre = (da, a) => (a - da) > 360 ? 120 : 30;
 // "nel mezzo": dentro la fascia preferita, escludendo i bordi (che di solito sono i più scorrevoli e già noti)
 const MARGINE = DATI.margine_centrale_min ?? 30;
 const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
@@ -227,11 +226,9 @@ function onEsci(e, fn) { e.addEventListener('pointerleave', (ev) => { if (ev.poi
 document.addEventListener('pointerdown', (ev) => { if (!ev.target.closest('svg')) nascondiTip(); });
 
 function tipPunto(g, p) {
-  const fonte = p.n === 0 ? 'solo stima TomTom' : `${p.n} giorn${p.n === 1 ? 'o' : 'i'} di storico (peso ${Math.round(p.peso_storico * 100)}%)`;
-  return `<b>${g.breve}, partenza ${p.slot}</b><br><span class="k">${verso(fasciaDi(p.slot).direzione_principale)} ${nomiDir[fasciaDi(p.slot).direzione_principale]}</span><br>` +
-    `<span class="k">Previsto</span> <b>${fmt(p.previsto)} min</b><br>` +
-    `<span class="k">Forchetta</span> ${fmt(p.basso)}–${fmt(p.alto)} min<br>` +
-    `<span class="k">${fonte}</span>` +
+  return `<b>${g.breve}, partenza ${p.slot}</b><br><span class="k">${verso(p.direzione)} ${nomiDir[p.direzione]}</span><br>` +
+    `<span class="k">Previsto</span> <b>${fmt(p.previsto)} min</b> · arrivi ${arrivo(p)}<br>` +
+    `<span class="k">Di solito tra</span> ${fmt(p.basso)} e ${fmt(p.alto)} min` +
     (p.note && p.note.length ? `<br>⚠︎ ${p.note.join(' · ')}` : '');
 }
 
@@ -239,10 +236,10 @@ function intestazione() {
   $('titolo').textContent = `Traffico ${DATI.partenza} ⇄ ${DATI.arrivo}`;
   const d = new Date(DATI.generato_il);
   $('aggiornato').textContent = 'Aggiornato ' + d.toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-  $('dir').innerHTML = DATI.fasce.map(f => `<b>${f.nome}</b>: ${verso(f.direzione_principale).toLowerCase()} ${nomiDir[f.direzione_principale]}`).join(' · ');
+  $('dir').innerHTML = DATI.fasce.map(f => `<b>${f.nome}</b>: ${verso(f.direzione_principale).toLowerCase()} ${nomiDir[f.direzione_principale]}`).join(' · ') +
+    ' · <b>Weekend e festivi</b>: 8–21, andata e ritorno';
   const avvisi = [];
-  if (DATI.stato.giorni_raccolti < 10) avvisi.push(`Lo storico è ancora giovane (${DATI.stato.giorni_raccolti} giorni raccolti): per ora la previsione si basa soprattutto sulla stima TomTom e diventa più precisa settimana dopo settimana.`);
-  if (DATI.festivi_esclusi.length) avvisi.push('Festivi esclusi: ' + DATI.festivi_esclusi.join(' · '));
+  if ((DATI.festivi_esclusi || []).length) avvisi.push('Festivi esclusi: ' + DATI.festivi_esclusi.join(' · '));
   $('avviso').innerHTML = avvisi.map(a => `<div class="warn">${a}</div>`).join('');
 }
 
@@ -257,11 +254,16 @@ function schedeGiorni() {
     for (const e of (g.eventi || [])) tags.push(`📍 ${e.nome} ${e.da}–${e.a}`);
     if (notteDopo(g.data)) tags.push(`🚧 Tangenziale: chiusure stanotte`);
     let h = `<div class="t">${g.etichetta}${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
-    for (const f of DATI.fasce) {
-      const centro = minimo(puntiCentrali(g, f)), bordo = minimo(puntiPreferiti(g, f));
+    if (g.festivo) tags.unshift(g.festivo);
+    for (const f of fasceDi(g)) {
+      const centro = festivoG(g) ? null : minimo(puntiCentrali(g, f)), bordo = minimo(puntiPreferiti(g, f));
       if (!bordo) continue;
       const v = verso(f.direzione_principale);
-      if (centro) h += `<div class="tip-row">${v}: parti alle <b>${centro.slot}</b> <span style="white-space:nowrap">(${fmt(centro.previsto)} min, arrivi ${arrivo(centro)})</span>` +
+      if (festivoG(g)) {
+        const pp = puntiPreferiti(g, f), peg = pp.reduce((b, p) => p.previsto > b.previsto ? p : b);
+        h += `<div class="tip-row">${v}: meglio alle <b>${bordo.slot}</b> <span style="white-space:nowrap">(${fmt(bordo.previsto)} min)</span>` +
+          (peg.previsto - bordo.previsto >= 3 ? `<br>evita le ${peg.slot} (${fmt(peg.previsto)} min)` : '') + `</div>`;
+      } else if (centro) h += `<div class="tip-row">${v}: parti alle <b>${centro.slot}</b> <span style="white-space:nowrap">(${fmt(centro.previsto)} min, arrivi ${arrivo(centro)})</span>` +
         `<br>ai bordi della fascia: ${bordo.slot} (${fmt(bordo.previsto)} min)</div>`;
       else h += `<div class="tip-row">${v}: parti alle <b>${bordo.slot}</b> (${fmt(bordo.previsto)} min)</div>`;
     }
@@ -281,11 +283,11 @@ function pannelli() {
   const yMax = Math.ceil(Math.max(...tutti.map(p => p.alto)) / 10) * 10;
   const yMin = Math.max(0, Math.floor(Math.min(...tutti.map(p => p.basso)) / 10) * 10 - 0);
 
-  for (const f of DATI.fasce) {
+  for (const f of fasceDi(g)) {
     const da = toMin(f.raccolta_da), a = toMin(f.raccolta_a);
     const pf = puntiFascia(g, f);
     const wrap = document.createElement('div');
-    wrap.innerHTML = `<div class="panel-title"><b>${f.nome} · ${verso(f.direzione_principale)} ${nomiDir[f.direzione_principale]}</b> · fascia preferita ${f.preferita_da}–${f.preferita_a}</div>`;
+    wrap.innerHTML = `<div class="panel-title"><b>${nomeFascia(g, f)}</b>${festivoG(g) ? ' · tutto il giorno' : ` · fascia preferita ${f.preferita_da}–${f.preferita_a}`}</div>`;
     box.appendChild(wrap);
     if (!pf.length) continue;
     const W = 480, H = 230, m = { l: 34, r: 22, t: 10, b: 26 };
@@ -304,7 +306,8 @@ function pannelli() {
       el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('--grid') }, svg);
       el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg).textContent = v;
     }
-    for (let t = Math.ceil(da / 30) * 30; t <= a; t += 30) {
+    const pt = passoOre(da, a);
+    for (let t = Math.ceil(da / pt) * pt; t <= a; t += pt) {
       el('text', { x: x(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`), y: H - 8, 'text-anchor': 'middle' }, svg)
         .textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
     }
@@ -317,19 +320,19 @@ function pannelli() {
     // migliore orario nella fascia preferita
     const pref = pf.filter(p => toMin(p.slot) >= toMin(f.preferita_da) && toMin(p.slot) <= toMin(f.preferita_a));
     if (pref.length) {
-      const centrali = pref.filter(p => toMin(p.slot) >= toMin(f.preferita_da) + MARGINE && toMin(p.slot) <= toMin(f.preferita_a) - MARGINE);
+      const centrali = festivoG(g) ? [] : pref.filter(p => toMin(p.slot) >= toMin(f.preferita_da) + MARGINE && toMin(p.slot) <= toMin(f.preferita_a) - MARGINE);
       const best = minimo(centrali) || minimo(pref);
-      // zona "nel mezzo" evidenziata un po' di più
-      el('rect', { x: x(hhmm(toMin(f.preferita_da) + MARGINE)), y: m.t, width: x(hhmm(toMin(f.preferita_a) - MARGINE)) - x(hhmm(toMin(f.preferita_da) + MARGINE)),
+      // zona "nel mezzo" evidenziata un po' di più (solo nei feriali)
+      if (!festivoG(g)) el('rect', { x: x(hhmm(toMin(f.preferita_da) + MARGINE)), y: m.t, width: x(hhmm(toMin(f.preferita_a) - MARGINE)) - x(hhmm(toMin(f.preferita_da) + MARGINE)),
         height: H - m.t - m.b, fill: css('--series-1'), opacity: 0.06 }, svg);
       const bx = x(best.slot), by = y(best.previsto);
       // etichetta su un "cartellino" con sfondo pieno, sopra il punto (o sotto se non c'è spazio)
       const sopra = by - m.t > 34;
-      const g = el('g', {}, svg);
-      const bg = el('rect', { rx: 6, fill: css('--surface-1'), stroke: css('--series-1'), 'stroke-width': 1.5 }, g);
+      const gr = el('g', {}, svg);
+      const bg = el('rect', { rx: 6, fill: css('--surface-1'), stroke: css('--series-1'), 'stroke-width': 1.5 }, gr);
       const tx = el('text', { x: bx, y: sopra ? by - 16 : by + 25, 'text-anchor': 'middle',
-        style: `fill:${css('--text-primary')};font-weight:600;font-size:12px` }, g);
-      tx.textContent = `Nel mezzo: ${best.slot} · ${fmt(best.previsto)} min · arrivi ${arrivo(best)}`;
+        style: `fill:${css('--text-primary')};font-weight:600;font-size:12px` }, gr);
+      tx.textContent = `${festivoG(g) ? 'Meglio' : 'Nel mezzo'}: ${best.slot} · ${fmt(best.previsto)} min · arrivi ${arrivo(best)}`;
       const bb = tx.getBBox();
       let dx = 0;   // non uscire dai bordi del grafico
       if (bb.x - 6 < m.l) dx = m.l - (bb.x - 6);
@@ -355,8 +358,8 @@ function pannelli() {
   }
 
   // tabella
-  let t = '<table><tr><th>Partenza</th><th>Tratta</th><th>Previsto</th><th>Forchetta</th><th>Stima TomTom</th><th>Storico</th><th>Giorni storico</th></tr>';
-  for (const p of punti) t += `<tr><td>${p.slot}</td><td>${verso(fasciaDi(p.slot).direzione_principale)}</td><td>${fmt(p.previsto)}</td><td>${fmt(p.basso)}–${fmt(p.alto)}</td><td>${fmt(p.tomtom)}</td><td>${fmt(p.storico)}</td><td>${p.n}</td></tr>`;
+  let t = '<table><tr><th>Partenza</th><th>Tratta</th><th>Previsto</th><th>Di solito tra</th><th>Arrivo</th></tr>';
+  for (const p of punti) t += `<tr><td>${p.slot}</td><td>${verso(p.direzione)}</td><td>${fmt(p.previsto)} min</td><td>${fmt(p.basso)}–${fmt(p.alto)}</td><td>${arrivo(p)}</td></tr>`;
   $('tabella').innerHTML = t + '</table>';
 }
 
@@ -373,18 +376,22 @@ function heatmap() {
   // spazio tra mattina e pomeriggio
   const cols = []; let gap = 0;
   slots.forEach((s, i) => { if (i && toMin(s) - toMin(slots[i - 1]) > 60) gap += 14; cols.push({ s, off: gap }); });
-  const cw = 22, ch = 30, lw = 70, top = 22;
-  const W = lw + cols.length * cw + gap + 4, H = top + DATI.giorni.length * ch + 4;
+  // una riga per i feriali; per weekend e festivi una riga per l'andata e una per il ritorno
+  const righe = DATI.giorni.flatMap((g, i) => festivoG(g)
+    ? fasceDi(g).map(f => ({ g, i, lab: `${g.breve} ${f.direzione_principale === 'andata' ? '→' : '←'}`, punti: puntiFascia(g, f) }))
+    : [{ g, i, lab: g.breve, punti: puntiPrincipali(g) }]);
+  const cw = 16, ch = 26, lw = 70, top = 22;
+  const W = lw + cols.length * cw + gap + 4, H = top + righe.length * ch + 4;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: Math.max(W, 600), style: 'max-width:100%;min-width:560px', role: 'img',
     'aria-label': 'Mappa di calore dei tempi previsti per giorno e orario' }, box);
   cols.forEach((c, i) => {
-    if (c.s.endsWith(':00')) el('text', { x: lw + i * cw + c.off + cw / 2, y: 14, 'text-anchor': 'middle' }, svg).textContent = c.s.replace(':00', '');
+    if (c.s.endsWith(':00') && toMin(c.s) % 120 === 0) el('text', { x: lw + i * cw + c.off + cw / 2, y: 14, 'text-anchor': 'middle' }, svg).textContent = c.s.replace(':00', '');
   });
-  DATI.giorni.forEach((g, r) => {
-    const yy = top + r * ch;
+  righe.forEach(({ g, i: r, lab: etichettaRiga, punti }, riga) => {
+    const yy = top + riga * ch;
     const lab = el('text', { x: 0, y: yy + ch / 2 + 4, style: r === stato.giorno ? `fill:${css('--text-primary')};font-weight:600` : '' }, svg);
-    lab.textContent = g.breve;
-    const per = Object.fromEntries(puntiPrincipali(g).map(p => [p.slot, p]));
+    lab.textContent = etichettaRiga;
+    const per = Object.fromEntries(punti.map(p => [p.slot, p]));
     cols.forEach((c, i) => {
       const p = per[c.s]; if (!p) return;
       const rect = el('rect', { x: lw + i * cw + c.off + 1, y: yy + 1, width: cw - 2, height: ch - 2, rx: 3, fill: colore(p.previsto) }, svg);
@@ -411,27 +418,6 @@ function cardChiusure() {
   $('chiusure-card').hidden = false;
 }
 
-function infoStato() {
-  const s = DATI.stato;
-  const f = s.fattori_correzione;
-  const li = [];
-  li.push(`Storico raccolto: <b>${s.rilevamenti}</b> rilevamenti in <b>${s.giorni_raccolti}</b> giorni${s.primo_giorno ? ` (dal ${new Date(s.primo_giorno).toLocaleDateString('it-IT')})` : ''}. Un rilevamento ogni 15 minuti nelle fasce orarie, nei giorni lavorativi.`);
-  li.push('Per ogni giorno e orario la previsione unisce la mediana dello storico (stesso giorno della settimana, stesso orario, ultime 10 settimane) con la stima TomTom per quella data. Con 4 giorni di storico sullo stesso orario le due fonti pesano uguale; poi lo storico conta sempre di più.');
-  li.push(`Correzione della stima TomTom in base a quanto il percorso si è discostato finora dal traffico tipico: andata ×${f.andata.toFixed(2)}, ritorno ×${f.ritorno.toFixed(2)}.`);
-  const righe = (s.effetti || []).map(e => {
-    const valore = e.aumento_pct !== undefined ? `+${e.aumento_pct}%` : `×${e.coefficiente.toFixed(2)} sull'impatto indicato`;
-    const stato = e.imparato ? `<b>misurato</b> sul tuo percorso (${e.giorni} giorni)` : `valore di partenza (finora ${e.giorni} giorni osservati)`;
-    return `<tr><td>${e.nome}</td><td>${valore}</td><td style="text-align:left">${stato}</td></tr>`;
-  }).join('');
-  li.push(`Variabili locali che Google Maps e Waze non considerano. Ognuna parte da un valore prudente e, quando si è verificata abbastanza volte, l'app usa l'effetto misurato sul tuo tragitto:<table style="margin-top:6px"><tr><th>Variabile</th><th>Effetto</th><th style="text-align:left">Fonte</th></tr>${righe}</table>`);
-  li.push('Gli eventi (partite, concorsi, fiere, concerti, scioperi) vengono aggiornati ogni mese in automatico. Per oggi, se il traffico misurato adesso è anomalo, le prossime ore vengono corrette e l\'effetto si attenua col passare del tempo.');
-  li.push('La forchetta indica la variabilità normale (dal 20° all\'80° percentile). Incidenti, scioperi e chiusure improvvise non sono prevedibili.');
-  li.push('Festivi e vacanze scolastiche sono gestiti a parte: nei giorni di vacanza si usa lo storico dei soli giorni di vacanza, se ce n\'è abbastanza.');
-  $('stato').innerHTML = li.map(x => `<li>${x}</li>`).join('');
-  let t = '<table><tr><th>Quando</th><th>Direzione</th><th>Durata</th><th>Senza traffico</th><th>Pioggia</th></tr>';
-  for (const r of DATI.ultimi) t += `<tr><td>${new Date(r.timestamp).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td>${r.direzione}</td><td>${fmt(+r.durata_min)} min</td><td>${fmt(+r.senza_traffico_min)} min</td><td>${r.pioggia_mm === '' || r.pioggia_mm == null ? '–' : r.pioggia_mm + ' mm'}</td></tr>`;
-  $('ultimi').innerHTML = DATI.ultimi.length ? t + '</table>' : '<p class="note">Ancora nessun rilevamento.</p>';
-}
 
 function cardAdesso() {
   const a = DATI.adesso;
@@ -477,7 +463,7 @@ function cardPrecisione() {
     <div class="metric"><div class="v">${P.entro_5_min_pct}%</div><div class="k">previsioni entro 5 min</div></div>
     <div class="metric"><div class="v">${P.nella_forchetta_pct}%</div><div class="k">tempi reali dentro la forchetta</div></div>
     <div class="metric"><div class="v" style="font-size:16px;padding-top:5px">${tendenza}</div><div class="k">tendenza</div></div>
-  </div>${confrontoTomTom(P.confronto_tomtom)}<div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni lavorativi · previsione delle 5 del mattino · mattina andata, pomeriggio ritorno${P.esclusi_per_incidenti ? ` · ${P.esclusi_per_incidenti} orari con incidenti sul percorso esclusi dal calcolo` : ''}</div>`;
+  </div>${confrontoTomTom(P.confronto_tomtom)}<div class="sub" style="margin-bottom:10px">Ultimi ${P.giorni} giorni</div>`;
   h += '<div class="chips">' + P.confronti.map((c, i) =>
     `<button aria-pressed="${i === statoConfronto}" data-i="${i}">${c.etichetta} · ±${c.errore_medio_min}′</button>`).join('') + '</div>';
   const haTT = P.confronti.some(c => c.punti.some(p => p.tomtom));
@@ -489,17 +475,19 @@ function cardPrecisione() {
   box.querySelectorAll('.chips button').forEach(b => b.onclick = () => { statoConfronto = +b.dataset.i; cardPrecisione(); });
 
   const c = P.confronti[Math.min(statoConfronto, P.confronti.length - 1)];
-  const punti = c.punti.filter(p => p.direzione === fasciaDi(p.slot).direzione_principale);
+  const fasceC = c.fasce || DATI.fasce;
+  const inFascia = (p, f) => p.direzione === f.direzione_principale && toMin(p.slot) >= toMin(f.raccolta_da) && toMin(p.slot) <= toMin(f.raccolta_a);
+  const punti = c.punti.filter(p => fasceC.some(f => inFascia(p, f)));
   const pann = $('conf-pannelli');
   if (!punti.length) { pann.innerHTML = '<p class="note">Nessun confronto per questa direzione in quel giorno.</p>'; return; }
   const yMax = Math.ceil(Math.max(...punti.map(p => Math.max(p.alto, p.reale, p.tomtom || 0))) / 10) * 10;
   const yMin = Math.max(0, Math.floor(Math.min(...punti.map(p => Math.min(p.basso, p.reale, p.tomtom || 999))) / 10) * 10);
-  for (const f of DATI.fasce) {
+  for (const f of fasceC) {
     const da = toMin(f.raccolta_da), a = toMin(f.raccolta_a);
-    const pf = punti.filter(p => toMin(p.slot) >= da && toMin(p.slot) <= a);
+    const pf = punti.filter(p => inFascia(p, f));
     if (!pf.length) continue;
     const wrap = document.createElement('div');
-    wrap.innerHTML = `<div class="panel-title"><b>${f.nome} · ${verso(f.direzione_principale)}</b></div>`;
+    wrap.innerHTML = `<div class="panel-title"><b>${fasceC.length && fasceC[0].nome === 'Andata' ? verso(f.direzione_principale) : `${f.nome} · ${verso(f.direzione_principale)}`}</b></div>`;
     pann.appendChild(wrap);
     const W = 480, H = 200, m = { l: 34, r: 22, t: 10, b: 26 };
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `Previsto e reale, ${f.nome}` }, null);
@@ -511,7 +499,8 @@ function cardPrecisione() {
       el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('--grid') }, svg);
       el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg).textContent = v;
     }
-    for (let t = Math.ceil(da / 30) * 30; t <= a; t += 30) {
+    const pt = passoOre(da, a);
+    for (let t = Math.ceil(da / pt) * pt; t <= a; t += pt) {
       const lab = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
       el('text', { x: x(lab), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = lab;
     }
@@ -546,11 +535,11 @@ function hero() {
   const scelte = [];
   for (const g of DATI.giorni) {
     if (g.data < oggi) continue;
-    for (const f of DATI.fasce) {
+    for (const f of fasceDi(g)) {
       const dalle = g.data === oggi ? adesso : 0;
       const bordo = minimo(puntiPreferiti(g, f, dalle));
       if (!bordo) continue;
-      scelte.push({ g, f, centro: minimo(puntiCentrali(g, f, dalle)), bordo, peggiore: puntiPreferiti(g, f, dalle).reduce((b, p) => p.previsto > b.previsto ? p : b) });
+      scelte.push({ g, f, centro: festivoG(g) ? null : minimo(puntiCentrali(g, f, dalle)), bordo, peggiore: puntiPreferiti(g, f, dalle).reduce((b, p) => p.previsto > b.previsto ? p : b) });
     }
   }
   if (!scelte.length) { $('hero').innerHTML = ''; return; }
@@ -559,7 +548,7 @@ function hero() {
   const quando = s.g.data === oggi ? 'Oggi' : s.g.data === domani ? 'Domani' : s.g.etichetta;
   const d = s.f.direzione_principale;
   const tags = [...new Set(top.note || [])].map(n => `<span class="tag">${n}</span>`).join('');
-  let h = `<div class="k">${quando} · ${verso(d)} ${nomiDir[d]}${s.centro ? ` · nel mezzo della fascia ${s.f.preferita_da}–${s.f.preferita_a}` : ''}</div>
+  let h = `<div class="k">${quando}${s.g.festivo ? ` (${s.g.festivo})` : ''} · ${verso(d)} ${nomiDir[d]}${s.centro ? ` · nel mezzo della fascia ${s.f.preferita_da}–${s.f.preferita_a}` : ''}</div>
     <div class="ora">Parti alle ${top.slot}</div>
     <div class="min">${fmt(top.previsto)} min · arrivi verso le ${arrivo(top)}</div>
     <div class="det">di solito tra ${fmt(top.basso)} e ${fmt(top.alto)} min` +
@@ -569,7 +558,7 @@ function hero() {
   const dopo = scelte[1];
   if (dopo) {
     const t2 = dopo.centro || dopo.bordo;
-    const q2 = dopo.g === s.g ? (dopo.f.nome === 'Pomeriggio' ? 'nel pomeriggio' : dopo.f.nome.toLowerCase())
+    const q2 = dopo.g === s.g ? (festivoG(dopo.g) ? 'lo stesso giorno' : dopo.f.nome === 'Pomeriggio' ? 'nel pomeriggio' : dopo.f.nome.toLowerCase())
       : dopo.g.data === domani ? 'domani' : dopo.g.etichetta;
     h += `<div class="sec">Poi, ${q2}: ${verso(dopo.f.direzione_principale).toLowerCase()} alle <b>${t2.slot}</b> (${fmt(t2.previsto)} min, arrivi ${arrivo(t2)})</div>`;
   }
@@ -580,7 +569,7 @@ function disegna() {
   schedeGiorni(); pannelli(); heatmap(); cardPrecisione();
 }
 
-intestazione(); infoStato(); cardAdesso(); cardChiusure(); hero();
+intestazione(); cardAdesso(); cardChiusure(); hero();
 setInterval(hero, 60000);   // l'orario consigliato si aggiorna da solo col passare del tempo
 disegna();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', disegna);

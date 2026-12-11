@@ -60,11 +60,17 @@ def rientro(g: date) -> bool:
 
 
 def shopping(g: date, slot: str) -> str | None:
-    nome_fascia = fascia_di(slot)["nome"]
+    """Periodi di shopping di config.json; "orari": ["15:30", "21:00"] limita l'effetto a quelle ore."""
+    from comune import hhmm_a_minuti
+    m = hhmm_a_minuti(slot)
     for s in CONFIG.get("periodi_shopping", []):
         if date.fromisoformat(s["da"]) <= g <= date.fromisoformat(s["a"]):
-            if not s.get("fasce") or nome_fascia in s["fasce"]:
-                return s["nome"]
+            orari = s.get("orari")
+            if orari and not (hhmm_a_minuti(orari[0]) <= m <= hhmm_a_minuti(orari[1])):
+                continue
+            if not orari and s.get("fasce") and fascia_di(slot, g)["nome"] not in s["fasce"]:
+                continue
+            return s["nome"]
     return None
 
 

@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta
 
 import chiusure
 import contesto
-from comune import (CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
+from comune import (fasce_del_giorno, tipo_giorno, CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
                     festivo, giorno_lavorativo, hhmm_a_minuti, ora_locale, percorso, pioggia_prevista,
                     slot_di_raccolta, vacanza_scolastica)
 
@@ -59,12 +59,14 @@ def etichetta(g: date) -> str:
 
 def giorni_da_prevedere(adesso: datetime) -> list[date]:
     giorni, g = [], adesso.date()
-    fine_ultima_fascia = max(hhmm_a_minuti(f["raccolta_a"]) for f in CONFIG["fasce"])
+    fine_ultima_fascia = max(hhmm_a_minuti(f["raccolta_a"]) for f in fasce_del_giorno(g))
     if adesso.hour * 60 + adesso.minute > fine_ultima_fascia:
         g += timedelta(days=1)
-    while len(giorni) < CONFIG["giorni_previsione"]:
-        if giorno_lavorativo(g):
-            giorni.append(g)
+    # tutti i giorni (weekend e festivi compresi) finché non si coprono N giorni lavorativi
+    lavorativi = 0
+    while lavorativi < CONFIG["giorni_previsione"]:
+        giorni.append(g)
+        lavorativi += giorno_lavorativo(g)
         g += timedelta(days=1)
     return giorni
 
@@ -78,7 +80,7 @@ def scarica_tomtom(giorni: list[date]) -> None:
     punti = estremi()
     nuove = 0
     for g in giorni:
-        for slot in slot_di_raccolta():
+        for slot in slot_di_raccolta(g):
             h, m = map(int, slot.split(":"))
             quando = datetime(g.year, g.month, g.day, h, m, tzinfo=TZ)
             if quando <= adesso + timedelta(minutes=2):
@@ -140,8 +142,13 @@ def fattore_correzione(storico, direzione):
 
 def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fattori):
     in_vacanza = vacanza_scolastica(giorno) is not None
-    simili = [r for r in storico if r["direzione"] == direzione
-              and int(r["giorno_settimana"]) == giorno.weekday() and r["slot"] == slot]
+    if giorno.weekday() < 5 and festivo(giorno):
+        # festivo infrasettimanale: si comporta come una domenica (o come altri festivi già visti)
+        simili = [r for r in storico if r["direzione"] == direzione and r["slot"] == slot
+                  and (r["festivo"] or int(r["giorno_settimana"]) == 6)]
+    else:
+        simili = [r for r in storico if r["direzione"] == direzione and not r["festivo"]
+                  and int(r["giorno_settimana"]) == giorno.weekday() and r["slot"] == slot]
     senza_incidenti = [r for r in simili if not contesto.con_incidente(r)]
     if senza_incidenti:   # se c'è solo quello, meglio un dato con incidente che nessun dato (pesa poco: n=1)
         simili = senza_incidenti
@@ -238,9 +245,9 @@ def finalizza(g, base, direzione, meteo_prev, effetti, nowcast, adesso):
     }
 
 
-def consigli(giorno_out):
+def consigli(giorno_out, g):
     out = []
-    for f in CONFIG["fasce"]:
+    for f in fasce_del_giorno(g):
         d = f["direzione_principale"]
         da, a = hhmm_a_minuti(f["preferita_da"]), hhmm_a_minuti(f["preferita_a"])
         punti = [p for p in giorno_out["direzioni"][d] if da <= hhmm_a_minuti(p["slot"]) <= a]
@@ -321,6 +328,7 @@ def precisione(rilevamenti, adesso):
         "scarto_medio_min": round(statistics.mean(x["reale"] - x["previsto"] for x in tutti), 1),
         "entro_5_min_pct": round(100 * sum(e <= 5 for e in errori) / len(errori)),
         "confronti": [{"data": d, "etichetta": etichetta(date.fromisoformat(d)),
+                       "fasce": fasce_del_giorno(date.fromisoformat(d)),
                        "errore_medio_min": round(statistics.mean(abs(x["reale"] - x["previsto"])
                                                                  for x in (validi or per_giorno[d])), 1),
                        "punti": sorted(per_giorno[d], key=lambda x: (x["direzione"], x["slot"]))}
@@ -361,7 +369,7 @@ def main() -> None:
 
     limite = (adesso.date() - timedelta(weeks=SETTIMANE_STORICO)).isoformat()
     tutti = leggi_csv(FILE_RILEVAMENTI)
-    storico = [r for r in tutti if r["data"] >= limite and not r["festivo"]]
+    storico = [r for r in tutti if r["data"] >= limite]   # festivi compresi: servono per weekend e festivi
     tomtom = {(r["data"], r["slot"], r["direzione"]): r["tomtom_min"] for r in leggi_csv(FILE_TOMTOM)}
     fattori = {d: fattore_correzione(storico, d) for d in DIREZIONI}
     effetti = contesto.impara(storico)
@@ -370,7 +378,7 @@ def main() -> None:
     basi = {}
     for g in giorni:
         for d in DIREZIONI:
-            for s in slot_di_raccolta():
+            for s in slot_di_raccolta(g):
                 b = prevedi_base(g, s, d, storico, tomtom, fattori)
                 if b:
                     basi[(g, s, d)] = b
@@ -381,28 +389,31 @@ def main() -> None:
 
     out_giorni = []
     for g in giorni:
-        dirs = {d: [finalizza(g, basi[(g, s, d)], d, meteo_prev, effetti, nowcast, adesso)
-                    for s in slot_di_raccolta() if (g, s, d) in basi] for d in DIREZIONI}
-        mm_fasce = [pioggia_alle(meteo_prev, g, s) for s in slot_di_raccolta()]
+        dirs = {d: [{**finalizza(g, basi[(g, s, d)], d, meteo_prev, effetti, nowcast, adesso), "direzione": d}
+                    for s in slot_di_raccolta(g) if (g, s, d) in basi] for d in DIREZIONI}
+        mm_fasce = [pioggia_alle(meteo_prev, g, s) for s in slot_di_raccolta(g)]
         giorno_out = {
             "data": g.isoformat(),
             "etichetta": etichetta(g),
             "breve": f"{GIORNI_IT[g.weekday()][:3]} {g.day}",
+            "tipo": tipo_giorno(g),
+            "festivo": festivo(g),
+            "fasce": fasce_del_giorno(g),
             "vacanza_scolastica": vacanza_scolastica(g),
             "pioggia_max_mm": round(max(mm_fasce, default=0.0), 1),
             "eventi": [e for e in CONFIG.get("eventi", []) if e.get("data") == g.isoformat()],
             "direzioni": dirs,
         }
-        giorno_out["consigli"] = consigli(giorno_out)
+        giorno_out["consigli"] = consigli(giorno_out, g)
         out_giorni.append(giorno_out)
 
     if scarica and out_giorni:
-        archivia(out_giorni[0], adesso)
+        archivia(out_giorni[0], adesso)   # vale anche per weekend e festivi
 
     esclusi = []
     g = adesso.date()
     while g <= (giorni[-1] if giorni else g):
-        if g.weekday() in CONFIG["giorni_lavorativi"] and festivo(g):
+        if False:   # weekend e festivi ora hanno la loro previsione
             esclusi.append(f"{etichetta(g)}: {festivo(g)}")
         g += timedelta(days=1)
 

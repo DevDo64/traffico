@@ -35,24 +35,44 @@ def minuti_a_hhmm(m: int) -> str:
     return f"{m // 60:02d}:{m % 60:02d}"
 
 
-def slot_di_raccolta() -> list[str]:
-    """Tutti gli orari (HH:MM) in cui si raccolgono i dati."""
+FASCE_FESTIVI_DEFAULT = [
+    {"nome": "Andata", "direzione_principale": "andata", "raccolta_da": "08:00", "raccolta_a": "21:00",
+     "preferita_da": "08:00", "preferita_a": "21:00"},
+    {"nome": "Ritorno", "direzione_principale": "ritorno", "raccolta_da": "08:00", "raccolta_a": "21:00",
+     "preferita_da": "08:00", "preferita_a": "21:00"},
+]
+
+
+def fasce_del_giorno(g: date | None = None) -> list[dict]:
+    """Fasce orarie del giorno: feriali (mattina andata, pomeriggio ritorno) oppure
+    weekend e festivi (tutto il giorno, andata e ritorno)."""
+    if g is None or giorno_lavorativo(g):
+        return CONFIG["fasce"]
+    return CONFIG.get("fasce_festivi", FASCE_FESTIVI_DEFAULT)
+
+
+def tipo_giorno(g: date) -> str:
+    return "lavorativo" if giorno_lavorativo(g) else "festivo"
+
+
+def slot_di_raccolta(g: date | None = None) -> list[str]:
+    """Tutti gli orari (HH:MM) in cui si raccolgono i dati in quel giorno (default: giorno feriale)."""
     passo = CONFIG["intervallo_minuti"]
-    slot = []
-    for f in CONFIG["fasce"]:
+    slot = set()
+    for f in fasce_del_giorno(g):
         m = hhmm_a_minuti(f["raccolta_da"])
         fine = hhmm_a_minuti(f["raccolta_a"])
         while m <= fine:
-            slot.append(minuti_a_hhmm(m))
+            slot.add(minuti_a_hhmm(m))
             m += passo
-    return slot
+    return sorted(slot)
 
 
 def slot_piu_vicino(dt: datetime) -> str | None:
     """Arrotonda l'orario allo slot più vicino; None se fuori dalle fasce."""
     minuti = dt.hour * 60 + dt.minute + dt.second / 60
     migliore, distanza = None, 1e9
-    for s in slot_di_raccolta():
+    for s in slot_di_raccolta(dt.date()):
         d = abs(hhmm_a_minuti(s) - minuti)
         if d < distanza:
             migliore, distanza = s, d
@@ -62,12 +82,14 @@ def slot_piu_vicino(dt: datetime) -> str | None:
     return None
 
 
-def fascia_di(slot: str) -> dict:
+def fascia_di(slot: str, g: date | None = None, direzione: str | None = None) -> dict:
     m = hhmm_a_minuti(slot)
-    for f in CONFIG["fasce"]:
-        if hhmm_a_minuti(f["raccolta_da"]) <= m <= hhmm_a_minuti(f["raccolta_a"]):
+    fasce = fasce_del_giorno(g)
+    for f in fasce:
+        if hhmm_a_minuti(f["raccolta_da"]) <= m <= hhmm_a_minuti(f["raccolta_a"]) and \
+                (direzione is None or f["direzione_principale"] == direzione):
             return f
-    return CONFIG["fasce"][0]
+    return fasce[0]
 
 
 def festivo(g: date) -> str | None:
