@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-11T17:45+01:00",
+ "generato_il": "2026-12-11T18:00+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -381,26 +381,25 @@
      },
      {
       "slot": "18:00",
-      "previsto": 29.0,
-      "basso": 23.9,
-      "alto": 34.0,
+      "previsto": 31.0,
+      "basso": 24.3,
+      "alto": 37.8,
       "tomtom": 27.6,
       "tomtom_puro": 22.3,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 23.9,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
-       "Shopping di Natale",
-       "corretto col traffico di adesso (incidente in corso)"
+       "Shopping di Natale"
       ]
      },
      {
       "slot": "18:15",
-      "previsto": 29.0,
-      "basso": 23.6,
-      "alto": 34.3,
+      "previsto": 25.6,
+      "basso": 21.8,
+      "alto": 29.5,
       "tomtom": 27.0,
       "tomtom_puro": 21.8,
       "storico": null,
@@ -410,14 +409,14 @@
       "note": [
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale",
-       "corretto col traffico di adesso (incidente in corso)"
+       "corretto col traffico di adesso"
       ]
      },
      {
       "slot": "18:30",
-      "previsto": 28.7,
-      "basso": 23.2,
-      "alto": 34.2,
+      "previsto": 26.2,
+      "basso": 22.2,
+      "alto": 30.1,
       "tomtom": 26.3,
       "tomtom_puro": 21.2,
       "storico": null,
@@ -427,14 +426,14 @@
       "note": [
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale",
-       "corretto col traffico di adesso (incidente in corso)"
+       "corretto col traffico di adesso"
       ]
      },
      {
       "slot": "18:45",
-      "previsto": 28.4,
-      "basso": 22.8,
-      "alto": 34.0,
+      "previsto": 26.5,
+      "basso": 22.1,
+      "alto": 30.8,
       "tomtom": 25.7,
       "tomtom_puro": 20.7,
       "storico": null,
@@ -444,14 +443,14 @@
       "note": [
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale",
-       "corretto col traffico di adesso (incidente in corso)"
+       "corretto col traffico di adesso"
       ]
      },
      {
       "slot": "19:00",
-      "previsto": 27.8,
-      "basso": 22.2,
-      "alto": 33.4,
+      "previsto": 26.3,
+      "basso": 21.7,
+      "alto": 31.0,
       "tomtom": 24.9,
       "tomtom_puro": 20.1,
       "storico": null,
@@ -461,7 +460,7 @@
       "note": [
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
        "Shopping di Natale",
-       "corretto col traffico di adesso (incidente in corso)"
+       "corretto col traffico di adesso"
       ]
      }
     ],
@@ -801,26 +800,25 @@
      },
      {
       "slot": "18:00",
-      "previsto": 31.3,
-      "basso": 26.6,
-      "alto": 36.0,
+      "previsto": 35.9,
+      "basso": 28.1,
+      "alto": 43.7,
       "tomtom": 31.7,
       "tomtom_puro": 27.7,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 28.7,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Vesuvio Tattoo Festival alla Mostra d'Oltremare",
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ]
      },
      {
       "slot": "18:15",
-      "previsto": 31.8,
-      "basso": 26.6,
-      "alto": 36.9,
+      "previsto": 30.2,
+      "basso": 25.7,
+      "alto": 34.7,
       "tomtom": 31.0,
       "tomtom_puro": 27.1,
       "storico": null,
@@ -835,9 +833,9 @@
      },
      {
       "slot": "18:30",
-      "previsto": 31.6,
-      "basso": 26.1,
-      "alto": 37.2,
+      "previsto": 30.4,
+      "basso": 25.7,
+      "alto": 35.2,
       "tomtom": 30.0,
       "tomtom_puro": 26.2,
       "storico": null,
@@ -852,9 +850,9 @@
      },
      {
       "slot": "18:45",
-      "previsto": 31.1,
-      "basso": 25.3,
-      "alto": 36.9,
+      "previsto": 30.2,
+      "basso": 25.0,
+      "alto": 35.4,
       "tomtom": 28.9,
       "tomtom_puro": 25.2,
       "storico": null,
@@ -869,9 +867,9 @@
      },
      {
       "slot": "19:00",
-      "previsto": 30.1,
-      "basso": 24.3,
-      "alto": 35.9,
+      "previsto": 29.4,
+      "basso": 24.0,
+      "alto": 34.8,
       "tomtom": 27.5,
       "tomtom_puro": 24.0,
       "storico": null,
@@ -923,12 +921,12 @@
      "fascia": "Pomeriggio",
      "direzione": "ritorno",
      "migliore": {
-      "slot": "18:00",
-      "previsto": 31.3,
-      "basso": 26.6,
-      "alto": 36.0,
-      "tomtom": 31.7,
-      "tomtom_puro": 27.7,
+      "slot": "18:15",
+      "previsto": 30.2,
+      "basso": 25.7,
+      "alto": 34.7,
+      "tomtom": 31.0,
+      "tomtom_puro": 27.1,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
@@ -4576,15 +4574,15 @@
   }
  ],
  "adesso": {
-  "timestamp": "2026-12-11T17:45:06+01:00",
+  "timestamp": "2026-12-11T18:00:06+01:00",
   "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 28.8,
-    "solito_min": 28.5,
+    "durata_min": 23.9,
+    "solito_min": 28.0,
     "senza_traffico_min": 15.6,
-    "differenza_min": 0.3,
+    "differenza_min": -4.1,
     "incidenti": [
      {
       "rilevante": true,
@@ -4598,14 +4596,14 @@
       "lunghezza_km": 0.3
      }
     ],
-    "code": 24,
-    "tipico_min": 23.0
+    "code": 19,
+    "tipico_min": 22.6
    },
    "ritorno": {
-    "durata_min": 29.8,
-    "solito_min": 32.7,
+    "durata_min": 28.7,
+    "solito_min": 32.3,
     "senza_traffico_min": 16.3,
-    "differenza_min": -2.9,
+    "differenza_min": -3.6,
     "incidenti": [
      {
       "rilevante": true,
@@ -4619,30 +4617,30 @@
       "lunghezza_km": 0.3
      }
     ],
-    "code": 23,
-    "tipico_min": 28.6
+    "code": 18,
+    "tipico_min": 28.2
    }
   }
  },
  "precisione": {
   "confronto_tomtom": {
-   "errore_nostro_min": 7.3,
-   "errore_tomtom_min": 8.8,
-   "miglioramento_pct": 16,
-   "nostra_piu_vicina_pct": 58,
+   "errore_nostro_min": 7.4,
+   "errore_tomtom_min": 8.6,
+   "miglioramento_pct": 15,
+   "nostra_piu_vicina_pct": 57,
    "giorni": 3
   },
   "giorni": 3,
   "esclusi_per_incidenti": 32,
-  "errore_medio_min": 7.3,
-  "nella_forchetta_pct": 56,
-  "scarto_medio_min": 5.7,
-  "entro_5_min_pct": 47,
+  "errore_medio_min": 7.4,
+  "nella_forchetta_pct": 55,
+  "scarto_medio_min": 5.5,
+  "entro_5_min_pct": 46,
   "confronti": [
    {
     "data": "2026-12-11",
     "etichetta": "Venerdì 11 dic",
-    "errore_medio_min": 4.3,
+    "errore_medio_min": 4.5,
     "punti": [
      {
       "slot": "07:30",
@@ -4865,6 +4863,16 @@
       "incidente": true
      },
      {
+      "slot": "18:00",
+      "direzione": "andata",
+      "previsto": 32.5,
+      "basso": 25.4,
+      "alto": 39.5,
+      "reale": 23.9,
+      "tomtom": 22.3,
+      "incidente": false
+     },
+     {
       "slot": "07:30",
       "direzione": "ritorno",
       "previsto": 24.4,
@@ -5082,6 +5090,16 @@
       "alto": 44.6,
       "reale": 29.8,
       "tomtom": 28.1,
+      "incidente": false
+     },
+     {
+      "slot": "18:00",
+      "direzione": "ritorno",
+      "previsto": 36.2,
+      "basso": 28.3,
+      "alto": 44.0,
+      "reale": 28.7,
+      "tomtom": 27.7,
       "incidente": false
      }
     ]
@@ -6063,7 +6081,7 @@
   ]
  },
  "stato": {
-  "rilevamenti": 140,
+  "rilevamenti": 142,
   "giorni_raccolti": 3,
   "primo_giorno": "2026-12-09",
   "fattori_correzione": {
@@ -6114,6 +6132,22 @@
   "giorni_pioggia": 0
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-11T18:00:06+01:00",
+   "slot": "18:00",
+   "direzione": "andata",
+   "durata_min": "23.9",
+   "senza_traffico_min": "15.6",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-11T18:00:06+01:00",
+   "slot": "18:00",
+   "direzione": "ritorno",
+   "durata_min": "28.7",
+   "senza_traffico_min": "16.3",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-11T17:45:06+01:00",
    "slot": "17:45",
@@ -6191,22 +6225,6 @@
    "slot": "16:45",
    "direzione": "ritorno",
    "durata_min": "33.3",
-   "senza_traffico_min": "16.3",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-11T16:30:05+01:00",
-   "slot": "16:30",
-   "direzione": "andata",
-   "durata_min": "25.4",
-   "senza_traffico_min": "18.2",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-11T16:30:05+01:00",
-   "slot": "16:30",
-   "direzione": "ritorno",
-   "durata_min": "31.0",
    "senza_traffico_min": "16.3",
    "pioggia_mm": "0.0"
   }
