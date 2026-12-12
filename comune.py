@@ -157,13 +157,18 @@ def coordinate(nome_env: str) -> tuple[float, float]:
     m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*", valore)
     if m:
         return float(m.group(1)), float(m.group(2))
+    # si cerca solo nell'area di Napoli e provincia: evita che una via omonima di un'altra città
+    # venga scelta al posto di quella giusta
+    lat, lon, raggio = CONFIG.get("area_indirizzi", [40.88, 14.27, 40000])
     dati = _get(
         f"{BASE_URL}/search/2/geocode/{requests.utils.quote(valore)}.json",
-        {"key": chiave_api(), "countrySet": "IT", "limit": 1, "language": "it-IT"},
+        {"key": chiave_api(), "countrySet": "IT", "limit": 1, "language": "it-IT",
+         "lat": lat, "lon": lon, "radius": raggio},
     )
     risultati = dati.get("results") or []
     if not risultati:
-        sys.exit(f"TomTom non ha trovato l'indirizzo in {nome_env}: scrivilo in modo più preciso o usa 'lat,lon'.")
+        sys.exit(f"TomTom non ha trovato l'indirizzo in {nome_env} nell'area di Napoli: "
+                 "controlla il nome della via e il comune, oppure usa 'lat,lon'.")
     p = risultati[0]["position"]
     return p["lat"], p["lon"]
 
@@ -200,6 +205,10 @@ def estremi() -> dict:
     """Coordinate di andata e ritorno, prese dai secret."""
     p = coordinate("PARTENZA" + SUFFISSO)
     a = coordinate("ARRIVO" + SUFFISSO)
+    km = _distanza_m(p, a) / 1000
+    if km > CONFIG.get("distanza_max_km", 60):
+        sys.exit(f"Percorso {PERCORSO_ID}: partenza e arrivo risultano a {km:.0f} km in linea d'aria, "
+                 "probabilmente un indirizzo è stato trovato nel posto sbagliato. Controlla i secret o usa 'lat,lon'.")
     return {"andata": (p, a), "ritorno": (a, p)}
 
 
