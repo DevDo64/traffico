@@ -1,12 +1,12 @@
 {
- "timestamp": "2026-12-12T08:15:06+01:00",
- "slot": "08:15",
+ "timestamp": "2026-12-12T08:30:06+01:00",
+ "slot": "08:30",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
    "durata_min": 16.2,
    "senza_traffico_min": 15.6,
-   "tipico_min": 16.9,
+   "tipico_min": 17.1,
    "ritardo_min": 0.0,
    "distanza_km": 15.1,
    "incidenti": [
@@ -57,9 +57,9 @@
    ]
   },
   "ritorno": {
-   "durata_min": 16.9,
+   "durata_min": 17.2,
    "senza_traffico_min": 16.3,
-   "tipico_min": 17.7,
+   "tipico_min": 18.0,
    "ritardo_min": 0.0,
    "distanza_km": 16.2,
    "incidenti": [
