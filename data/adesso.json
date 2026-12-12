@@ -1,15 +1,37 @@
 {
- "timestamp": "2026-12-12T09:30:06+01:00",
- "slot": "09:30",
+ "timestamp": "2026-12-12T09:45:06+01:00",
+ "slot": "09:45",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 17.0,
+   "durata_min": 17.1,
    "senza_traffico_min": 15.6,
-   "tipico_min": 17.7,
-   "ritardo_min": 0.0,
+   "tipico_min": 17.8,
+   "ritardo_min": 0.1,
    "distanza_km": 15.1,
    "incidenti": [
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.5,
+     "lunghezza_km": 1.1
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 2,
+     "descrizione": "Code",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.2,
+     "lunghezza_km": 0.4
+    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -63,6 +85,17 @@
    "ritardo_min": 0.0,
    "distanza_km": 16.2,
    "incidenti": [
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.5,
+     "lunghezza_km": 1.1
+    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
