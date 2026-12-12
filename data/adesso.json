@@ -1,37 +1,15 @@
 {
- "timestamp": "2026-12-12T16:45:05+01:00",
- "slot": "16:45",
+ "timestamp": "2026-12-12T17:00:05+01:00",
+ "slot": "17:00",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 17.3,
+   "durata_min": 17.4,
    "senza_traffico_min": 15.6,
-   "tipico_min": 17.9,
+   "tipico_min": 18.0,
    "ritardo_min": 0.0,
    "distanza_km": 15.1,
    "incidenti": [
-    {
-     "rilevante": true,
-     "categoria": "Veicolo in panne",
-     "gravita": 0,
-     "descrizione": "Veicolo in avaria",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 1.4
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.9,
-     "lunghezza_km": 0.6
-    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -68,34 +46,12 @@
    ]
   },
   "ritorno": {
-   "durata_min": 18.4,
+   "durata_min": 18.2,
    "senza_traffico_min": 16.3,
-   "tipico_min": 18.4,
-   "ritardo_min": 0.9,
+   "tipico_min": 18.7,
+   "ritardo_min": 0.0,
    "distanza_km": 16.2,
    "incidenti": [
-    {
-     "rilevante": true,
-     "categoria": "Veicolo in panne",
-     "gravita": 0,
-     "descrizione": "Veicolo in avaria",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 1.4
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.9,
-     "lunghezza_km": 0.6
-    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
