@@ -1,26 +1,15 @@
 {
- "timestamp": "2026-12-12T09:15:05+01:00",
- "slot": "09:15",
+ "timestamp": "2026-12-12T09:30:06+01:00",
+ "slot": "09:30",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 16.9,
+   "durata_min": 17.0,
    "senza_traffico_min": 15.6,
-   "tipico_min": 17.6,
+   "tipico_min": 17.7,
    "ritardo_min": 0.0,
    "distanza_km": 15.1,
    "incidenti": [
-    {
-     "rilevante": false,
-     "categoria": "Condizioni pericolose",
-     "gravita": 0,
-     "descrizione": "Caduta di oggetti da veicolo in movimento",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 2.3
-    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -70,21 +59,10 @@
   "ritorno": {
    "durata_min": 17.5,
    "senza_traffico_min": 16.3,
-   "tipico_min": 18.3,
+   "tipico_min": 18.4,
    "ritardo_min": 0.0,
    "distanza_km": 16.2,
    "incidenti": [
-    {
-     "rilevante": false,
-     "categoria": "Condizioni pericolose",
-     "gravita": 0,
-     "descrizione": "Caduta di oggetti da veicolo in movimento",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 2.3
-    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
