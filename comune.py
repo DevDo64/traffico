@@ -160,12 +160,13 @@ def coordinate(nome_env: str) -> tuple[float, float]:
     # si cerca solo nell'area di Napoli e provincia: evita che una via omonima di un'altra città
     # venga scelta al posto di quella giusta
     lat, lon, raggio = CONFIG.get("area_indirizzi", [40.88, 14.27, 40000])
-    dati = _get(
-        f"{BASE_URL}/search/2/geocode/{requests.utils.quote(valore)}.json",
-        {"key": chiave_api(), "countrySet": "IT", "limit": 1, "language": "it-IT",
-         "lat": lat, "lon": lon, "radius": raggio},
-    )
-    risultati = dati.get("results") or []
+    url = f"{BASE_URL}/search/2/geocode/{requests.utils.quote(valore)}.json"
+    base = {"key": chiave_api(), "countrySet": "IT", "limit": 1, "language": "it-IT"}
+    risultati = _get(url, base).get("results") or []
+    # prima la ricerca normale (così gli indirizzi già usati non cambiano); se il risultato è fuori
+    # dall'area di Napoli, si ripete la ricerca limitata all'area
+    if not risultati or _distanza_m((lat, lon), (risultati[0]["position"]["lat"], risultati[0]["position"]["lon"])) > raggio:
+        risultati = _get(url, {**base, "lat": lat, "lon": lon, "radius": raggio}).get("results") or []
     if not risultati:
         sys.exit(f"TomTom non ha trovato l'indirizzo in {nome_env} nell'area di Napoli: "
                  "controlla il nome della via e il comune, oppure usa 'lat,lon'.")
