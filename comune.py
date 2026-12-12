@@ -12,9 +12,24 @@ import holidays
 import requests
 
 CARTELLA = Path(__file__).resolve().parent
-DATI = CARTELLA / "data"
 DOCS = CARTELLA / "docs"
+DATI_BASE = CARTELLA / "data"
 CONFIG = json.loads((CARTELLA / "config.json").read_text(encoding="utf-8"))
+
+# Più percorsi: si sceglie con la variabile d'ambiente PERCORSO (default "1").
+# Gli indirizzi stanno SOLO nei secret: PARTENZA/ARRIVO per il percorso 1, PARTENZA_2/ARRIVO_2 per il 2, ecc.
+PERCORSI = CONFIG.get("percorsi") or [{"id": "1", "nome": "Percorso A",
+                                       "nome_partenza": CONFIG.get("nome_partenza", "Partenza"),
+                                       "nome_arrivo": CONFIG.get("nome_arrivo", "Arrivo")}]
+PERCORSO_ID = os.environ.get("PERCORSO", "1")
+PERCORSO = next((p for p in PERCORSI if p["id"] == PERCORSO_ID), PERCORSI[0])
+SUFFISSO = "" if PERCORSO_ID == "1" else f"_{PERCORSO_ID}"
+DATI = DATI_BASE if PERCORSO_ID == "1" else DATI_BASE / f"percorso-{PERCORSO_ID}"
+FILE_PREVISIONE = DOCS / ("previsione.json" if PERCORSO_ID == "1" else f"previsione-{PERCORSO_ID}.json")
+
+
+def percorso_configurato() -> bool:
+    return bool(os.environ.get("PARTENZA" + SUFFISSO, "").strip() and os.environ.get("ARRIVO" + SUFFISSO, "").strip())
 TZ = ZoneInfo(CONFIG["fuso_orario"])
 BASE_URL = os.environ.get("TOMTOM_BASE_URL", "https://api.tomtom.com").rstrip("/")
 DIREZIONI = ("andata", "ritorno")
@@ -183,8 +198,8 @@ def percorso(da: tuple, a: tuple, partenza: datetime | None = None, con_punti: b
 
 def estremi() -> dict:
     """Coordinate di andata e ritorno, prese dai secret."""
-    p = coordinate("PARTENZA")
-    a = coordinate("ARRIVO")
+    p = coordinate("PARTENZA" + SUFFISSO)
+    a = coordinate("ARRIVO" + SUFFISSO)
     return {"andata": (p, a), "ritorno": (a, p)}
 
 

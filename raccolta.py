@@ -10,7 +10,7 @@ import csv
 import json
 import sys
 
-from comune import (CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
+from comune import (PERCORSO_ID, percorso_configurato, CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
                     incidenti_sul_percorso, ora_locale, percorso, pioggia_adesso, slot_piu_vicino,
                     vacanza_scolastica)
 
@@ -42,6 +42,9 @@ def assicura_intestazione(righe_esistenti: list[dict]) -> None:
 
 
 def main() -> None:
+    if not percorso_configurato():
+        print(f"Percorso {PERCORSO_ID}: indirizzi non impostati nei secret, salto.")
+        return
     forza = "--forza" in sys.argv
     adesso = ora_locale()
     oggi = adesso.date()
@@ -52,7 +55,7 @@ def main() -> None:
     if slot is None:
         slot = f"{adesso:%H:%M}"
 
-    DATI.mkdir(exist_ok=True)
+    DATI.mkdir(parents=True, exist_ok=True)
     storico = leggi_storico()
     assicura_intestazione(storico)
     gia_presenti = {(r["data"], r["slot"], r["direzione"]) for r in storico}

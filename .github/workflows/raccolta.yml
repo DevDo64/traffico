@@ -50,6 +50,9 @@ jobs:
           PARTENZA: ${{ secrets.PARTENZA }}
           ARRIVO: ${{ secrets.ARRIVO }}
           TANGENZIALE_PERCORSO: ${{ secrets.TANGENZIALE_PERCORSO }}
+          PARTENZA_2: ${{ secrets.PARTENZA_2 }}
+          ARRIVO_2: ${{ secrets.ARRIVO_2 }}
+          TANGENZIALE_PERCORSO_2: ${{ secrets.TANGENZIALE_PERCORSO_2 }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -61,7 +64,13 @@ jobs:
             sleep 5
             # prende eventuali modifiche (config, previsione TomTom) arrivate nel frattempo
             git pull --rebase -X theirs -q || { git rebase --abort; git reset -q --hard origin/main; }
-            if python raccolta.py && python previsione.py; then
+            # ogni percorso per conto suo: se il secondo fallisce, il primo viene salvato lo stesso
+            ok=0
+            for p in $(python -c "import json; print(' '.join(x['id'] for x in json.load(open('config.json')).get('percorsi', [{'id': '1'}])))"); do
+              if PERCORSO=$p python raccolta.py && PERCORSO=$p python previsione.py; then ok=1
+              else echo "::warning::Percorso $p: rilevamento delle $slot non riuscito."; fi
+            done
+            if [ "$ok" = 1 ]; then
               git add data docs
               if ! git diff --cached --quiet; then
                 git commit -q -m "Rilevamento $(TZ=Europe/Rome date '+%Y-%m-%d %H:%M')"

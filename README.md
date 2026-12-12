@@ -65,6 +65,14 @@ Da lì in poi tutto è automatico.
 La sezione **Previsto vs reale** confronta ogni giorno la previsione delle 5 del mattino con i tempi misurati
 e mostra l'errore medio degli ultimi 15 giorni lavorativi.
 
+## Più percorsi
+I percorsi sono elencati in `config.json` (`percorsi`), con nomi neutri (Percorso A: Punto 1 ⇄ Punto 2,
+Percorso B: Punto 3 ⇄ Punto 4). Gli indirizzi stanno solo nei secret del repository:
+`PARTENZA`/`ARRIVO` per il percorso 1, `PARTENZA_2`/`ARRIVO_2` per il percorso 2 (opzionale
+`TANGENZIALE_PERCORSO_2`). Un percorso senza secret viene semplicemente saltato.
+I dati del percorso 2 stanno in `data/percorso-2/`; nella dashboard si passa da un percorso all'altro
+con i pulsanti in alto (l'ultima scelta viene ricordata).
+
 ## Weekend e festivi
 Sabato, domenica e festivi hanno una previsione propria per tutta la giornata (8:00-21:00), sia
 all'andata sia al ritorno, con il momento migliore per partire. Le fasce si cambiano in `config.json`

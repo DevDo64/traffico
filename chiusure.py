@@ -13,11 +13,11 @@ from urllib.parse import urljoin
 
 import requests
 
-from comune import DATI, ora_locale
+from comune import DATI_BASE, SUFFISSO, ora_locale
 
 SITO = "https://www.tangenzialedinapoli.it"
 PAGINA_VIABILITA = SITO + "/viabilit%C3%A0"
-FILE = DATI / "chiusure_tangenziale.json"
+FILE = DATI_BASE / "chiusure_tangenziale.json"   # comune a tutti i percorsi
 AVVISI_DA_LEGGERE = 3
 HEADERS = {"User-Agent": "Mozilla/5.0 (traffico personale; GitHub Actions)"}
 
@@ -142,7 +142,7 @@ def analizza(righe: list[str], oggi: date) -> list[dict]:
 
 def sul_percorso(voce: dict) -> bool:
     # dal secret TANGENZIALE_PERCORSO (es. "SvincoloA, SvincoloB"): il repository è pubblico
-    nomi = [s.strip().lower() for s in os.environ.get("TANGENZIALE_PERCORSO", "").split(",") if s.strip()]
+    nomi = [s.strip().lower() for s in os.environ.get("TANGENZIALE_PERCORSO" + SUFFISSO, "").split(",") if s.strip()]
     if not nomi:
         return True
     testo = (voce["luogo"] + " " + " ".join(voce["chiusure"])).lower()

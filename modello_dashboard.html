@@ -138,6 +138,7 @@ svg rect[fill="transparent"], svg circle[fill="transparent"] { touch-action: pan
     <div class="sub">Tempi in minuti, partenza all'orario indicato</div>
   </div>
 
+  <div id="percorsi" style="margin-bottom:14px;overflow-x:auto"></div>
   <div id="hero"></div>
   <div id="avviso"></div>
   <div class="card" id="adesso-card" hidden>
@@ -173,14 +174,19 @@ svg rect[fill="transparent"], svg circle[fill="transparent"] { touch-action: pan
 </div>
 
 <script>
-const DATI = __DATI_JSON__;
+const TUTTI = [].concat(__DATI_JSON__);   // un elemento per percorso
+let iPercorso = 0;
+try { iPercorso = Math.min(TUTTI.length - 1, +(localStorage.getItem('percorso') || 0)); } catch (e) {}
+let DATI = TUTTI[iPercorso];
 
 const $ = (id) => document.getElementById(id);
 const css = (n) => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
 const NS = 'http://www.w3.org/2000/svg';
 const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 const fmt = (v) => v == null ? '–' : (Math.round(v)).toString();
-const nomiDir = { andata: `${DATI.partenza} → ${DATI.arrivo}`, ritorno: `${DATI.arrivo} → ${DATI.partenza}` };
+let nomiDir = {};
+const aggiornaNomi = () => { nomiDir = { andata: `${DATI.partenza} → ${DATI.arrivo}`, ritorno: `${DATI.arrivo} → ${DATI.partenza}` }; };
+aggiornaNomi();
 let stato = { giorno: 0 };
 
 function el(tag, attrs = {}, parent) {
@@ -200,7 +206,7 @@ const puntiFascia = (g, f) => g.direzioni[f.direzione_principale].filter(p => to
 const puntiPrincipali = (g) => fasceDi(g).flatMap(f => puntiFascia(g, f));
 const passoOre = (da, a) => (a - da) > 360 ? 120 : 30;
 // "nel mezzo": dentro la fascia preferita, escludendo i bordi (che di solito sono i più scorrevoli e già noti)
-const MARGINE = DATI.margine_centrale_min ?? 30;
+const MARGINE = TUTTI[0].margine_centrale_min ?? 30;
 const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
 const arrivo = (p) => hhmm(toMin(p.slot) + Math.round(p.previsto));
 const minimo = (pp) => pp.length ? pp.reduce((b, p) => p.previsto < b.previsto ? p : b) : null;
@@ -233,7 +239,7 @@ function tipPunto(g, p) {
 }
 
 function intestazione() {
-  $('titolo').textContent = `Traffico ${DATI.partenza} ⇄ ${DATI.arrivo}`;
+  $('titolo').textContent = TUTTI.length > 1 ? `Traffico · ${DATI.nome_percorso}` : `Traffico ${DATI.partenza} ⇄ ${DATI.arrivo}`;
   const d = new Date(DATI.generato_il);
   $('aggiornato').textContent = 'Aggiornato ' + d.toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   $('dir').innerHTML = DATI.fasce.map(f => `<b>${f.nome}</b>: ${verso(f.direzione_principale).toLowerCase()} ${nomiDir[f.direzione_principale]}`).join(' · ') +
@@ -425,6 +431,7 @@ function cardChiusure() {
 
 function cardAdesso() {
   const a = DATI.adesso;
+  $('adesso-card').hidden = true;
   if (!a) return;
   const card = $('adesso-card'); card.hidden = false;
   const quando = new Date(a.timestamp);
@@ -573,9 +580,24 @@ function disegna() {
   schedeGiorni(); pannelli(); heatmap(); cardPrecisione();
 }
 
-intestazione(); cardAdesso(); cardChiusure(); hero();
+function sceltaPercorso() {
+  const box = $('percorsi');
+  if (TUTTI.length < 2) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="seg" role="group" aria-label="Percorso">' + TUTTI.map((d, i) =>
+    `<button aria-pressed="${i === iPercorso}" data-i="${i}"><b>${d.nome_percorso}</b> · ${d.partenza} ⇄ ${d.arrivo}</button>`).join('') + '</div>';
+  box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    iPercorso = +b.dataset.i; DATI = TUTTI[iPercorso];
+    try { localStorage.setItem('percorso', iPercorso); } catch (e) {}
+    stato.giorno = 0; statoConfronto = 0; tutto();
+  });
+}
+
+function tutto() {
+  aggiornaNomi(); sceltaPercorso(); intestazione(); cardAdesso(); cardChiusure(); hero(); disegna();
+}
+
+tutto();
 setInterval(hero, 60000);   // l'orario consigliato si aggiorna da solo col passare del tempo
-disegna();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', disegna);
 </script>
 </body>

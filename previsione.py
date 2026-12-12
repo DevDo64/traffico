@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta
 
 import chiusure
 import contesto
-from comune import (fasce_del_giorno, tipo_giorno, CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
+from comune import (FILE_PREVISIONE, PERCORSI, PERCORSO, PERCORSO_ID, percorso_configurato, fasce_del_giorno, tipo_giorno, CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
                     festivo, giorno_lavorativo, hhmm_a_minuti, ora_locale, percorso, pioggia_prevista,
                     slot_di_raccolta, vacanza_scolastica)
 
@@ -92,7 +92,7 @@ def scarica_tomtom(giorni: list[date]) -> None:
                     "tomtom_min": r["durata_min"], "scaricato_il": adesso.isoformat(timespec="seconds"),
                 }
                 nuove += 1
-    DATI.mkdir(exist_ok=True)
+    DATI.mkdir(parents=True, exist_ok=True)
     with FILE_TOMTOM.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=CAMPI_TOMTOM)
         w.writeheader()
@@ -104,7 +104,7 @@ def meteo() -> dict[str, float]:
     """Pioggia prevista ora per ora; se Open-Meteo non risponde usa l'ultima copia salvata."""
     try:
         dati = pioggia_prevista()
-        DATI.mkdir(exist_ok=True)
+        DATI.mkdir(parents=True, exist_ok=True)
         FILE_METEO.write_text(json.dumps(dati), encoding="utf-8")
         return dati
     except Exception as e:
@@ -360,7 +360,28 @@ def stato_attuale(fattori, adesso):
 
 # ------------------------------------------------------------------ main
 
+def genera_dashboard() -> None:
+    """Una sola pagina con tutti i percorsi che hanno una previsione."""
+    tutti = []
+    for p in PERCORSI:
+        f = DOCS / ("previsione.json" if p["id"] == "1" else f"previsione-{p['id']}.json")
+        if f.exists():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            d.update({"id": p["id"], "nome_percorso": p.get("nome", f"Percorso {p['id']}")})
+            tutti.append(d)
+    testo = json.dumps(tutti, ensure_ascii=False)
+    modello = (CARTELLA / "modello_dashboard.html").read_text(encoding="utf-8")
+    (DOCS / "index.html").write_text(modello.replace("__DATI_JSON__", testo.replace("</", "<\\/")), encoding="utf-8")
+
+
 def main() -> None:
+    if not percorso_configurato() and "--solo-dashboard" not in sys.argv:
+        print(f"Percorso {PERCORSO_ID}: indirizzi non impostati nei secret, salto la previsione.")
+        genera_dashboard()
+        return
+    if "--solo-dashboard" in sys.argv:
+        genera_dashboard()
+        return
     adesso = ora_locale()
     giorni = giorni_da_prevedere(adesso)
     scarica = "--scarica" in sys.argv
@@ -420,8 +441,8 @@ def main() -> None:
     ultimi = sorted(tutti, key=lambda r: r["timestamp"], reverse=True)[:12]
     dati = {
         "generato_il": adesso.isoformat(timespec="minutes"),
-        "partenza": CONFIG["nome_partenza"],
-        "arrivo": CONFIG["nome_arrivo"],
+        "partenza": PERCORSO.get("nome_partenza", CONFIG.get("nome_partenza")),
+        "arrivo": PERCORSO.get("nome_arrivo", CONFIG.get("nome_arrivo")),
         "fasce": CONFIG["fasce"],
         "margine_centrale_min": CONFIG.get("margine_centrale_min", 30),
         "giorni": out_giorni,
@@ -446,11 +467,10 @@ def main() -> None:
                    for r in ultimi],
     }
     DOCS.mkdir(exist_ok=True)
-    testo = json.dumps(dati, ensure_ascii=False)
-    (DOCS / "previsione.json").write_text(json.dumps(dati, ensure_ascii=False, indent=1), encoding="utf-8")
-    modello = (CARTELLA / "modello_dashboard.html").read_text(encoding="utf-8")
-    (DOCS / "index.html").write_text(modello.replace("__DATI_JSON__", testo.replace("</", "<\\/")), encoding="utf-8")
-    print(f"Previsione aggiornata per {len(out_giorni)} giorni ({len(tutti)} rilevamenti nello storico).")
+    DATI.mkdir(parents=True, exist_ok=True)
+    FILE_PREVISIONE.write_text(json.dumps(dati, ensure_ascii=False, indent=1), encoding="utf-8")
+    genera_dashboard()
+    print(f"Percorso {PERCORSO_ID}: previsione aggiornata per {len(out_giorni)} giorni ({len(tutti)} rilevamenti nello storico).")
 
 
 if __name__ == "__main__":

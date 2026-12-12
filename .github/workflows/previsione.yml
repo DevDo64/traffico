@@ -32,7 +32,16 @@ jobs:
           PARTENZA: ${{ secrets.PARTENZA }}
           ARRIVO: ${{ secrets.ARRIVO }}
           TANGENZIALE_PERCORSO: ${{ secrets.TANGENZIALE_PERCORSO }}
-        run: python previsione.py --scarica
+          PARTENZA_2: ${{ secrets.PARTENZA_2 }}
+          ARRIVO_2: ${{ secrets.ARRIVO_2 }}
+          TANGENZIALE_PERCORSO_2: ${{ secrets.TANGENZIALE_PERCORSO_2 }}
+        run: |
+          ok=0
+          for p in $(python -c "import json; print(' '.join(x['id'] for x in json.load(open('config.json')).get('percorsi', [{'id': '1'}])))"); do
+            if PERCORSO=$p python previsione.py --scarica; then ok=1
+            else echo "::warning::Percorso $p: previsione non riuscita."; fi
+          done
+          [ "$ok" = 1 ]
       - name: Salva i dati
         run: |
           git config user.name "github-actions[bot]"
