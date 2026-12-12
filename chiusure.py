@@ -167,7 +167,7 @@ def main() -> None:
         print(f"Chiusure Tangenziale non aggiornate: {e}")
         return
     futuro = sorted((n for n in notti.values() if n["al"] >= oggi.isoformat()), key=lambda n: n["dal"])
-    DATI.mkdir(exist_ok=True)
+    DATI_BASE.mkdir(exist_ok=True)
     FILE.write_text(json.dumps({"aggiornato_il": ora_locale().isoformat(timespec="minutes"), "notti": futuro},
                                ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Chiusure Tangenziale: {len(futuro)} notti da oggi in poi (da {len(avvisi)} avvisi).")
