@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-13T18:15+01:00",
+ "generato_il": "2026-12-13T18:30+01:00",
  "partenza": "Punto 3",
  "arrivo": "Punto 4",
  "fasce": [
@@ -675,14 +675,14 @@
      },
      {
       "slot": "18:30",
-      "previsto": 29.3,
-      "basso": 22.5,
-      "alto": 36.0,
+      "previsto": 32.4,
+      "basso": 24.2,
+      "alto": 40.6,
       "tomtom": 24.6,
       "tomtom_puro": 25.4,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 30.2,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Napoli-Milan (Serie A, ore 20:45, Maradona)",
@@ -692,9 +692,9 @@
      },
      {
       "slot": "18:45",
-      "previsto": 29.7,
-      "basso": 22.7,
-      "alto": 36.6,
+      "previsto": 29.4,
+      "basso": 22.6,
+      "alto": 36.1,
       "tomtom": 24.6,
       "tomtom_puro": 25.4,
       "storico": null,
@@ -709,9 +709,9 @@
      },
      {
       "slot": "19:00",
-      "previsto": 30.1,
-      "basso": 22.9,
-      "alto": 37.3,
+      "previsto": 29.8,
+      "basso": 22.8,
+      "alto": 36.9,
       "tomtom": 24.7,
       "tomtom_puro": 25.5,
       "storico": null,
@@ -726,9 +726,9 @@
      },
      {
       "slot": "19:15",
-      "previsto": 30.2,
-      "basso": 22.9,
-      "alto": 37.5,
+      "previsto": 30.0,
+      "basso": 22.8,
+      "alto": 37.2,
       "tomtom": 24.6,
       "tomtom_puro": 25.4,
       "storico": null,
@@ -743,9 +743,9 @@
      },
      {
       "slot": "19:30",
-      "previsto": 30.2,
+      "previsto": 30.1,
       "basso": 22.8,
-      "alto": 37.6,
+      "alto": 37.4,
       "tomtom": 24.5,
       "tomtom_puro": 25.3,
       "storico": null,
@@ -760,9 +760,9 @@
      },
      {
       "slot": "19:45",
-      "previsto": 30.3,
+      "previsto": 30.1,
       "basso": 22.8,
-      "alto": 37.7,
+      "alto": 37.5,
       "tomtom": 24.4,
       "tomtom_puro": 25.2,
       "storico": null,
@@ -777,9 +777,9 @@
      },
      {
       "slot": "20:00",
-      "previsto": 30.1,
+      "previsto": 30.0,
       "basso": 22.6,
-      "alto": 37.6,
+      "alto": 37.4,
       "tomtom": 24.2,
       "tomtom_puro": 25.0,
       "storico": null,
@@ -794,9 +794,9 @@
      },
      {
       "slot": "20:15",
-      "previsto": 29.6,
+      "previsto": 29.5,
       "basso": 22.2,
-      "alto": 36.9,
+      "alto": 36.8,
       "tomtom": 23.7,
       "tomtom_puro": 24.5,
       "storico": null,
@@ -812,8 +812,8 @@
      {
       "slot": "20:30",
       "previsto": 29.0,
-      "basso": 21.8,
-      "alto": 36.3,
+      "basso": 21.7,
+      "alto": 36.2,
       "tomtom": 23.2,
       "tomtom_puro": 24.0,
       "storico": null,
@@ -830,7 +830,7 @@
       "slot": "20:45",
       "previsto": 28.3,
       "basso": 21.2,
-      "alto": 35.4,
+      "alto": 35.3,
       "tomtom": 22.6,
       "tomtom_puro": 23.4,
       "storico": null,
@@ -1478,27 +1478,26 @@
      },
      {
       "slot": "18:30",
-      "previsto": 22.2,
-      "basso": 18.3,
-      "alto": 26.1,
+      "previsto": 26.5,
+      "basso": 19.8,
+      "alto": 33.2,
       "tomtom": 21.0,
       "tomtom_puro": 21.5,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 21.1,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Napoli-Milan (Serie A, ore 20:45, Maradona)",
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "ritorno"
      },
      {
       "slot": "18:45",
-      "previsto": 23.1,
-      "basso": 18.6,
-      "alto": 27.6,
+      "previsto": 22.3,
+      "basso": 18.3,
+      "alto": 26.2,
       "tomtom": 21.0,
       "tomtom_puro": 21.5,
       "storico": null,
@@ -1514,9 +1513,9 @@
      },
      {
       "slot": "19:00",
-      "previsto": 23.9,
-      "basso": 18.8,
-      "alto": 28.9,
+      "previsto": 23.2,
+      "basso": 18.6,
+      "alto": 27.8,
       "tomtom": 21.0,
       "tomtom_puro": 21.5,
       "storico": null,
@@ -1532,9 +1531,9 @@
      },
      {
       "slot": "19:15",
-      "previsto": 24.4,
-      "basso": 19.1,
-      "alto": 29.8,
+      "previsto": 23.9,
+      "basso": 18.9,
+      "alto": 29.0,
       "tomtom": 21.0,
       "tomtom_puro": 21.5,
       "storico": null,
@@ -1550,9 +1549,9 @@
      },
      {
       "slot": "19:30",
-      "previsto": 24.9,
-      "basso": 19.2,
-      "alto": 30.6,
+      "previsto": 24.5,
+      "basso": 19.1,
+      "alto": 29.9,
       "tomtom": 21.0,
       "tomtom_puro": 21.5,
       "storico": null,
@@ -1568,9 +1567,9 @@
      },
      {
       "slot": "19:45",
-      "previsto": 25.1,
-      "basso": 19.2,
-      "alto": 31.0,
+      "previsto": 24.8,
+      "basso": 19.1,
+      "alto": 30.5,
       "tomtom": 20.9,
       "tomtom_puro": 21.4,
       "storico": null,
@@ -1586,9 +1585,9 @@
      },
      {
       "slot": "20:00",
-      "previsto": 25.3,
+      "previsto": 25.0,
       "basso": 19.2,
-      "alto": 31.3,
+      "alto": 30.9,
       "tomtom": 20.8,
       "tomtom_puro": 21.3,
       "storico": null,
@@ -1597,15 +1596,16 @@
       "pioggia_mm": 0.0,
       "note": [
        "Napoli-Milan (Serie A, ore 20:45, Maradona)",
-       "Shopping di Natale"
+       "Shopping di Natale",
+       "corretto col traffico di adesso"
       ],
       "direzione": "ritorno"
      },
      {
       "slot": "20:15",
-      "previsto": 25.2,
+      "previsto": 25.0,
       "basso": 19.1,
-      "alto": 31.3,
+      "alto": 31.0,
       "tomtom": 20.6,
       "tomtom_puro": 21.1,
       "storico": null,
@@ -1620,9 +1620,9 @@
      },
      {
       "slot": "20:30",
-      "previsto": 25.0,
+      "previsto": 24.9,
       "basso": 18.9,
-      "alto": 31.1,
+      "alto": 30.9,
       "tomtom": 20.3,
       "tomtom_puro": 20.8,
       "storico": null,
@@ -1637,9 +1637,9 @@
      },
      {
       "slot": "20:45",
-      "previsto": 24.8,
-      "basso": 18.7,
-      "alto": 30.9,
+      "previsto": 24.7,
+      "basso": 18.6,
+      "alto": 30.7,
       "tomtom": 20.0,
       "tomtom_puro": 20.5,
       "storico": null,
@@ -1654,9 +1654,9 @@
      },
      {
       "slot": "21:00",
-      "previsto": 24.6,
-      "basso": 18.5,
-      "alto": 30.8,
+      "previsto": 24.5,
+      "basso": 18.4,
+      "alto": 30.6,
       "tomtom": 19.8,
       "tomtom_puro": 20.3,
       "storico": null,
@@ -1690,13 +1690,13 @@
       "direzione": "andata"
      },
      "peggiore": {
-      "slot": "18:15",
-      "previsto": 32.2,
-      "basso": 24.1,
-      "alto": 40.4,
-      "tomtom": 24.5,
-      "tomtom_puro": 25.3,
-      "storico": 29.9,
+      "slot": "18:30",
+      "previsto": 32.4,
+      "basso": 24.2,
+      "alto": 40.6,
+      "tomtom": 24.6,
+      "tomtom_puro": 25.4,
+      "storico": 30.2,
       "n": 1,
       "peso_storico": 0.2,
       "pioggia_mm": 0.0,
@@ -1727,13 +1727,13 @@
       "direzione": "ritorno"
      },
      "peggiore": {
-      "slot": "18:15",
-      "previsto": 26.4,
-      "basso": 19.7,
-      "alto": 33.1,
+      "slot": "18:30",
+      "previsto": 26.5,
+      "basso": 19.8,
+      "alto": 33.2,
       "tomtom": 21.0,
       "tomtom_puro": 21.5,
-      "storico": 20.9,
+      "storico": 21.1,
       "n": 1,
       "peso_storico": 0.2,
       "pioggia_mm": 0.0,
@@ -6645,44 +6645,56 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-13T18:15:06+01:00",
+  "timestamp": "2026-12-13T18:30:07+01:00",
   "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 29.9,
-    "solito_min": 28.2,
-    "senza_traffico_min": 22.4,
-    "differenza_min": 1.7,
-    "incidenti": [],
-    "code": 3,
-    "tipico_min": 29.1
+    "durata_min": 30.2,
+    "solito_min": 25.3,
+    "senza_traffico_min": 22.5,
+    "differenza_min": 4.9,
+    "incidenti": [
+     {
+      "rilevante": true,
+      "categoria": "Veicolo in panne",
+      "gravita": 0,
+      "descrizione": "Veicolo in avaria",
+      "da": "",
+      "a": "",
+      "strade": "",
+      "ritardo_min": 0.0,
+      "lunghezza_km": 1.5
+     }
+    ],
+    "code": 5,
+    "tipico_min": 26.1
    },
    "ritorno": {
-    "durata_min": 20.9,
-    "solito_min": 20.7,
+    "durata_min": 21.1,
+    "solito_min": 20.8,
     "senza_traffico_min": 19.4,
-    "differenza_min": 0.2,
+    "differenza_min": 0.3,
     "incidenti": [],
     "code": 5,
-    "tipico_min": 21.2
+    "tipico_min": 21.3
    }
   }
  },
  "precisione": {
   "confronto_tomtom": {
-   "errore_nostro_min": 1.6,
+   "errore_nostro_min": 1.7,
    "errore_tomtom_min": 0.9,
-   "miglioramento_pct": -78,
+   "miglioramento_pct": -86,
    "nostra_piu_vicina_pct": 3,
    "giorni": 1
   },
   "giorni": 1,
-  "esclusi_per_incidenti": 0,
-  "errore_medio_min": 1.6,
-  "nella_forchetta_pct": 93,
-  "scarto_medio_min": -0.6,
-  "entro_5_min_pct": 84,
+  "esclusi_per_incidenti": 1,
+  "errore_medio_min": 1.7,
+  "nella_forchetta_pct": 94,
+  "scarto_medio_min": -0.7,
+  "entro_5_min_pct": 83,
   "confronti": [
    {
     "data": "2026-12-13",
@@ -6705,7 +6717,7 @@
       "preferita_a": "21:00"
      }
     ],
-    "errore_medio_min": 1.6,
+    "errore_medio_min": 1.7,
     "punti": [
      {
       "slot": "08:00",
@@ -7088,6 +7100,16 @@
       "incidente": false
      },
      {
+      "slot": "18:30",
+      "direzione": "andata",
+      "previsto": 31.0,
+      "basso": 23.1,
+      "alto": 38.8,
+      "reale": 30.2,
+      "tomtom": 24.6,
+      "incidente": true
+     },
+     {
       "slot": "08:00",
       "direzione": "ritorno",
       "previsto": 19.7,
@@ -7466,13 +7488,23 @@
       "reale": 20.9,
       "tomtom": 21.1,
       "incidente": false
+     },
+     {
+      "slot": "18:30",
+      "direzione": "ritorno",
+      "previsto": 26.6,
+      "basso": 19.9,
+      "alto": 33.3,
+      "reale": 21.1,
+      "tomtom": 21.1,
+      "incidente": false
      }
     ]
    }
   ]
  },
  "stato": {
-  "rilevamenti": 76,
+  "rilevamenti": 78,
   "giorni_raccolti": 1,
   "primo_giorno": "2026-12-13",
   "fattori_correzione": {
@@ -7523,6 +7555,22 @@
   "giorni_pioggia": 0
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-13T18:30:07+01:00",
+   "slot": "18:30",
+   "direzione": "andata",
+   "durata_min": "30.2",
+   "senza_traffico_min": "22.5",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-13T18:30:07+01:00",
+   "slot": "18:30",
+   "direzione": "ritorno",
+   "durata_min": "21.1",
+   "senza_traffico_min": "19.4",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-13T18:15:06+01:00",
    "slot": "18:15",
@@ -7600,22 +7648,6 @@
    "slot": "16:15",
    "direzione": "ritorno",
    "durata_min": "19.6",
-   "senza_traffico_min": "20.1",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-13T16:00:07+01:00",
-   "slot": "16:00",
-   "direzione": "andata",
-   "durata_min": "21.4",
-   "senza_traffico_min": "21.2",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-13T16:00:07+01:00",
-   "slot": "16:00",
-   "direzione": "ritorno",
-   "durata_min": "19.4",
    "senza_traffico_min": "20.1",
    "pioggia_mm": "0.0"
   }
