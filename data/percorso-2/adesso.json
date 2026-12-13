@@ -1,10 +1,10 @@
 {
- "timestamp": "2026-12-13T09:45:06+01:00",
- "slot": "09:45",
+ "timestamp": "2026-12-13T10:00:07+01:00",
+ "slot": "10:00",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 22.0,
+   "durata_min": 22.1,
    "senza_traffico_min": 21.4,
    "tipico_min": 23.1,
    "ritardo_min": 0.0,
@@ -20,6 +20,28 @@
      "strade": "",
      "ritardo_min": 0.0,
      "lunghezza_km": 0.1
+    },
+    {
+     "rilevante": false,
+     "categoria": "Condizioni pericolose",
+     "gravita": 0,
+     "descrizione": "Transito di animali",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 3.8
+    },
+    {
+     "rilevante": false,
+     "categoria": "Condizioni pericolose",
+     "gravita": 0,
+     "descrizione": "Transito di animali",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 3.8
     },
     {
      "rilevante": false,
@@ -46,7 +68,7 @@
    ]
   },
   "ritorno": {
-   "durata_min": 19.5,
+   "durata_min": 19.8,
    "senza_traffico_min": 19.4,
    "tipico_min": 20.3,
    "ritardo_min": 0.0,
@@ -62,6 +84,28 @@
      "strade": "",
      "ritardo_min": 0.0,
      "lunghezza_km": 0.1
+    },
+    {
+     "rilevante": false,
+     "categoria": "Condizioni pericolose",
+     "gravita": 0,
+     "descrizione": "Transito di animali",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 3.8
+    },
+    {
+     "rilevante": false,
+     "categoria": "Condizioni pericolose",
+     "gravita": 0,
+     "descrizione": "Transito di animali",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 3.8
     },
     {
      "rilevante": false,
