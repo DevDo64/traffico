@@ -1,3 +1,5 @@
 timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tipico_min,ritardo_min,distanza_km,festivo,vacanza_scolastica,pioggia_mm,evento,incidenti,ritardo_incidenti_min,incidenti_rilevanti
 2026-12-13T08:00:06+01:00,2026-12-13,6,08:00,andata,21.4,21.2,22.4,0.0,23.9,,,0.0,,3,0.0,0
 2026-12-13T08:00:06+01:00,2026-12-13,6,08:00,ritorno,19.6,20.1,20.6,0.0,22.4,,,0.0,,5,0.0,0
+2026-12-13T08:15:07+01:00,2026-12-13,6,08:15,andata,21.6,21.2,22.6,0.0,23.9,,,0.0,,3,0.0,0
+2026-12-13T08:15:07+01:00,2026-12-13,6,08:15,ritorno,19.8,20.1,20.7,0.0,22.4,,,0.0,,5,0.0,0
