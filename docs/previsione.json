@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-13T07:11+01:00",
+ "generato_il": "2026-12-13T08:00+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -61,107 +61,119 @@
     "andata": [
      {
       "slot": "08:00",
-      "previsto": 17.7,
-      "basso": 14.7,
-      "alto": 20.7,
+      "previsto": 17.3,
+      "basso": 14.3,
+      "alto": 20.3,
       "tomtom": 17.7,
       "tomtom_puro": 15.8,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 15.6,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
      {
       "slot": "08:15",
-      "previsto": 17.8,
-      "basso": 14.8,
-      "alto": 20.8,
+      "previsto": 16.4,
+      "basso": 13.7,
+      "alto": 19.2,
       "tomtom": 17.8,
       "tomtom_puro": 15.9,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "08:30",
-      "previsto": 18.2,
-      "basso": 15.2,
-      "alto": 21.2,
+      "previsto": 17.1,
+      "basso": 14.3,
+      "alto": 19.9,
       "tomtom": 18.2,
       "tomtom_puro": 16.2,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "08:45",
-      "previsto": 18.3,
-      "basso": 15.3,
-      "alto": 21.3,
+      "previsto": 17.5,
+      "basso": 14.6,
+      "alto": 20.3,
       "tomtom": 18.3,
       "tomtom_puro": 16.3,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "09:00",
-      "previsto": 18.4,
-      "basso": 15.4,
-      "alto": 21.4,
+      "previsto": 17.7,
+      "basso": 14.8,
+      "alto": 20.6,
       "tomtom": 18.4,
       "tomtom_puro": 16.4,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "09:15",
-      "previsto": 18.6,
-      "basso": 15.6,
-      "alto": 21.6,
+      "previsto": 18.1,
+      "basso": 15.2,
+      "alto": 21.0,
       "tomtom": 18.6,
       "tomtom_puro": 16.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "09:30",
-      "previsto": 18.6,
-      "basso": 15.6,
-      "alto": 21.6,
+      "previsto": 18.2,
+      "basso": 15.3,
+      "alto": 21.1,
       "tomtom": 18.6,
       "tomtom_puro": 16.6,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "09:45",
-      "previsto": 18.6,
-      "basso": 15.6,
-      "alto": 21.6,
+      "previsto": 18.3,
+      "basso": 15.3,
+      "alto": 21.2,
       "tomtom": 18.6,
       "tomtom_puro": 16.6,
       "storico": null,
@@ -173,9 +185,9 @@
      },
      {
       "slot": "10:00",
-      "previsto": 18.7,
-      "basso": 15.7,
-      "alto": 21.7,
+      "previsto": 18.5,
+      "basso": 15.5,
+      "alto": 21.4,
       "tomtom": 18.7,
       "tomtom_puro": 16.7,
       "storico": null,
@@ -187,9 +199,9 @@
      },
      {
       "slot": "10:15",
-      "previsto": 18.8,
-      "basso": 15.8,
-      "alto": 21.8,
+      "previsto": 18.6,
+      "basso": 15.6,
+      "alto": 21.6,
       "tomtom": 18.8,
       "tomtom_puro": 16.8,
       "storico": null,
@@ -201,10 +213,10 @@
      },
      {
       "slot": "10:30",
-      "previsto": 19.0,
-      "basso": 16.0,
-      "alto": 22.0,
-      "tomtom": 19.0,
+      "previsto": 18.7,
+      "basso": 15.8,
+      "alto": 21.7,
+      "tomtom": 18.9,
       "tomtom_puro": 16.9,
       "storico": null,
       "n": 0,
@@ -215,10 +227,10 @@
      },
      {
       "slot": "10:45",
-      "previsto": 19.0,
-      "basso": 16.0,
-      "alto": 22.0,
-      "tomtom": 19.0,
+      "previsto": 18.8,
+      "basso": 15.8,
+      "alto": 21.8,
+      "tomtom": 18.9,
       "tomtom_puro": 16.9,
       "storico": null,
       "n": 0,
@@ -229,9 +241,9 @@
      },
      {
       "slot": "11:00",
-      "previsto": 19.1,
-      "basso": 16.1,
-      "alto": 22.1,
+      "previsto": 19.0,
+      "basso": 16.0,
+      "alto": 22.0,
       "tomtom": 19.1,
       "tomtom_puro": 17.0,
       "storico": null,
@@ -872,23 +884,23 @@
     "ritorno": [
      {
       "slot": "08:00",
-      "previsto": 17.6,
-      "basso": 14.6,
-      "alto": 20.6,
+      "previsto": 17.4,
+      "basso": 14.4,
+      "alto": 20.4,
       "tomtom": 17.6,
       "tomtom_puro": 16.7,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 16.5,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
      {
       "slot": "08:15",
-      "previsto": 17.8,
-      "basso": 14.8,
-      "alto": 20.8,
+      "previsto": 17.1,
+      "basso": 14.2,
+      "alto": 20.0,
       "tomtom": 17.8,
       "tomtom_puro": 16.9,
       "storico": null,
@@ -900,9 +912,9 @@
      },
      {
       "slot": "08:30",
-      "previsto": 18.0,
-      "basso": 15.0,
-      "alto": 21.0,
+      "previsto": 17.4,
+      "basso": 14.5,
+      "alto": 20.3,
       "tomtom": 18.0,
       "tomtom_puro": 17.1,
       "storico": null,
@@ -914,9 +926,9 @@
      },
      {
       "slot": "08:45",
-      "previsto": 18.1,
-      "basso": 15.1,
-      "alto": 21.1,
+      "previsto": 17.7,
+      "basso": 14.7,
+      "alto": 20.6,
       "tomtom": 18.1,
       "tomtom_puro": 17.2,
       "storico": null,
@@ -928,9 +940,9 @@
      },
      {
       "slot": "09:00",
-      "previsto": 18.2,
-      "basso": 15.2,
-      "alto": 21.2,
+      "previsto": 17.9,
+      "basso": 14.9,
+      "alto": 20.8,
       "tomtom": 18.2,
       "tomtom_puro": 17.3,
       "storico": null,
@@ -942,9 +954,9 @@
      },
      {
       "slot": "09:15",
-      "previsto": 18.2,
-      "basso": 15.2,
-      "alto": 21.2,
+      "previsto": 17.9,
+      "basso": 15.0,
+      "alto": 20.9,
       "tomtom": 18.2,
       "tomtom_puro": 17.3,
       "storico": null,
@@ -956,9 +968,9 @@
      },
      {
       "slot": "09:30",
-      "previsto": 18.2,
-      "basso": 15.2,
-      "alto": 21.2,
+      "previsto": 18.0,
+      "basso": 15.0,
+      "alto": 21.0,
       "tomtom": 18.2,
       "tomtom_puro": 17.3,
       "storico": null,
@@ -970,9 +982,9 @@
      },
      {
       "slot": "09:45",
-      "previsto": 18.2,
-      "basso": 15.2,
-      "alto": 21.2,
+      "previsto": 18.0,
+      "basso": 15.1,
+      "alto": 21.0,
       "tomtom": 18.2,
       "tomtom_puro": 17.3,
       "storico": null,
@@ -984,9 +996,9 @@
      },
      {
       "slot": "10:00",
-      "previsto": 18.3,
-      "basso": 15.3,
-      "alto": 21.3,
+      "previsto": 18.2,
+      "basso": 15.2,
+      "alto": 21.2,
       "tomtom": 18.3,
       "tomtom_puro": 17.4,
       "storico": null,
@@ -998,9 +1010,9 @@
      },
      {
       "slot": "10:15",
-      "previsto": 18.4,
-      "basso": 15.4,
-      "alto": 21.4,
+      "previsto": 18.3,
+      "basso": 15.3,
+      "alto": 21.3,
       "tomtom": 18.4,
       "tomtom_puro": 17.5,
       "storico": null,
@@ -1012,9 +1024,9 @@
      },
      {
       "slot": "10:30",
-      "previsto": 18.5,
-      "basso": 15.5,
-      "alto": 21.5,
+      "previsto": 18.4,
+      "basso": 15.4,
+      "alto": 21.4,
       "tomtom": 18.5,
       "tomtom_puro": 17.6,
       "storico": null,
@@ -1026,9 +1038,9 @@
      },
      {
       "slot": "10:45",
-      "previsto": 18.6,
-      "basso": 15.6,
-      "alto": 21.6,
+      "previsto": 18.5,
+      "basso": 15.5,
+      "alto": 21.5,
       "tomtom": 18.6,
       "tomtom_puro": 17.7,
       "storico": null,
@@ -1042,7 +1054,7 @@
       "slot": "11:00",
       "previsto": 18.7,
       "basso": 15.7,
-      "alto": 21.7,
+      "alto": 21.6,
       "tomtom": 18.7,
       "tomtom_puro": 17.8,
       "storico": null,
@@ -1686,17 +1698,19 @@
      "fascia": "Andata",
      "direzione": "andata",
      "migliore": {
-      "slot": "08:00",
-      "previsto": 17.7,
-      "basso": 14.7,
-      "alto": 20.7,
-      "tomtom": 17.7,
-      "tomtom_puro": 15.8,
+      "slot": "08:15",
+      "previsto": 16.4,
+      "basso": 13.7,
+      "alto": 19.2,
+      "tomtom": 17.8,
+      "tomtom_puro": 15.9,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
-      "note": [],
+      "note": [
+       "corretto col traffico di adesso"
+      ],
       "direzione": "andata"
      },
      "peggiore": {
@@ -1723,12 +1737,12 @@
      "fascia": "Ritorno",
      "direzione": "ritorno",
      "migliore": {
-      "slot": "08:00",
-      "previsto": 17.6,
-      "basso": 14.6,
-      "alto": 20.6,
-      "tomtom": 17.6,
-      "tomtom_puro": 16.7,
+      "slot": "08:15",
+      "previsto": 17.1,
+      "basso": 14.2,
+      "alto": 20.0,
+      "tomtom": 17.8,
+      "tomtom_puro": 16.9,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
@@ -1783,36 +1797,40 @@
     }
    ],
    "vacanza_scolastica": null,
-   "pioggia_max_mm": 0.1,
+   "pioggia_max_mm": 0.5,
    "eventi": [],
    "direzioni": {
     "andata": [
      {
       "slot": "07:30",
-      "previsto": 26.7,
-      "basso": 22.7,
-      "alto": 30.7,
+      "previsto": 29.4,
+      "basso": 23.6,
+      "alto": 35.1,
       "tomtom": 26.7,
       "tomtom_puro": 23.8,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
-      "note": [],
+      "pioggia_mm": 0.5,
+      "note": [
+       "pioggia prevista (0.5 mm)"
+      ],
       "direzione": "andata"
      },
      {
       "slot": "07:45",
-      "previsto": 29.6,
-      "basso": 25.2,
-      "alto": 34.0,
+      "previsto": 32.6,
+      "basso": 26.2,
+      "alto": 38.9,
       "tomtom": 29.6,
       "tomtom_puro": 26.4,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
-      "note": [],
+      "pioggia_mm": 0.5,
+      "note": [
+       "pioggia prevista (0.5 mm)"
+      ],
       "direzione": "andata"
      },
      {
@@ -1825,7 +1843,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -1839,7 +1857,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -1853,7 +1871,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -1867,7 +1885,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -1881,7 +1899,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "andata"
      },
@@ -1895,7 +1913,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "andata"
      },
@@ -1909,7 +1927,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "andata"
      },
@@ -1923,7 +1941,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "andata"
      },
@@ -1971,10 +1989,10 @@
      },
      {
       "slot": "15:30",
-      "previsto": 23.8,
-      "basso": 19.7,
-      "alto": 28.0,
-      "tomtom": 22.7,
+      "previsto": 23.7,
+      "basso": 19.6,
+      "alto": 27.9,
+      "tomtom": 22.6,
       "tomtom_puro": 20.2,
       "storico": null,
       "n": 0,
@@ -2213,30 +2231,34 @@
     "ritorno": [
      {
       "slot": "07:30",
-      "previsto": 27.3,
-      "basso": 23.2,
-      "alto": 31.4,
+      "previsto": 30.0,
+      "basso": 24.2,
+      "alto": 35.9,
       "tomtom": 27.3,
       "tomtom_puro": 26.0,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
-      "note": [],
+      "pioggia_mm": 0.5,
+      "note": [
+       "pioggia prevista (0.5 mm)"
+      ],
       "direzione": "ritorno"
      },
      {
       "slot": "07:45",
-      "previsto": 29.3,
-      "basso": 24.9,
-      "alto": 33.7,
+      "previsto": 32.2,
+      "basso": 25.9,
+      "alto": 38.5,
       "tomtom": 29.3,
       "tomtom_puro": 27.9,
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.0,
-      "note": [],
+      "pioggia_mm": 0.5,
+      "note": [
+       "pioggia prevista (0.5 mm)"
+      ],
       "direzione": "ritorno"
      },
      {
@@ -2249,7 +2271,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2263,7 +2285,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2277,7 +2299,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2291,7 +2313,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2305,7 +2327,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2319,7 +2341,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2333,7 +2355,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2347,7 +2369,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.2,
       "note": [],
       "direzione": "ritorno"
      },
@@ -2663,7 +2685,7 @@
       "storico": null,
       "n": 0,
       "peso_storico": 0.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -3337,10 +3359,10 @@
      },
      {
       "slot": "10:00",
-      "previsto": 23.5,
-      "basso": 20.0,
-      "alto": 27.0,
-      "tomtom": 23.5,
+      "previsto": 23.4,
+      "basso": 19.9,
+      "alto": 26.9,
+      "tomtom": 23.4,
       "tomtom_puro": 22.3,
       "storico": null,
       "n": 0,
@@ -3859,10 +3881,10 @@
      },
      {
       "slot": "09:15",
-      "previsto": 26.4,
+      "previsto": 26.3,
       "basso": 22.4,
-      "alto": 30.4,
-      "tomtom": 26.4,
+      "alto": 30.2,
+      "tomtom": 26.3,
       "tomtom_puro": 23.5,
       "storico": null,
       "n": 0,
@@ -3873,10 +3895,10 @@
      },
      {
       "slot": "09:30",
-      "previsto": 25.5,
-      "basso": 21.7,
-      "alto": 29.3,
-      "tomtom": 25.5,
+      "previsto": 25.4,
+      "basso": 21.6,
+      "alto": 29.2,
+      "tomtom": 25.4,
       "tomtom_puro": 22.7,
       "storico": null,
       "n": 0,
@@ -5328,10 +5350,10 @@
      },
      {
       "slot": "10:30",
-      "previsto": 27.6,
-      "basso": 23.5,
-      "alto": 31.7,
-      "tomtom": 23.5,
+      "previsto": 27.5,
+      "basso": 23.4,
+      "alto": 31.6,
+      "tomtom": 23.4,
       "tomtom_puro": 22.3,
       "storico": 44.0,
       "n": 1,
@@ -6613,45 +6635,90 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-12T21:00:05+01:00",
-  "eta_min": 612,
+  "timestamp": "2026-12-13T08:00:05+01:00",
+  "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 16.8,
-    "solito_min": 19.1,
+    "durata_min": 15.6,
+    "solito_min": 18.5,
     "senza_traffico_min": 15.6,
-    "differenza_min": -2.3,
+    "differenza_min": -2.9,
     "incidenti": [],
-    "code": 5,
-    "tipico_min": 17.0
+    "code": 0,
+    "tipico_min": 16.5
    },
    "ritorno": {
-    "durata_min": 22.3,
-    "solito_min": 24.2,
-    "senza_traffico_min": 20.2,
+    "durata_min": 16.5,
+    "solito_min": 18.4,
+    "senza_traffico_min": 16.3,
     "differenza_min": -1.9,
     "incidenti": [],
-    "code": 4,
-    "tipico_min": 23.0
+    "code": 0,
+    "tipico_min": 17.5
    }
   }
  },
  "precisione": {
   "confronto_tomtom": {
    "errore_nostro_min": 5.2,
-   "errore_tomtom_min": 5.2,
+   "errore_tomtom_min": 5.1,
    "miglioramento_pct": -1,
-   "nostra_piu_vicina_pct": 45,
-   "giorni": 4
+   "nostra_piu_vicina_pct": 44,
+   "giorni": 5
   },
-  "giorni": 4,
+  "giorni": 5,
   "esclusi_per_incidenti": 33,
   "errore_medio_min": 5.2,
   "nella_forchetta_pct": 60,
   "scarto_medio_min": 1.5,
   "entro_5_min_pct": 67,
   "confronti": [
+   {
+    "data": "2026-12-13",
+    "etichetta": "Domenica 13 dic",
+    "fasce": [
+     {
+      "nome": "Andata",
+      "direzione_principale": "andata",
+      "raccolta_da": "08:00",
+      "raccolta_a": "21:00",
+      "preferita_da": "08:00",
+      "preferita_a": "21:00"
+     },
+     {
+      "nome": "Ritorno",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "08:00",
+      "raccolta_a": "21:00",
+      "preferita_da": "08:00",
+      "preferita_a": "21:00"
+     }
+    ],
+    "errore_medio_min": 1.6,
+    "punti": [
+     {
+      "slot": "08:00",
+      "direzione": "andata",
+      "previsto": 17.7,
+      "basso": 14.7,
+      "alto": 20.7,
+      "reale": 15.6,
+      "tomtom": 15.8,
+      "incidente": false
+     },
+     {
+      "slot": "08:00",
+      "direzione": "ritorno",
+      "previsto": 17.6,
+      "basso": 14.6,
+      "alto": 20.6,
+      "reale": 16.5,
+      "tomtom": 16.7,
+      "incidente": false
+     }
+    ]
+   },
    {
     "data": "2026-12-12",
     "etichetta": "Sabato 12 dic",
@@ -9235,12 +9302,12 @@
   ]
  },
  "stato": {
-  "rilevamenti": 248,
-  "giorni_raccolti": 4,
+  "rilevamenti": 250,
+  "giorni_raccolti": 5,
   "primo_giorno": "2026-12-09",
   "fattori_correzione": {
-   "andata": 1.1213592233009708,
-   "ritorno": 1.05159479212042
+   "andata": 1.121119172090046,
+   "ritorno": 1.0515463917525774
   },
   "effetti": [
    {
@@ -9286,6 +9353,22 @@
   "giorni_pioggia": 0
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-13T08:00:05+01:00",
+   "slot": "08:00",
+   "direzione": "andata",
+   "durata_min": "15.6",
+   "senza_traffico_min": "15.6",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-13T08:00:05+01:00",
+   "slot": "08:00",
+   "direzione": "ritorno",
+   "durata_min": "16.5",
+   "senza_traffico_min": "16.3",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-12T21:00:05+01:00",
    "slot": "21:00",
@@ -9363,22 +9446,6 @@
    "slot": "20:00",
    "direzione": "ritorno",
    "durata_min": "20.8",
-   "senza_traffico_min": "16.3",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-12T19:45:06+01:00",
-   "slot": "19:45",
-   "direzione": "andata",
-   "durata_min": "18.4",
-   "senza_traffico_min": "15.6",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-12T19:45:06+01:00",
-   "slot": "19:45",
-   "direzione": "ritorno",
-   "durata_min": "21.6",
    "senza_traffico_min": "16.3",
    "pioggia_mm": "0.0"
   }
