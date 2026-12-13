@@ -79,3 +79,5 @@ timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tip
 2026-12-13T18:30:07+01:00,2026-12-13,6,18:30,ritorno,21.1,19.4,21.3,0.0,23.7,,,0.0,"Napoli-Milan (Serie A, ore 20:45, Maradona)",9,21.2,0
 2026-12-13T18:45:06+01:00,2026-12-13,6,18:45,andata,30.1,22.5,26.1,4.2,23.8,,,0.0,"Napoli-Milan (Serie A, ore 20:45, Maradona)",12,29.3,1
 2026-12-13T18:45:06+01:00,2026-12-13,6,18:45,ritorno,20.6,19.4,21.3,0.0,23.7,,,0.0,"Napoli-Milan (Serie A, ore 20:45, Maradona)",12,22.8,0
+2026-12-13T19:00:06+01:00,2026-12-13,6,19:00,andata,30.3,22.4,29.5,0.0,16.9,,,0.0,"Napoli-Milan (Serie A, ore 20:45, Maradona)",4,8.3,1
+2026-12-13T19:00:06+01:00,2026-12-13,6,19:00,ritorno,20.6,19.4,21.3,0.0,23.7,,,0.0,"Napoli-Milan (Serie A, ore 20:45, Maradona)",12,26.1,0
