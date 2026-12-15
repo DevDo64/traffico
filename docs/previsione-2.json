@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-15T18:00+01:00",
+ "generato_il": "2026-12-15T18:15+01:00",
  "partenza": "Punto 3",
  "arrivo": "Punto 4",
  "fasce": [
@@ -435,14 +435,14 @@
      },
      {
       "slot": "18:15",
-      "previsto": 40.6,
-      "basso": 30.3,
-      "alto": 51.0,
+      "previsto": 43.3,
+      "basso": 33.1,
+      "alto": 53.5,
       "tomtom": 32.2,
       "tomtom_puro": 31.0,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 50.4,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Esame avvocato alla Mostra d'Oltremare (uscita)",
@@ -452,9 +452,9 @@
      },
      {
       "slot": "18:30",
-      "previsto": 38.9,
-      "basso": 29.2,
-      "alto": 48.6,
+      "previsto": 42.3,
+      "basso": 30.4,
+      "alto": 54.3,
       "tomtom": 31.1,
       "tomtom_puro": 29.9,
       "storico": null,
@@ -463,15 +463,16 @@
       "pioggia_mm": 0.0,
       "note": [
        "Esame avvocato alla Mostra d'Oltremare (uscita)",
-       "Shopping di Natale"
+       "Shopping di Natale",
+       "corretto col traffico di adesso"
       ],
       "direzione": "andata"
      },
      {
       "slot": "18:45",
-      "previsto": 32.5,
-      "basso": 26.4,
-      "alto": 38.5,
+      "previsto": 34.7,
+      "basso": 27.2,
+      "alto": 42.3,
       "tomtom": 30.1,
       "tomtom_puro": 29.0,
       "storico": null,
@@ -479,15 +480,16 @@
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale"
+       "Shopping di Natale",
+       "corretto col traffico di adesso"
       ],
       "direzione": "andata"
      },
      {
       "slot": "19:00",
-      "previsto": 31.1,
-      "basso": 25.4,
-      "alto": 36.8,
+      "previsto": 32.8,
+      "basso": 26.0,
+      "alto": 39.6,
       "tomtom": 29.0,
       "tomtom_puro": 27.9,
       "storico": null,
@@ -495,7 +497,8 @@
       "peso_storico": 0.0,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale"
+       "Shopping di Natale",
+       "corretto col traffico di adesso"
       ],
       "direzione": "andata"
      }
@@ -870,14 +873,14 @@
      },
      {
       "slot": "18:15",
-      "previsto": 31.7,
-      "basso": 24.4,
-      "alto": 38.9,
+      "previsto": 34.3,
+      "basso": 26.2,
+      "alto": 42.4,
       "tomtom": 26.7,
       "tomtom_puro": 26.6,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 35.4,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Esame avvocato alla Mostra d'Oltremare (uscita)",
@@ -887,9 +890,9 @@
      },
      {
       "slot": "18:30",
-      "previsto": 30.7,
-      "basso": 23.7,
-      "alto": 37.8,
+      "previsto": 31.9,
+      "basso": 24.1,
+      "alto": 39.8,
       "tomtom": 25.8,
       "tomtom_puro": 25.7,
       "storico": null,
@@ -904,9 +907,9 @@
      },
      {
       "slot": "18:45",
-      "previsto": 26.0,
-      "basso": 21.6,
-      "alto": 30.3,
+      "previsto": 26.8,
+      "basso": 21.9,
+      "alto": 31.7,
       "tomtom": 25.0,
       "tomtom_puro": 24.9,
       "storico": null,
@@ -920,9 +923,9 @@
      },
      {
       "slot": "19:00",
-      "previsto": 25.1,
-      "basso": 20.8,
-      "alto": 29.4,
+      "previsto": 25.7,
+      "basso": 21.0,
+      "alto": 30.3,
       "tomtom": 24.1,
       "tomtom_puro": 24.0,
       "storico": null,
@@ -8503,43 +8506,43 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-15T18:00:09+01:00",
+  "timestamp": "2026-12-15T18:15:08+01:00",
   "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 45.4,
-    "solito_min": 33.5,
-    "senza_traffico_min": 21.5,
-    "differenza_min": 11.9,
-    "incidenti": [],
-    "code": 29,
-    "tipico_min": 32.2
-   },
-   "ritorno": {
-    "durata_min": 34.5,
-    "solito_min": 34.3,
-    "senza_traffico_min": 23.9,
-    "differenza_min": 0.2,
+    "durata_min": 50.4,
+    "solito_min": 46.3,
+    "senza_traffico_min": 29.4,
+    "differenza_min": 4.1,
     "incidenti": [],
     "code": 21,
-    "tipico_min": 34.2
+    "tipico_min": 44.6
+   },
+   "ritorno": {
+    "durata_min": 35.4,
+    "solito_min": 33.7,
+    "senza_traffico_min": 25.1,
+    "differenza_min": 1.7,
+    "incidenti": [],
+    "code": 16,
+    "tipico_min": 33.6
    }
   }
  },
  "precisione": {
   "confronto_tomtom": {
    "errore_nostro_min": 4.4,
-   "errore_tomtom_min": 4.1,
-   "miglioramento_pct": -6,
+   "errore_tomtom_min": 4.2,
+   "miglioramento_pct": -5,
    "nostra_piu_vicina_pct": 37,
    "giorni": 3
   },
   "giorni": 3,
   "esclusi_per_incidenti": 9,
   "errore_medio_min": 4.4,
-  "nella_forchetta_pct": 70,
-  "scarto_medio_min": 2.1,
+  "nella_forchetta_pct": 69,
+  "scarto_medio_min": 2.2,
   "entro_5_min_pct": 58,
   "confronti": [
    {
@@ -8563,7 +8566,7 @@
       "preferita_a": "18:30"
      }
     ],
-    "errore_medio_min": 5.7,
+    "errore_medio_min": 5.8,
     "punti": [
      {
       "slot": "07:30",
@@ -8796,6 +8799,16 @@
       "incidente": false
      },
      {
+      "slot": "18:15",
+      "direzione": "andata",
+      "previsto": 37.1,
+      "basso": 28.3,
+      "alto": 45.8,
+      "reale": 50.4,
+      "tomtom": 31.0,
+      "incidente": false
+     },
+     {
       "slot": "07:30",
       "direzione": "ritorno",
       "previsto": 27.2,
@@ -9023,6 +9036,16 @@
       "alto": 41.0,
       "reale": 34.5,
       "tomtom": 27.8,
+      "incidente": false
+     },
+     {
+      "slot": "18:15",
+      "direzione": "ritorno",
+      "previsto": 31.8,
+      "basso": 24.3,
+      "alto": 39.2,
+      "reale": 35.4,
+      "tomtom": 26.6,
       "incidente": false
      }
     ]
@@ -10620,7 +10643,7 @@
   ]
  },
  "stato": {
-  "rilevamenti": 200,
+  "rilevamenti": 202,
   "giorni_raccolti": 3,
   "primo_giorno": "2026-12-13",
   "fattori_correzione": {
@@ -10671,6 +10694,22 @@
   "giorni_pioggia": 0
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-15T18:15:08+01:00",
+   "slot": "18:15",
+   "direzione": "andata",
+   "durata_min": "50.4",
+   "senza_traffico_min": "29.4",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-15T18:15:08+01:00",
+   "slot": "18:15",
+   "direzione": "ritorno",
+   "durata_min": "35.4",
+   "senza_traffico_min": "25.1",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-15T18:00:09+01:00",
    "slot": "18:00",
@@ -10749,22 +10788,6 @@
    "direzione": "ritorno",
    "durata_min": "32.5",
    "senza_traffico_min": "20.4",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-15T16:45:08+01:00",
-   "slot": "16:45",
-   "direzione": "andata",
-   "durata_min": "40.1",
-   "senza_traffico_min": "22.4",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-15T16:45:08+01:00",
-   "slot": "16:45",
-   "direzione": "ritorno",
-   "durata_min": "32.3",
-   "senza_traffico_min": "21.3",
    "pioggia_mm": "0.0"
   }
  ]
