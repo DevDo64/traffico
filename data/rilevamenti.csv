@@ -405,3 +405,5 @@ timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tip
 2026-12-15T07:30:05+01:00,2026-12-15,1,07:30,ritorno,32.5,16.3,26.4,11.2,16.2,,,0.0,Esame avvocato alla Mostra d'Oltremare (inizio ore 8),16,60.5,1
 2026-12-15T07:45:05+01:00,2026-12-15,1,07:45,andata,28.8,15.6,27.6,7.4,15.1,,,0.0,Esame avvocato alla Mostra d'Oltremare (inizio ore 8),18,61.7,0
 2026-12-15T07:45:05+01:00,2026-12-15,1,07:45,ritorno,34.1,16.3,28.2,11.6,16.2,,,0.0,Esame avvocato alla Mostra d'Oltremare (inizio ore 8),18,61.7,0
+2026-12-15T08:00:05+01:00,2026-12-15,1,08:00,andata,31.1,15.6,28.8,10.4,15.1,,,,Esame avvocato alla Mostra d'Oltremare (inizio ore 8),19,57.2,0
+2026-12-15T08:00:05+01:00,2026-12-15,1,08:00,ritorno,28.5,16.3,29.1,2.1,16.2,,,,Esame avvocato alla Mostra d'Oltremare (inizio ore 8),17,48.5,0
