@@ -505,3 +505,5 @@ timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tip
 2026-12-16T18:15:06+01:00,2026-12-16,2,18:15,ritorno,42.1,16.3,27.1,20.3,16.2,,,0.0,Esame avvocato alla Mostra d'Oltremare (uscita),26,106.6,0
 2026-12-16T18:30:06+01:00,2026-12-16,2,18:30,andata,37.6,15.6,22.4,16.9,15.1,,,0.0,Esame avvocato alla Mostra d'Oltremare (uscita),28,134.9,1
 2026-12-16T18:30:06+01:00,2026-12-16,2,18:30,ritorno,48.3,25.9,40.8,9.6,17.1,,,0.0,Esame avvocato alla Mostra d'Oltremare (uscita),21,130.7,0
+2026-12-16T18:45:06+01:00,2026-12-16,2,18:45,andata,26.1,15.6,21.8,4.2,15.1,,,0.0,"Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",24,78.4,1
+2026-12-16T18:45:06+01:00,2026-12-16,2,18:45,ritorno,45.8,25.7,39.2,7.7,17.1,,,0.0,"Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",20,76.2,0

@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-16T18:30+01:00",
+ "generato_il": "2026-12-16T18:45+01:00",
  "partenza": "Punto 3",
  "arrivo": "Punto 4",
  "fasce": [
@@ -476,27 +476,26 @@
      },
      {
       "slot": "18:45",
-      "previsto": 45.6,
-      "basso": 31.0,
-      "alto": 60.3,
+      "previsto": 35.4,
+      "basso": 29.1,
+      "alto": 41.6,
       "tomtom": 30.0,
       "tomtom_puro": 28.5,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 47.5,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "andata"
      },
      {
       "slot": "19:00",
-      "previsto": 42.2,
-      "basso": 29.2,
-      "alto": 55.2,
+      "previsto": 38.5,
+      "basso": 27.9,
+      "alto": 49.1,
       "tomtom": 28.8,
       "tomtom_puro": 27.4,
       "storico": null,
@@ -915,27 +914,26 @@
      },
      {
       "slot": "18:45",
-      "previsto": 37.1,
-      "basso": 25.3,
-      "alto": 48.9,
+      "previsto": 27.9,
+      "basso": 23.0,
+      "alto": 32.8,
       "tomtom": 24.7,
       "tomtom_puro": 24.6,
-      "storico": null,
-      "n": 0,
-      "peso_storico": 0.0,
+      "storico": 33.2,
+      "n": 1,
+      "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
        "Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "ritorno"
      },
      {
       "slot": "19:00",
-      "previsto": 34.7,
-      "basso": 24.1,
-      "alto": 45.3,
+      "previsto": 29.0,
+      "basso": 22.1,
+      "alto": 35.9,
       "tomtom": 23.9,
       "tomtom_puro": 23.8,
       "storico": null,
@@ -8481,42 +8479,42 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-16T18:30:09+01:00",
+  "timestamp": "2026-12-16T18:45:09+01:00",
   "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 49.4,
-    "solito_min": 44.8,
-    "senza_traffico_min": 29.1,
-    "differenza_min": 4.6,
+    "durata_min": 47.5,
+    "solito_min": 43.4,
+    "senza_traffico_min": 29.2,
+    "differenza_min": 4.1,
     "incidenti": [],
-    "code": 31,
-    "tipico_min": 42.6
+    "code": 19,
+    "tipico_min": 41.3
    },
    "ritorno": {
-    "durata_min": 39.9,
-    "solito_min": 28.6,
-    "senza_traffico_min": 19.8,
-    "differenza_min": 11.3,
+    "durata_min": 33.2,
+    "solito_min": 26.8,
+    "senza_traffico_min": 20.8,
+    "differenza_min": 6.4,
     "incidenti": [],
-    "code": 25,
-    "tipico_min": 28.5
+    "code": 29,
+    "tipico_min": 26.7
    }
   }
  },
  "precisione": {
   "confronto_tomtom": {
    "errore_nostro_min": 4.6,
-   "errore_tomtom_min": 4.8,
-   "miglioramento_pct": 4,
-   "nostra_piu_vicina_pct": 46,
+   "errore_tomtom_min": 4.9,
+   "miglioramento_pct": 6,
+   "nostra_piu_vicina_pct": 47,
    "giorni": 4
   },
   "giorni": 4,
   "esclusi_per_incidenti": 26,
   "errore_medio_min": 4.6,
-  "nella_forchetta_pct": 69,
+  "nella_forchetta_pct": 68,
   "scarto_medio_min": 2.5,
   "entro_5_min_pct": 55,
   "confronti": [
@@ -8794,6 +8792,16 @@
       "incidente": false
      },
      {
+      "slot": "18:45",
+      "direzione": "andata",
+      "previsto": 37.3,
+      "basso": 27.9,
+      "alto": 46.7,
+      "reale": 47.5,
+      "tomtom": 28.5,
+      "incidente": false
+     },
+     {
       "slot": "07:30",
       "direzione": "ritorno",
       "previsto": 33.5,
@@ -9041,6 +9049,16 @@
       "alto": 38.1,
       "reale": 39.9,
       "tomtom": 25.4,
+      "incidente": false
+     },
+     {
+      "slot": "18:45",
+      "direzione": "ritorno",
+      "previsto": 31.1,
+      "basso": 23.2,
+      "alto": 39.0,
+      "reale": 33.2,
+      "tomtom": 24.6,
       "incidente": false
      }
     ]
@@ -11203,7 +11221,7 @@
   ]
  },
  "stato": {
-  "rilevamenti": 258,
+  "rilevamenti": 260,
   "giorni_raccolti": 4,
   "primo_giorno": "2026-12-13",
   "fattori_correzione": {
@@ -11246,14 +11264,30 @@
    },
    {
     "nome": "Partite",
-    "coefficiente": 1.0,
-    "imparato": false,
-    "giorni": 1
+    "coefficiente": 0.0,
+    "imparato": true,
+    "giorni": 2
    }
   ],
   "giorni_pioggia": 0
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-16T18:45:09+01:00",
+   "slot": "18:45",
+   "direzione": "andata",
+   "durata_min": "47.5",
+   "senza_traffico_min": "29.2",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-16T18:45:09+01:00",
+   "slot": "18:45",
+   "direzione": "ritorno",
+   "durata_min": "33.2",
+   "senza_traffico_min": "20.8",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-16T18:30:09+01:00",
    "slot": "18:30",
@@ -11332,22 +11366,6 @@
    "direzione": "ritorno",
    "durata_min": "42.3",
    "senza_traffico_min": "21.3",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-16T17:00:07+01:00",
-   "slot": "17:00",
-   "direzione": "andata",
-   "durata_min": "41.3",
-   "senza_traffico_min": "22.5",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-16T17:00:07+01:00",
-   "slot": "17:00",
-   "direzione": "ritorno",
-   "durata_min": "36.0",
-   "senza_traffico_min": "20.6",
    "pioggia_mm": "0.0"
   }
  ]
