@@ -63,7 +63,13 @@ jobs:
             sleep "$attesa"
             sleep 5
             # prende eventuali modifiche (config, previsione TomTom) arrivate nel frattempo
-            git pull --rebase -X theirs -q || { git rebase --abort; git reset -q --hard origin/main; }
+            # se GitHub non risponde (problemi di rete) si va avanti lo stesso: il rilevamento
+            # si fa comunque e verrà inviato al primo collegamento riuscito
+            for i in 1 2 3; do
+              git pull --rebase -X theirs -q && break
+              git rebase --abort 2>/dev/null || true
+              sleep 15
+            done
             # ogni percorso per conto suo: se il secondo fallisce, il primo viene salvato lo stesso
             ok=0
             for p in $(python -c "import json; print(' '.join(x['id'] for x in json.load(open('config.json')).get('percorsi', [{'id': '1'}])))"); do
@@ -76,8 +82,10 @@ jobs:
                 git commit -q -m "Rilevamento $(TZ=Europe/Rome date '+%Y-%m-%d %H:%M')"
                 for i in 1 2 3 4 5; do
                   git pull --rebase -X theirs -q && git push -q && break
-                  sleep 10
+                  git rebase --abort 2>/dev/null || true
+                  sleep 20
                 done
+                true   # se l'invio non riesce ora, ci riprova al rilevamento successivo
               fi
             else
               echo "::warning::Rilevamento delle $slot non riuscito, si riprova al prossimo slot."
