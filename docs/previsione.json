@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-17T18:15+01:00",
+ "generato_il": "2026-12-17T18:30+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -427,26 +427,25 @@
      },
      {
       "slot": "18:30",
-      "previsto": 22.9,
-      "basso": 19.5,
-      "alto": 26.4,
+      "previsto": 23.5,
+      "basso": 19.9,
+      "alto": 27.1,
       "tomtom": 23.6,
       "tomtom_puro": 22.0,
-      "storico": 29.2,
+      "storico": 22.6,
       "n": 1,
       "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "andata"
      },
      {
       "slot": "18:45",
-      "previsto": 22.3,
-      "basso": 19.0,
-      "alto": 25.7,
+      "previsto": 23.1,
+      "basso": 19.6,
+      "alto": 26.5,
       "tomtom": 23.1,
       "tomtom_puro": 21.5,
       "storico": 25.7,
@@ -454,16 +453,15 @@
       "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "andata"
      },
      {
       "slot": "19:00",
-      "previsto": 21.5,
-      "basso": 18.3,
-      "alto": 24.8,
+      "previsto": 22.1,
+      "basso": 18.8,
+      "alto": 25.4,
       "tomtom": 22.4,
       "tomtom_puro": 20.9,
       "storico": 22.7,
@@ -471,8 +469,7 @@
       "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "andata"
      }
@@ -854,26 +851,25 @@
      },
      {
       "slot": "18:30",
-      "previsto": 37.2,
-      "basso": 28.2,
-      "alto": 46.3,
+      "previsto": 30.3,
+      "basso": 25.7,
+      "alto": 35.0,
       "tomtom": 27.9,
       "tomtom_puro": 26.7,
-      "storico": 40.1,
+      "storico": 39.2,
       "n": 1,
       "peso_storico": 0.2,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "ritorno"
      },
      {
       "slot": "18:45",
-      "previsto": 34.6,
-      "basso": 26.8,
-      "alto": 42.4,
+      "previsto": 36.3,
+      "basso": 27.4,
+      "alto": 45.2,
       "tomtom": 26.8,
       "tomtom_puro": 25.6,
       "storico": 39.6,
@@ -888,9 +884,9 @@
      },
      {
       "slot": "19:00",
-      "previsto": 31.7,
-      "basso": 25.0,
-      "alto": 38.4,
+      "previsto": 32.9,
+      "basso": 25.4,
+      "alto": 40.4,
       "tomtom": 25.5,
       "tomtom_puro": 24.4,
       "storico": 36.9,
@@ -960,19 +956,18 @@
       "direzione": "ritorno"
      },
      "peggiore": {
-      "slot": "18:30",
-      "previsto": 37.2,
-      "basso": 28.2,
-      "alto": 46.3,
-      "tomtom": 27.9,
-      "tomtom_puro": 26.7,
-      "storico": 40.1,
-      "n": 1,
-      "peso_storico": 0.2,
+      "slot": "17:30",
+      "previsto": 34.6,
+      "basso": 29.3,
+      "alto": 39.9,
+      "tomtom": 30.1,
+      "tomtom_puro": 28.8,
+      "storico": 43.0,
+      "n": 2,
+      "peso_storico": 0.33,
       "pioggia_mm": 0.0,
       "note": [
-       "Shopping di Natale",
-       "corretto col traffico di adesso"
+       "Shopping di Natale"
       ],
       "direzione": "ritorno"
      },
@@ -8435,27 +8430,27 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-17T18:15:05+01:00",
+  "timestamp": "2026-12-17T18:30:05+01:00",
   "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 22.7,
-    "solito_min": 24.6,
+    "durata_min": 22.6,
+    "solito_min": 23.9,
     "senza_traffico_min": 15.6,
-    "differenza_min": -1.9,
+    "differenza_min": -1.3,
     "incidenti": [],
-    "code": 24,
-    "tipico_min": 22.9
+    "code": 21,
+    "tipico_min": 22.3
    },
    "ritorno": {
-    "durata_min": 42.2,
-    "solito_min": 36.6,
-    "senza_traffico_min": 19.7,
-    "differenza_min": 5.6,
+    "durata_min": 39.2,
+    "solito_min": 28.7,
+    "senza_traffico_min": 16.3,
+    "differenza_min": 10.5,
     "incidenti": [],
-    "code": 18,
-    "tipico_min": 35.0
+    "code": 20,
+    "tipico_min": 27.4
    }
   }
  },
@@ -8495,7 +8490,7 @@
       "preferita_a": "18:30"
      }
     ],
-    "errore_medio_min": 5.1,
+    "errore_medio_min": 5.2,
     "punti": [
      {
       "slot": "07:30",
@@ -8748,6 +8743,16 @@
       "incidente": false
      },
      {
+      "slot": "18:30",
+      "direzione": "andata",
+      "previsto": 25.0,
+      "basso": 21.2,
+      "alto": 28.7,
+      "reale": 22.6,
+      "tomtom": 22.0,
+      "incidente": false
+     },
+     {
       "slot": "07:30",
       "direzione": "ritorno",
       "previsto": 27.7,
@@ -8995,6 +9000,16 @@
       "alto": 35.6,
       "reale": 42.2,
       "tomtom": 27.8,
+      "incidente": false
+     },
+     {
+      "slot": "18:30",
+      "direzione": "ritorno",
+      "previsto": 30.5,
+      "basso": 25.9,
+      "alto": 35.1,
+      "reale": 39.2,
+      "tomtom": 26.7,
       "incidente": false
      }
     ]
@@ -14302,7 +14317,7 @@
   ]
  },
  "stato": {
-  "rilevamenti": 560,
+  "rilevamenti": 562,
   "giorni_raccolti": 9,
   "primo_giorno": "2026-12-09",
   "fattori_correzione": {
@@ -14353,6 +14368,22 @@
   "giorni_pioggia": 0
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-17T18:30:05+01:00",
+   "slot": "18:30",
+   "direzione": "andata",
+   "durata_min": "22.6",
+   "senza_traffico_min": "15.6",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-17T18:30:05+01:00",
+   "slot": "18:30",
+   "direzione": "ritorno",
+   "durata_min": "39.2",
+   "senza_traffico_min": "16.3",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-17T18:15:05+01:00",
    "slot": "18:15",
@@ -14431,22 +14462,6 @@
    "direzione": "ritorno",
    "durata_min": "46.0",
    "senza_traffico_min": "16.3",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-17T17:00:06+01:00",
-   "slot": "17:00",
-   "direzione": "andata",
-   "durata_min": "36.8",
-   "senza_traffico_min": "17.4",
-   "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-17T17:00:06+01:00",
-   "slot": "17:00",
-   "direzione": "ritorno",
-   "durata_min": "45.4",
-   "senza_traffico_min": "21.4",
    "pioggia_mm": "0.0"
   }
  ]
