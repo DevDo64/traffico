@@ -261,3 +261,5 @@ timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tip
 2026-12-16T18:45:09+01:00,2026-12-16,2,18:45,ritorno,33.2,20.8,26.7,6.0,24.2,,,0.0,"Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",34,107.4,0
 2026-12-16T19:00:08+01:00,2026-12-16,2,19:00,andata,41.6,22.4,33.5,12.4,16.9,,,0.0,"Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",23,72.9,0
 2026-12-16T19:00:08+01:00,2026-12-16,2,19:00,ritorno,27.4,20.8,25.9,2.0,24.2,,,0.0,"Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)",31,124.2,0
+2026-12-17T07:30:08+01:00,2026-12-17,3,07:30,andata,34.1,21.6,32.6,6.2,22.5,,,0.0,,17,42.8,0
+2026-12-17T07:30:08+01:00,2026-12-17,3,07:30,ritorno,28.2,20.1,28.0,4.4,22.4,,,0.0,,16,30.2,0
