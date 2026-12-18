@@ -11,22 +11,10 @@
   "giorni_previsione": 5,
   "margine_centrale_min": 30,
   "fasce": [
-    {
-      "nome": "Mattina",
-      "direzione_principale": "andata",
-      "raccolta_da": "07:30",
-      "raccolta_a": "10:30",
-      "preferita_da": "08:00",
-      "preferita_a": "10:00"
-    },
-    {
-      "nome": "Pomeriggio",
-      "direzione_principale": "ritorno",
-      "raccolta_da": "15:30",
-      "raccolta_a": "19:00",
-      "preferita_da": "16:00",
-      "preferita_a": "18:30"
-    }
+    {"nome": "Mattina", "direzione_principale": "andata", "raccolta_da": "07:30", "raccolta_a": "10:30", "preferita_da": "08:00", "preferita_a": "10:00"},
+    {"nome": "Mattina", "direzione_principale": "ritorno", "raccolta_da": "07:30", "raccolta_a": "10:30", "preferita_da": "08:00", "preferita_a": "10:00"},
+    {"nome": "Pomeriggio", "direzione_principale": "andata", "raccolta_da": "15:30", "raccolta_a": "19:00", "preferita_da": "16:00", "preferita_a": "18:30"},
+    {"nome": "Pomeriggio", "direzione_principale": "ritorno", "raccolta_da": "15:30", "raccolta_a": "19:00", "preferita_da": "16:00", "preferita_a": "18:30"}
   ],
   "fasce_festivi": [
     {"nome": "Andata", "direzione_principale": "andata", "raccolta_da": "08:00", "raccolta_a": "21:00", "preferita_da": "08:00", "preferita_a": "21:00"},

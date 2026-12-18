@@ -242,8 +242,8 @@ function intestazione() {
   $('titolo').textContent = TUTTI.length > 1 ? `Traffico · ${DATI.nome_percorso}` : `Traffico ${DATI.partenza} ⇄ ${DATI.arrivo}`;
   const d = new Date(DATI.generato_il);
   $('aggiornato').textContent = 'Aggiornato ' + d.toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-  $('dir').innerHTML = DATI.fasce.map(f => `<b>${f.nome}</b>: ${verso(f.direzione_principale).toLowerCase()} ${nomiDir[f.direzione_principale]}`).join(' · ') +
-    ' · <b>Weekend e festivi</b>: 8–21, andata e ritorno';
+  const orari = [...new Map(DATI.fasce.map(f => [f.nome, `${f.raccolta_da}–${f.raccolta_a}`])).values()].join(' e ');
+  $('dir').innerHTML = `<b>Andata</b> ${nomiDir.andata} · <b>Ritorno</b> ${nomiDir.ritorno}<br>Feriali ${orari} · Weekend e festivi 8–21`;
   const avvisi = [];
   if ((DATI.festivi_esclusi || []).length) avvisi.push('Festivi esclusi: ' + DATI.festivi_esclusi.join(' · '));
   $('avviso').innerHTML = avvisi.map(a => `<div class="warn">${a}</div>`).join('');
@@ -264,7 +264,7 @@ function schedeGiorni() {
     for (const f of fasceDi(g)) {
       const centro = festivoG(g) ? null : minimo(puntiCentrali(g, f)), bordo = minimo(puntiPreferiti(g, f));
       if (!bordo) continue;
-      const v = verso(f.direzione_principale);
+      const v = festivoG(g) ? verso(f.direzione_principale) : `${f.nome}, ${verso(f.direzione_principale).toLowerCase()}`;
       if (festivoG(g)) {
         const pp = puntiPreferiti(g, f), peg = pp.reduce((b, p) => p.previsto > b.previsto ? p : b);
         h += `<div class="tip-row">${v}: meglio alle <b>${bordo.slot}</b> <span style="white-space:nowrap">(${fmt(bordo.previsto)} min)</span>` +
@@ -383,9 +383,10 @@ function heatmap() {
   const cols = []; let gap = 0;
   slots.forEach((s, i) => { if (i && toMin(s) - toMin(slots[i - 1]) > 60) gap += 14; cols.push({ s, off: gap }); });
   // una riga per i feriali; per weekend e festivi una riga per l'andata e una per il ritorno
-  const righe = DATI.giorni.flatMap((g, i) => festivoG(g)
-    ? fasceDi(g).map(f => ({ g, i, lab: `${g.breve} ${f.direzione_principale === 'andata' ? '→' : '←'}`, punti: puntiFascia(g, f) }))
-    : [{ g, i, lab: g.breve, punti: puntiPrincipali(g) }]);
+  // una riga per l'andata (→) e una per il ritorno (←) di ogni giorno
+  const righe = DATI.giorni.flatMap((g, i) => ['andata', 'ritorno'].map(d => ({
+    g, i, lab: `${g.breve} ${d === 'andata' ? '→' : '←'}`,
+    punti: fasceDi(g).filter(f => f.direzione_principale === d).flatMap(f => puntiFascia(g, f)) })));
   const cw = 16, ch = 26, lw = 70, top = 22;
   const W = lw + cols.length * cw + gap + 4, H = top + righe.length * ch + 4;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: Math.max(W, 600), style: 'max-width:100%;min-width:560px', role: 'img',

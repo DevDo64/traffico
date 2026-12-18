@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-18T19:03+01:00",
+ "generato_il": "2026-12-18T19:07+01:00",
  "partenza": "Punto 3",
  "arrivo": "Punto 4",
  "fasce": [
@@ -10,6 +10,22 @@
    "raccolta_a": "10:30",
    "preferita_da": "08:00",
    "preferita_a": "10:00"
+  },
+  {
+   "nome": "Mattina",
+   "direzione_principale": "ritorno",
+   "raccolta_da": "07:30",
+   "raccolta_a": "10:30",
+   "preferita_da": "08:00",
+   "preferita_a": "10:00"
+  },
+  {
+   "nome": "Pomeriggio",
+   "direzione_principale": "andata",
+   "raccolta_da": "15:30",
+   "raccolta_a": "19:00",
+   "preferita_da": "16:00",
+   "preferita_a": "18:30"
   },
   {
    "nome": "Pomeriggio",
@@ -3585,6 +3601,22 @@
      "preferita_a": "10:00"
     },
     {
+     "nome": "Mattina",
+     "direzione_principale": "ritorno",
+     "raccolta_da": "07:30",
+     "raccolta_a": "10:30",
+     "preferita_da": "08:00",
+     "preferita_a": "10:00"
+    },
+    {
+     "nome": "Pomeriggio",
+     "direzione_principale": "andata",
+     "raccolta_da": "15:30",
+     "raccolta_a": "19:00",
+     "preferita_da": "16:00",
+     "preferita_a": "18:30"
+    },
+    {
      "nome": "Pomeriggio",
      "direzione_principale": "ritorno",
      "raccolta_da": "15:30",
@@ -4542,6 +4574,83 @@
      "a": "10:00"
     },
     {
+     "fascia": "Mattina",
+     "direzione": "ritorno",
+     "migliore": {
+      "slot": "10:00",
+      "previsto": 29.0,
+      "basso": 23.3,
+      "alto": 34.7,
+      "tomtom": 23.8,
+      "tomtom_puro": 23.2,
+      "storico": 27.4,
+      "n": 2.5,
+      "peso_storico": 0.71,
+      "pioggia_mm": 0.9,
+      "note": [
+       "pioggia prevista (0.9 mm)"
+      ],
+      "direzione": "ritorno"
+     },
+     "peggiore": {
+      "slot": "08:45",
+      "previsto": 38.1,
+      "basso": 30.6,
+      "alto": 45.5,
+      "tomtom": 28.6,
+      "tomtom_puro": 27.9,
+      "storico": 37.0,
+      "n": 2.5,
+      "peso_storico": 0.71,
+      "pioggia_mm": 0.9,
+      "note": [
+       "pioggia prevista (0.9 mm)"
+      ],
+      "direzione": "ritorno"
+     },
+     "da": "08:00",
+     "a": "10:00"
+    },
+    {
+     "fascia": "Pomeriggio",
+     "direzione": "andata",
+     "migliore": {
+      "slot": "16:00",
+      "previsto": 40.9,
+      "basso": 31.2,
+      "alto": 50.7,
+      "tomtom": 29.0,
+      "tomtom_puro": 28.3,
+      "storico": 35.3,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 1.8,
+      "note": [
+       "pioggia prevista (1.8 mm)",
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "peggiore": {
+      "slot": "18:15",
+      "previsto": 48.8,
+      "basso": 39.2,
+      "alto": 58.4,
+      "tomtom": 31.8,
+      "tomtom_puro": 31.0,
+      "storico": 48.4,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "da": "16:00",
+     "a": "18:30"
+    },
+    {
      "fascia": "Pomeriggio",
      "direzione": "ritorno",
      "migliore": {
@@ -4595,6 +4704,22 @@
      "raccolta_a": "10:30",
      "preferita_da": "08:00",
      "preferita_a": "10:00"
+    },
+    {
+     "nome": "Mattina",
+     "direzione_principale": "ritorno",
+     "raccolta_da": "07:30",
+     "raccolta_a": "10:30",
+     "preferita_da": "08:00",
+     "preferita_a": "10:00"
+    },
+    {
+     "nome": "Pomeriggio",
+     "direzione_principale": "andata",
+     "raccolta_da": "15:30",
+     "raccolta_a": "19:00",
+     "preferita_da": "16:00",
+     "preferita_a": "18:30"
     },
     {
      "nome": "Pomeriggio",
@@ -5520,6 +5645,79 @@
      "a": "10:00"
     },
     {
+     "fascia": "Mattina",
+     "direzione": "ritorno",
+     "migliore": {
+      "slot": "10:00",
+      "previsto": 26.6,
+      "basso": 22.6,
+      "alto": 30.6,
+      "tomtom": 24.5,
+      "tomtom_puro": 23.9,
+      "storico": 27.4,
+      "n": 2.5,
+      "peso_storico": 0.71,
+      "pioggia_mm": 0.4,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "peggiore": {
+      "slot": "08:45",
+      "previsto": 34.9,
+      "basso": 29.7,
+      "alto": 40.2,
+      "tomtom": 29.8,
+      "tomtom_puro": 29.0,
+      "storico": 37.0,
+      "n": 2.5,
+      "peso_storico": 0.71,
+      "pioggia_mm": 0.4,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "da": "08:00",
+     "a": "10:00"
+    },
+    {
+     "fascia": "Pomeriggio",
+     "direzione": "andata",
+     "migliore": {
+      "slot": "16:00",
+      "previsto": 37.5,
+      "basso": 30.1,
+      "alto": 44.9,
+      "tomtom": 30.1,
+      "tomtom_puro": 29.4,
+      "storico": 35.3,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "peggiore": {
+      "slot": "18:15",
+      "previsto": 53.9,
+      "basso": 41.1,
+      "alto": 66.7,
+      "tomtom": 32.4,
+      "tomtom_puro": 31.6,
+      "storico": 48.4,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.8,
+      "note": [
+       "pioggia prevista (0.8 mm)",
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "da": "16:00",
+     "a": "18:30"
+    },
+    {
      "fascia": "Pomeriggio",
      "direzione": "ritorno",
      "migliore": {
@@ -5574,6 +5772,22 @@
      "raccolta_a": "10:30",
      "preferita_da": "08:00",
      "preferita_a": "10:00"
+    },
+    {
+     "nome": "Mattina",
+     "direzione_principale": "ritorno",
+     "raccolta_da": "07:30",
+     "raccolta_a": "10:30",
+     "preferita_da": "08:00",
+     "preferita_a": "10:00"
+    },
+    {
+     "nome": "Pomeriggio",
+     "direzione_principale": "andata",
+     "raccolta_da": "15:30",
+     "raccolta_a": "19:00",
+     "preferita_da": "16:00",
+     "preferita_a": "18:30"
     },
     {
      "nome": "Pomeriggio",
@@ -6487,6 +6701,79 @@
      "a": "10:00"
     },
     {
+     "fascia": "Mattina",
+     "direzione": "ritorno",
+     "migliore": {
+      "slot": "10:00",
+      "previsto": 26.4,
+      "basso": 22.5,
+      "alto": 30.4,
+      "tomtom": 24.5,
+      "tomtom_puro": 23.9,
+      "storico": 27.4,
+      "n": 2.0,
+      "peso_storico": 0.67,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "peggiore": {
+      "slot": "08:45",
+      "previsto": 34.6,
+      "basso": 29.4,
+      "alto": 39.8,
+      "tomtom": 29.8,
+      "tomtom_puro": 29.0,
+      "storico": 37.0,
+      "n": 2.0,
+      "peso_storico": 0.67,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "da": "08:00",
+     "a": "10:00"
+    },
+    {
+     "fascia": "Pomeriggio",
+     "direzione": "andata",
+     "migliore": {
+      "slot": "16:00",
+      "previsto": 37.8,
+      "basso": 30.4,
+      "alto": 45.3,
+      "tomtom": 31.3,
+      "tomtom_puro": 30.5,
+      "storico": 35.3,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "peggiore": {
+      "slot": "18:30",
+      "previsto": 49.9,
+      "basso": 38.0,
+      "alto": 61.8,
+      "tomtom": 30.8,
+      "tomtom_puro": 30.1,
+      "storico": 44.6,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Irama al Palapartenope (ore 21)",
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "da": "16:00",
+     "a": "18:30"
+    },
+    {
      "fascia": "Pomeriggio",
      "direzione": "ritorno",
      "migliore": {
@@ -6540,6 +6827,22 @@
      "raccolta_a": "10:30",
      "preferita_da": "08:00",
      "preferita_a": "10:00"
+    },
+    {
+     "nome": "Mattina",
+     "direzione_principale": "ritorno",
+     "raccolta_da": "07:30",
+     "raccolta_a": "10:30",
+     "preferita_da": "08:00",
+     "preferita_a": "10:00"
+    },
+    {
+     "nome": "Pomeriggio",
+     "direzione_principale": "andata",
+     "raccolta_da": "15:30",
+     "raccolta_a": "19:00",
+     "preferita_da": "16:00",
+     "preferita_a": "18:30"
     },
     {
      "nome": "Pomeriggio",
@@ -7437,6 +7740,78 @@
      },
      "da": "08:00",
      "a": "10:00"
+    },
+    {
+     "fascia": "Mattina",
+     "direzione": "ritorno",
+     "migliore": {
+      "slot": "10:00",
+      "previsto": 26.6,
+      "basso": 22.6,
+      "alto": 30.6,
+      "tomtom": 24.6,
+      "tomtom_puro": 24.0,
+      "storico": 27.4,
+      "n": 2.5,
+      "peso_storico": 0.71,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "peggiore": {
+      "slot": "08:45",
+      "previsto": 34.8,
+      "basso": 29.6,
+      "alto": 40.0,
+      "tomtom": 29.2,
+      "tomtom_puro": 28.5,
+      "storico": 37.0,
+      "n": 2.5,
+      "peso_storico": 0.71,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "da": "08:00",
+     "a": "10:00"
+    },
+    {
+     "fascia": "Pomeriggio",
+     "direzione": "andata",
+     "migliore": {
+      "slot": "16:00",
+      "previsto": 37.6,
+      "basso": 30.2,
+      "alto": 45.0,
+      "tomtom": 30.6,
+      "tomtom_puro": 29.9,
+      "storico": 35.3,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "peggiore": {
+      "slot": "18:15",
+      "previsto": 49.2,
+      "basso": 39.6,
+      "alto": 58.9,
+      "tomtom": 33.4,
+      "tomtom_puro": 32.6,
+      "storico": 48.4,
+      "n": 3.0,
+      "peso_storico": 0.75,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Shopping di Natale"
+      ],
+      "direzione": "andata"
+     },
+     "da": "16:00",
+     "a": "18:30"
     },
     {
      "fascia": "Pomeriggio",
@@ -10479,6 +10854,22 @@
      "preferita_a": "10:00"
     },
     {
+     "nome": "Mattina",
+     "direzione_principale": "ritorno",
+     "raccolta_da": "07:30",
+     "raccolta_a": "10:30",
+     "preferita_da": "08:00",
+     "preferita_a": "10:00"
+    },
+    {
+     "nome": "Pomeriggio",
+     "direzione_principale": "andata",
+     "raccolta_da": "15:30",
+     "raccolta_a": "19:00",
+     "preferita_da": "16:00",
+     "preferita_a": "18:30"
+    },
+    {
      "nome": "Pomeriggio",
      "direzione_principale": "ritorno",
      "raccolta_da": "15:30",
@@ -11336,6 +11727,76 @@
      "a": "10:00"
     },
     {
+     "fascia": "Mattina",
+     "direzione": "ritorno",
+     "migliore": {
+      "slot": "10:00",
+      "previsto": 27.4,
+      "basso": 23.3,
+      "alto": 31.5,
+      "tomtom": null,
+      "tomtom_puro": null,
+      "storico": 27.4,
+      "n": 2.5,
+      "peso_storico": 1.0,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "peggiore": {
+      "slot": "09:00",
+      "previsto": 37.5,
+      "basso": 31.9,
+      "alto": 43.1,
+      "tomtom": null,
+      "tomtom_puro": null,
+      "storico": 37.5,
+      "n": 2.5,
+      "peso_storico": 1.0,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "ritorno"
+     },
+     "da": "08:00",
+     "a": "10:00"
+    },
+    {
+     "fascia": "Pomeriggio",
+     "direzione": "andata",
+     "migliore": {
+      "slot": "16:00",
+      "previsto": 35.3,
+      "basso": 30.0,
+      "alto": 40.6,
+      "tomtom": null,
+      "tomtom_puro": null,
+      "storico": 35.3,
+      "n": 3.0,
+      "peso_storico": 1.0,
+      "pioggia_mm": 0.0,
+      "note": [],
+      "direzione": "andata"
+     },
+     "peggiore": {
+      "slot": "18:30",
+      "previsto": 49.1,
+      "basso": 39.5,
+      "alto": 58.6,
+      "tomtom": null,
+      "tomtom_puro": null,
+      "storico": 44.6,
+      "n": 3.0,
+      "peso_storico": 1.0,
+      "pioggia_mm": 0.0,
+      "note": [
+       "Rosario Miraggio al Palapartenope (ore 21)"
+      ],
+      "direzione": "andata"
+     },
+     "da": "16:00",
+     "a": "18:30"
+    },
+    {
      "fascia": "Pomeriggio",
      "direzione": "ritorno",
      "migliore": {
@@ -11376,7 +11837,7 @@
  "chiusure_tangenziale": [],
  "adesso": {
   "timestamp": "2026-12-18T19:03:31+01:00",
-  "eta_min": 0,
+  "eta_min": 4,
   "pioggia_mm": 0.08,
   "direzioni": {
    "andata": {
@@ -11437,6 +11898,22 @@
       "raccolta_a": "10:30",
       "preferita_da": "08:00",
       "preferita_a": "10:00"
+     },
+     {
+      "nome": "Mattina",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "07:30",
+      "raccolta_a": "10:30",
+      "preferita_da": "08:00",
+      "preferita_a": "10:00"
+     },
+     {
+      "nome": "Pomeriggio",
+      "direzione_principale": "andata",
+      "raccolta_da": "15:30",
+      "raccolta_a": "19:00",
+      "preferita_da": "16:00",
+      "preferita_a": "18:30"
      },
      {
       "nome": "Pomeriggio",
@@ -12024,6 +12501,22 @@
       "preferita_a": "10:00"
      },
      {
+      "nome": "Mattina",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "07:30",
+      "raccolta_a": "10:30",
+      "preferita_da": "08:00",
+      "preferita_a": "10:00"
+     },
+     {
+      "nome": "Pomeriggio",
+      "direzione_principale": "andata",
+      "raccolta_da": "15:30",
+      "raccolta_a": "19:00",
+      "preferita_da": "16:00",
+      "preferita_a": "18:30"
+     },
+     {
       "nome": "Pomeriggio",
       "direzione_principale": "ritorno",
       "raccolta_da": "15:30",
@@ -12609,6 +13102,22 @@
       "preferita_a": "10:00"
      },
      {
+      "nome": "Mattina",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "07:30",
+      "raccolta_a": "10:30",
+      "preferita_da": "08:00",
+      "preferita_a": "10:00"
+     },
+     {
+      "nome": "Pomeriggio",
+      "direzione_principale": "andata",
+      "raccolta_da": "15:30",
+      "raccolta_a": "19:00",
+      "preferita_da": "16:00",
+      "preferita_a": "18:30"
+     },
+     {
       "nome": "Pomeriggio",
       "direzione_principale": "ritorno",
       "raccolta_da": "15:30",
@@ -13174,6 +13683,22 @@
       "preferita_a": "10:00"
      },
      {
+      "nome": "Mattina",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "07:30",
+      "raccolta_a": "10:30",
+      "preferita_da": "08:00",
+      "preferita_a": "10:00"
+     },
+     {
+      "nome": "Pomeriggio",
+      "direzione_principale": "andata",
+      "raccolta_da": "15:30",
+      "raccolta_a": "19:00",
+      "preferita_da": "16:00",
+      "preferita_a": "18:30"
+     },
+     {
       "nome": "Pomeriggio",
       "direzione_principale": "ritorno",
       "raccolta_da": "15:30",
@@ -13737,6 +14262,22 @@
       "raccolta_a": "10:30",
       "preferita_da": "08:00",
       "preferita_a": "10:00"
+     },
+     {
+      "nome": "Mattina",
+      "direzione_principale": "ritorno",
+      "raccolta_da": "07:30",
+      "raccolta_a": "10:30",
+      "preferita_da": "08:00",
+      "preferita_a": "10:00"
+     },
+     {
+      "nome": "Pomeriggio",
+      "direzione_principale": "andata",
+      "raccolta_da": "15:30",
+      "raccolta_a": "19:00",
+      "preferita_da": "16:00",
+      "preferita_a": "18:30"
      },
      {
       "nome": "Pomeriggio",
