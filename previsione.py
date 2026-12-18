@@ -34,7 +34,8 @@ CAMPI_ARCHIVIO = ["creata_il", "data", "slot", "direzione", "previsto", "basso",
 GIORNI_IT = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
 MESI_IT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
 SETTIMANE_STORICO = 10        # si usano solo le ultime N settimane
-PESO_MEZZO = 4                # con 4 giorni di storico sullo stesso orario, storico e TomTom pesano uguale
+PESO_MEZZO = 1                # con 1 giorno di storico sullo stesso orario, storico e TomTom pesano uguale
+POOL = True        # usa anche gli altri feriali quando lo storico dello stesso giorno è scarso
 ATTENUAZIONE_MIN = 60         # dopo 60 minuti l'anomalia di adesso conta circa un terzo
 GIORNI_PRECISIONE = 15
 
@@ -140,6 +141,12 @@ def fattore_correzione(storico, direzione):
     return min(1.5, max(0.7, statistics.median(rapporti)))
 
 
+def banda(g: date, slot: str) -> str:
+    if not giorno_lavorativo(g):
+        return "festivo"
+    return "mattina" if hhmm_a_minuti(slot) < 12 * 60 else "pomeriggio"
+
+
 def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fattori):
     in_vacanza = vacanza_scolastica(giorno) is not None
     if giorno.weekday() < 5 and festivo(giorno):
@@ -149,6 +156,12 @@ def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fatto
     else:
         simili = [r for r in storico if r["direzione"] == direzione and not r["festivo"]
                   and int(r["giorno_settimana"]) == giorno.weekday() and r["slot"] == slot]
+        if POOL and len({r["data"] for r in simili}) < 3 and giorno_lavorativo(giorno):
+            # poco storico per quel giorno della settimana: si usano anche gli altri feriali
+            # allo stesso orario (contano la metà nel calcolo del peso)
+            simili += [r for r in storico if r["direzione"] == direzione and not r["festivo"]
+                       and int(r["giorno_settimana"]) < 5 and int(r["giorno_settimana"]) != giorno.weekday()
+                       and r["slot"] == slot]
     senza_incidenti = [r for r in simili if not contesto.con_incidente(r)]
     if senza_incidenti:   # se c'è solo quello, meglio un dato con incidente che nessun dato (pesa poco: n=1)
         simili = senza_incidenti
@@ -159,11 +172,12 @@ def prevedi_base(giorno: date, slot: str, direzione: str, storico, tomtom, fatto
     if len(stesso_regime) >= 3 or not in_vacanza:
         simili = stesso_regime
     valori = [num(r["durata_min"]) for r in simili]
-    n = len({r["data"] for r in simili})
+    stesso_giorno = {r["data"] for r in simili if int(r["giorno_settimana"]) == giorno.weekday()}
+    n = len(stesso_giorno) + 0.5 * len({r["data"] for r in simili} - stesso_giorno)
 
     t = tomtom.get((giorno.isoformat(), slot, direzione))
     t_puro = round(float(t), 1) if t else None          # TomTom da solo, per il confronto
-    t_corr = round(float(t) * fattori[direzione], 1) if t else None
+    t_corr = round(float(t) * fattori.get((direzione, banda(giorno, slot)), 1.0), 1) if t else None
     storico_med = round(statistics.median(valori), 1) if valori else None
 
     if storico_med is None and t_corr is None:
@@ -337,6 +351,9 @@ def precisione(rilevamenti, adesso):
     }
 
 
+fattore_correzione_live = {}
+
+
 def stato_attuale(fattori, adesso):
     if not FILE_ADESSO.exists():
         return None
@@ -345,7 +362,7 @@ def stato_attuale(fattori, adesso):
     out = {"timestamp": a["timestamp"], "eta_min": round((adesso - quando).total_seconds() / 60),
            "pioggia_mm": a.get("pioggia_mm"), "direzioni": {}}
     for d, info in a.get("direzioni", {}).items():
-        solito = round(info["tipico_min"] * fattori.get(d, 1.0), 1)
+        solito = round(info["tipico_min"] * fattore_correzione_live.get(d, 1.0), 1)
         out["direzioni"][d] = {"durata_min": info["durata_min"], "solito_min": solito,
                                "senza_traffico_min": info["senza_traffico_min"],
                                "differenza_min": round(info["durata_min"] - solito, 1),
@@ -392,7 +409,9 @@ def main() -> None:
     tutti = leggi_csv(FILE_RILEVAMENTI)
     storico = [r for r in tutti if r["data"] >= limite]   # festivi compresi: servono per weekend e festivi
     tomtom = {(r["data"], r["slot"], r["direzione"]): r["tomtom_min"] for r in leggi_csv(FILE_TOMTOM)}
-    fattori = {d: fattore_correzione(storico, d) for d in DIREZIONI}
+    global fattore_correzione_live
+    fattore_correzione_live = {d: fattore_correzione(storico, d) for d in DIREZIONI}
+    fattori = {(d, b): fattore_correzione_live[d] for d in DIREZIONI for b in ("mattina", "pomeriggio", "festivo")}
     effetti = contesto.impara(storico)
     meteo_prev = meteo()
 
@@ -454,7 +473,7 @@ def main() -> None:
             "rilevamenti": len(tutti),
             "giorni_raccolti": len({r["data"] for r in tutti}),
             "primo_giorno": min((r["data"] for r in tutti), default=None),
-            "fattori_correzione": fattori,
+            "fattori_correzione": {f"{d}-{b}": v for (d, b), v in fattori.items()},
             "effetti": [
                 {"nome": "Pioggia", **effetti["pioggia"], "aumento_pct": round(effetti["pioggia"]["aumento"] * 100)},
                 {"nome": "Rientro dopo feste e vacanze", **effetti["rientro"], "aumento_pct": round(effetti["rientro"]["aumento"] * 100)},
