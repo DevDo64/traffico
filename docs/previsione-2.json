@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-18T19:02+01:00",
+ "generato_il": "2026-12-18T19:03+01:00",
  "partenza": "Punto 3",
  "arrivo": "Punto 4",
  "fasce": [
@@ -11375,24 +11375,24 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-18T19:00:07+01:00",
-  "eta_min": 2,
+  "timestamp": "2026-12-18T19:03:31+01:00",
+  "eta_min": 0,
   "pioggia_mm": 0.08,
   "direzioni": {
    "andata": {
-    "durata_min": 37.8,
-    "solito_min": 34.6,
+    "durata_min": 40.1,
+    "solito_min": 34.3,
     "senza_traffico_min": 22.6,
-    "differenza_min": 3.2,
+    "differenza_min": 5.8,
     "incidenti": [],
-    "code": 14,
-    "tipico_min": 33.8
+    "code": 17,
+    "tipico_min": 33.5
    },
    "ritorno": {
-    "durata_min": 24.9,
-    "solito_min": 24.9,
+    "durata_min": 22.9,
+    "solito_min": 24.7,
     "senza_traffico_min": 19.4,
-    "differenza_min": 0.0,
+    "differenza_min": -1.8,
     "incidenti": [
      {
       "rilevante": true,
@@ -11406,8 +11406,8 @@
       "lunghezza_km": 2.6
      }
     ],
-    "code": 27,
-    "tipico_min": 24.3
+    "code": 24,
+    "tipico_min": 24.1
    }
   }
  },

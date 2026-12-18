@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-18T19:02+01:00",
+ "generato_il": "2026-12-18T19:03+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -12821,39 +12821,27 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-18T19:00:05+01:00",
-  "eta_min": 2,
+  "timestamp": "2026-12-18T19:03:30+01:00",
+  "eta_min": 0,
   "pioggia_mm": 0.08,
   "direzioni": {
    "andata": {
     "durata_min": 25.1,
-    "solito_min": 24.3,
+    "solito_min": 24.2,
     "senza_traffico_min": 17.8,
-    "differenza_min": 0.8,
+    "differenza_min": 0.9,
     "incidenti": [],
-    "code": 22,
-    "tipico_min": 22.7
+    "code": 19,
+    "tipico_min": 22.6
    },
    "ritorno": {
-    "durata_min": 40.8,
-    "solito_min": 30.9,
-    "senza_traffico_min": 17.9,
-    "differenza_min": 9.9,
-    "incidenti": [
-     {
-      "rilevante": true,
-      "categoria": "Veicolo in panne",
-      "gravita": 0,
-      "descrizione": "Veicolo in avaria",
-      "da": "",
-      "a": "",
-      "strade": "",
-      "ritardo_min": 0.0,
-      "lunghezza_km": 2.6
-     }
-    ],
-    "code": 23,
-    "tipico_min": 29.4
+    "durata_min": 40.0,
+    "solito_min": 41.4,
+    "senza_traffico_min": 26.6,
+    "differenza_min": -1.4,
+    "incidenti": [],
+    "code": 17,
+    "tipico_min": 39.4
    }
   }
  },
