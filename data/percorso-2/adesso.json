@@ -1,25 +1,58 @@
 {
- "timestamp": "2026-12-19T16:30:08+01:00",
- "slot": "16:30",
+ "timestamp": "2026-12-19T16:45:07+01:00",
+ "slot": "16:45",
  "pioggia_mm": 0.28,
  "direzioni": {
   "andata": {
-   "durata_min": 24.1,
+   "durata_min": 24.6,
    "senza_traffico_min": 21.4,
-   "tipico_min": 23.4,
+   "tipico_min": 23.7,
    "ritardo_min": 0.0,
    "distanza_km": 24.1,
    "incidenti": [
     {
      "rilevante": false,
      "categoria": "Coda",
-     "gravita": 2,
-     "descrizione": "Code",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 0.9,
-     "lunghezza_km": 0.4
+     "ritardo_min": 1.0,
+     "lunghezza_km": 0.8
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.6,
+     "lunghezza_km": 0.9
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico intenso",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.5,
+     "lunghezza_km": 1.8
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.4,
+     "lunghezza_km": 0.6
     },
     {
      "rilevante": false,
@@ -79,9 +112,9 @@
    ]
   },
   "ritorno": {
-   "durata_min": 21.7,
+   "durata_min": 22.2,
    "senza_traffico_min": 20.1,
-   "tipico_min": 22.0,
+   "tipico_min": 22.2,
    "ritardo_min": 0.0,
    "distanza_km": 22.4,
    "incidenti": [
@@ -93,8 +126,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 0.9,
-     "lunghezza_km": 0.4
+     "ritardo_min": 6.8,
+     "lunghezza_km": 2.1
     },
     {
      "rilevante": false,
