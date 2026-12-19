@@ -1,12 +1,12 @@
 {
- "timestamp": "2026-12-19T18:30:09+01:00",
- "slot": "18:30",
+ "timestamp": "2026-12-19T18:45:08+01:00",
+ "slot": "18:45",
  "pioggia_mm": 0.03,
  "direzioni": {
   "andata": {
-   "durata_min": 25.4,
+   "durata_min": 25.5,
    "senza_traffico_min": 21.4,
-   "tipico_min": 25.2,
+   "tipico_min": 25.4,
    "ritardo_min": 0.0,
    "distanza_km": 24.1,
    "incidenti": [
@@ -18,8 +18,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 5.2,
-     "lunghezza_km": 0.4
+     "ritardo_min": 5.7,
+     "lunghezza_km": 0.8
     },
     {
      "rilevante": false,
@@ -29,8 +29,30 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 3.2,
-     "lunghezza_km": 0.4
+     "ritardo_min": 3.4,
+     "lunghezza_km": 0.1
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 2,
+     "descrizione": "Code",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.2,
+     "lunghezza_km": 0.7
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.5,
+     "lunghezza_km": 0.7
     },
     {
      "rilevante": false,
@@ -90,9 +112,9 @@
    ]
   },
   "ritorno": {
-   "durata_min": 22.0,
+   "durata_min": 21.9,
    "senza_traffico_min": 19.4,
-   "tipico_min": 22.0,
+   "tipico_min": 22.1,
    "ritardo_min": 0.0,
    "distanza_km": 23.7,
    "incidenti": [
@@ -104,8 +126,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 5.2,
-     "lunghezza_km": 0.4
+     "ritardo_min": 5.7,
+     "lunghezza_km": 0.8
     },
     {
      "rilevante": false,
@@ -115,8 +137,30 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 3.2,
-     "lunghezza_km": 0.4
+     "ritardo_min": 3.4,
+     "lunghezza_km": 0.1
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 2,
+     "descrizione": "Code",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.2,
+     "lunghezza_km": 0.7
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 1,
+     "descrizione": "Traffico rallentato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.5,
+     "lunghezza_km": 0.7
     },
     {
      "rilevante": false,
