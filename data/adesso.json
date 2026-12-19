@@ -1,13 +1,13 @@
 {
- "timestamp": "2026-12-19T16:45:05+01:00",
- "slot": "16:45",
+ "timestamp": "2026-12-19T17:00:05+01:00",
+ "slot": "17:00",
  "pioggia_mm": 0.28,
  "direzioni": {
   "andata": {
-   "durata_min": 18.0,
+   "durata_min": 17.9,
    "senza_traffico_min": 15.6,
-   "tipico_min": 17.9,
-   "ritardo_min": 0.2,
+   "tipico_min": 18.0,
+   "ritardo_min": 0.0,
    "distanza_km": 15.1,
    "incidenti": [
     {
@@ -18,30 +18,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 1.0,
-     "lunghezza_km": 0.8
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico intenso",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.5,
-     "lunghezza_km": 1.8
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.4,
-     "lunghezza_km": 0.6
+     "ritardo_min": 2.0,
+     "lunghezza_km": 1.1
     },
     {
      "rilevante": false,
@@ -90,10 +68,10 @@
    ]
   },
   "ritorno": {
-   "durata_min": 19.2,
+   "durata_min": 19.7,
    "senza_traffico_min": 16.3,
-   "tipico_min": 18.4,
-   "ritardo_min": 1.0,
+   "tipico_min": 18.7,
+   "ritardo_min": 1.4,
    "distanza_km": 16.2,
    "incidenti": [
     {
@@ -104,30 +82,8 @@
      "da": "",
      "a": "",
      "strade": "",
-     "ritardo_min": 1.0,
-     "lunghezza_km": 0.8
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico intenso",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.5,
-     "lunghezza_km": 1.8
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 1,
-     "descrizione": "Traffico rallentato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.4,
-     "lunghezza_km": 0.6
+     "ritardo_min": 2.0,
+     "lunghezza_km": 1.1
     },
     {
      "rilevante": false,
