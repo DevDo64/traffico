@@ -1,26 +1,15 @@
 {
- "timestamp": "2026-12-20T15:00:08+01:00",
- "slot": "15:00",
- "pioggia_mm": 0.45,
+ "timestamp": "2026-12-20T15:15:07+01:00",
+ "slot": "15:15",
+ "pioggia_mm": 0.48,
  "direzioni": {
   "andata": {
-   "durata_min": 22.1,
+   "durata_min": 21.7,
    "senza_traffico_min": 21.2,
    "tipico_min": 22.4,
    "ritardo_min": 0.0,
    "distanza_km": 23.9,
    "incidenti": [
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 4.4,
-     "lunghezza_km": 0.1
-    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -68,23 +57,12 @@
    ]
   },
   "ritorno": {
-   "durata_min": 19.9,
-   "senza_traffico_min": 19.4,
-   "tipico_min": 20.0,
+   "durata_min": 19.8,
+   "senza_traffico_min": 20.1,
+   "tipico_min": 20.6,
    "ritardo_min": 0.0,
-   "distanza_km": 23.7,
+   "distanza_km": 22.4,
    "incidenti": [
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 4.4,
-     "lunghezza_km": 0.1
-    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -116,7 +94,18 @@
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 0.0
+     "lunghezza_km": 0.2
+    },
+    {
+     "rilevante": false,
+     "categoria": "Lavori in corso",
+     "gravita": 0,
+     "descrizione": "Lavori in corso",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.1
     },
     {
      "rilevante": false,
@@ -131,25 +120,25 @@
     },
     {
      "rilevante": false,
-     "categoria": "Vento",
-     "gravita": 0,
-     "descrizione": "Vento forte",
+     "categoria": "Strada chiusa",
+     "gravita": 4,
+     "descrizione": "Chiuso",
      "da": "",
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 9.9
+     "lunghezza_km": 0.2
     },
     {
      "rilevante": false,
-     "categoria": "Vento",
-     "gravita": 0,
-     "descrizione": "Vento forte",
+     "categoria": "Strada chiusa",
+     "gravita": 4,
+     "descrizione": "Chiuso",
      "da": "",
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 9.8
+     "lunghezza_km": 0.0
     }
    ]
   }

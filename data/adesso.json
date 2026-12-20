@@ -1,10 +1,10 @@
 {
- "timestamp": "2026-12-20T15:00:06+01:00",
- "slot": "15:00",
- "pioggia_mm": 0.45,
+ "timestamp": "2026-12-20T15:15:05+01:00",
+ "slot": "15:15",
+ "pioggia_mm": 0.48,
  "direzioni": {
   "andata": {
-   "durata_min": 16.9,
+   "durata_min": 15.9,
    "senza_traffico_min": 15.6,
    "tipico_min": 16.7,
    "ritardo_min": 0.0,
@@ -57,7 +57,7 @@
    ]
   },
   "ritorno": {
-   "durata_min": 17.5,
+   "durata_min": 16.7,
    "senza_traffico_min": 16.3,
    "tipico_min": 17.6,
    "ritardo_min": 0.0,
