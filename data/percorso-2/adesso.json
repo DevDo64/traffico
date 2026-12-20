@@ -1,50 +1,17 @@
 {
- "timestamp": "2026-12-19T21:01:36+01:00",
- "slot": "21:00",
- "pioggia_mm": 0.05,
+ "timestamp": "2026-12-20T08:00:06+01:00",
+ "slot": "08:00",
+ "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 24.1,
-   "senza_traffico_min": 21.4,
-   "tipico_min": 23.0,
-   "ritardo_min": 1.8,
-   "distanza_km": 24.1,
+   "durata_min": 21.5,
+   "senza_traffico_min": 21.2,
+   "tipico_min": 22.4,
+   "ritardo_min": 0.0,
+   "distanza_km": 23.9,
    "incidenti": [
     {
      "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 2,
-     "descrizione": "Code",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 4.0,
-     "lunghezza_km": 0.5
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 2.6,
-     "lunghezza_km": 0.5
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 2,
-     "descrizione": "Code",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 2.0,
-     "lunghezza_km": 1.2
-    },
-    {
-     "rilevante": false,
      "categoria": "Lavori in corso",
      "gravita": 0,
      "descrizione": "Lavori in corso",
@@ -52,29 +19,7 @@
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 0.1
-    },
-    {
-     "rilevante": false,
-     "categoria": "Lavori in corso",
-     "gravita": 0,
-     "descrizione": "Lavori in corso",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 0.1
-    },
-    {
-     "rilevante": false,
-     "categoria": "Incidente",
-     "gravita": 0,
-     "descrizione": "Incidente",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 2.6
+     "lunghezza_km": 0.2
     },
     {
      "rilevante": false,
@@ -108,83 +53,17 @@
      "strade": "",
      "ritardo_min": 0.0,
      "lunghezza_km": 0.0
-    },
-    {
-     "rilevante": false,
-     "categoria": "Veicolo in panne",
-     "gravita": 0,
-     "descrizione": "Veicolo in avaria",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 3.2
     }
    ]
   },
   "ritorno": {
-   "durata_min": 20.2,
+   "durata_min": 19.3,
    "senza_traffico_min": 19.4,
-   "tipico_min": 20.3,
+   "tipico_min": 20.0,
    "ritardo_min": 0.0,
    "distanza_km": 23.7,
    "incidenti": [
     {
-     "rilevante": true,
-     "categoria": "Incidente",
-     "gravita": 0,
-     "descrizione": "Incidente",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 2.6
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 2,
-     "descrizione": "Code",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 4.0,
-     "lunghezza_km": 0.5
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 2.6,
-     "lunghezza_km": 0.5
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 3,
-     "descrizione": "Traffico bloccato",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 2.0,
-     "lunghezza_km": 0.4
-    },
-    {
-     "rilevante": false,
-     "categoria": "Coda",
-     "gravita": 2,
-     "descrizione": "Code",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 2.0,
-     "lunghezza_km": 1.2
-    },
-    {
      "rilevante": false,
      "categoria": "Lavori in corso",
      "gravita": 0,
@@ -193,7 +72,7 @@
      "a": "",
      "strade": "",
      "ritardo_min": 0.0,
-     "lunghezza_km": 0.1
+     "lunghezza_km": 0.2
     },
     {
      "rilevante": false,
@@ -227,17 +106,6 @@
      "strade": "",
      "ritardo_min": 0.0,
      "lunghezza_km": 0.0
-    },
-    {
-     "rilevante": false,
-     "categoria": "Veicolo in panne",
-     "gravita": 0,
-     "descrizione": "Veicolo in avaria",
-     "da": "",
-     "a": "",
-     "strade": "",
-     "ritardo_min": 0.0,
-     "lunghezza_km": 3.2
     }
    ]
   }
