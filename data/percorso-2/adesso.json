@@ -1,15 +1,26 @@
 {
- "timestamp": "2026-12-20T08:45:06+01:00",
- "slot": "08:45",
+ "timestamp": "2026-12-20T09:00:06+01:00",
+ "slot": "09:00",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
    "durata_min": 21.9,
-   "senza_traffico_min": 21.2,
-   "tipico_min": 22.9,
+   "senza_traffico_min": 21.4,
+   "tipico_min": 23.0,
    "ritardo_min": 0.0,
-   "distanza_km": 23.9,
+   "distanza_km": 24.1,
    "incidenti": [
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 2,
+     "descrizione": "Code",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 1.7,
+     "lunghezza_km": 0.5
+    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -20,6 +31,17 @@
      "strade": "",
      "ritardo_min": 0.0,
      "lunghezza_km": 0.2
+    },
+    {
+     "rilevante": false,
+     "categoria": "Strada chiusa",
+     "gravita": 4,
+     "descrizione": "Chiuso",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.6
     },
     {
      "rilevante": false,
@@ -54,6 +76,17 @@
    "incidenti": [
     {
      "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 2,
+     "descrizione": "Code",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 1.7,
+     "lunghezza_km": 0.5
+    },
+    {
+     "rilevante": false,
      "categoria": "Lavori in corso",
      "gravita": 0,
      "descrizione": "Lavori in corso",
@@ -62,6 +95,17 @@
      "strade": "",
      "ritardo_min": 0.0,
      "lunghezza_km": 0.2
+    },
+    {
+     "rilevante": false,
+     "categoria": "Strada chiusa",
+     "gravita": 4,
+     "descrizione": "Chiuso",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.6
     },
     {
      "rilevante": false,
