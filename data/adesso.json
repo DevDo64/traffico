@@ -1,15 +1,48 @@
 {
- "timestamp": "2026-12-20T08:15:05+01:00",
- "slot": "08:15",
+ "timestamp": "2026-12-20T08:30:05+01:00",
+ "slot": "08:30",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 15.9,
+   "durata_min": 16.2,
    "senza_traffico_min": 15.6,
-   "tipico_min": 16.7,
+   "tipico_min": 16.8,
    "ritardo_min": 0.0,
    "distanza_km": 15.1,
    "incidenti": [
+    {
+     "rilevante": true,
+     "categoria": "Veicolo in panne",
+     "gravita": 0,
+     "descrizione": "Veicolo in avaria",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
+    },
+    {
+     "rilevante": true,
+     "categoria": "Veicolo in panne",
+     "gravita": 0,
+     "descrizione": "Veicolo in avaria",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.5,
+     "lunghezza_km": 0.4
+    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
@@ -46,12 +79,45 @@
    ]
   },
   "ritorno": {
-   "durata_min": 16.8,
+   "durata_min": 16.9,
    "senza_traffico_min": 16.3,
-   "tipico_min": 17.6,
+   "tipico_min": 17.9,
    "ritardo_min": 0.0,
    "distanza_km": 16.2,
    "incidenti": [
+    {
+     "rilevante": true,
+     "categoria": "Veicolo in panne",
+     "gravita": 0,
+     "descrizione": "Veicolo in avaria",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
+    },
+    {
+     "rilevante": true,
+     "categoria": "Veicolo in panne",
+     "gravita": 0,
+     "descrizione": "Veicolo in avaria",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 0.0,
+     "lunghezza_km": 0.0
+    },
+    {
+     "rilevante": false,
+     "categoria": "Coda",
+     "gravita": 3,
+     "descrizione": "Traffico bloccato",
+     "da": "",
+     "a": "",
+     "strade": "",
+     "ritardo_min": 2.5,
+     "lunghezza_km": 0.4
+    },
     {
      "rilevante": false,
      "categoria": "Lavori in corso",
