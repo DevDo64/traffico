@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-21T10:15+01:00",
+ "generato_il": "2026-12-21T10:30+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -273,18 +273,16 @@
      },
      {
       "slot": "10:30",
-      "previsto": 27.3,
-      "basso": 21.3,
-      "alto": 33.2,
+      "previsto": 23.5,
+      "basso": 20.0,
+      "alto": 27.1,
       "tomtom": 21.5,
       "tomtom_puro": 20.4,
       "storico": 24.1,
       "n": 3.5,
       "peso_storico": 0.78,
       "pioggia_mm": 0.0,
-      "note": [
-       "corretto col traffico di adesso (incidente in corso)"
-      ],
+      "note": [],
       "direzione": "andata"
      },
      {
@@ -719,18 +717,16 @@
      },
      {
       "slot": "10:30",
-      "previsto": 24.2,
-      "basso": 19.4,
-      "alto": 28.9,
+      "previsto": 21.9,
+      "basso": 18.6,
+      "alto": 25.2,
       "tomtom": 22.0,
       "tomtom_puro": 20.9,
       "storico": 21.9,
       "n": 3.5,
       "peso_storico": 0.78,
       "pioggia_mm": 0.0,
-      "note": [
-       "corretto col traffico di adesso (incidente in corso)"
-      ],
+      "note": [],
       "direzione": "ritorno"
      },
      {
@@ -10023,16 +10019,27 @@
  "festivi_esclusi": [],
  "chiusure_tangenziale": [],
  "adesso": {
-  "timestamp": "2026-12-21T10:15:05+01:00",
+  "timestamp": "2026-12-21T10:30:06+01:00",
   "eta_min": 0,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
-    "durata_min": 29.5,
-    "solito_min": 23.4,
+    "durata_min": 28.9,
+    "solito_min": 23.3,
     "senza_traffico_min": 18.2,
-    "differenza_min": 6.1,
+    "differenza_min": 5.6,
     "incidenti": [
+     {
+      "rilevante": true,
+      "categoria": "Veicolo in panne",
+      "gravita": 0,
+      "descrizione": "Veicolo in avaria",
+      "da": "",
+      "a": "",
+      "strade": "",
+      "ritardo_min": 0.0,
+      "lunghezza_km": 0.0
+     },
      {
       "rilevante": true,
       "categoria": "Veicolo in panne",
@@ -10045,14 +10052,14 @@
       "lunghezza_km": 2.6
      }
     ],
-    "code": 21,
-    "tipico_min": 22.2
+    "code": 19,
+    "tipico_min": 22.1
    },
    "ritorno": {
-    "durata_min": 27.4,
-    "solito_min": 24.2,
+    "durata_min": 26.0,
+    "solito_min": 24.1,
     "senza_traffico_min": 17.5,
-    "differenza_min": 3.2,
+    "differenza_min": 1.9,
     "incidenti": [
      {
       "rilevante": true,
@@ -10066,8 +10073,8 @@
       "lunghezza_km": 2.6
      }
     ],
-    "code": 18,
-    "tipico_min": 23.0
+    "code": 16,
+    "tipico_min": 22.9
    }
   }
  },
@@ -10080,7 +10087,7 @@
    "giorni": 13
   },
   "giorni": 13,
-  "esclusi_per_incidenti": 114,
+  "esclusi_per_incidenti": 116,
   "errore_medio_min": 4.2,
   "nella_forchetta_pct": 68,
   "scarto_medio_min": 1.6,
@@ -10246,6 +10253,16 @@
       "incidente": true
      },
      {
+      "slot": "10:30",
+      "direzione": "andata",
+      "previsto": 23.4,
+      "basso": 19.9,
+      "alto": 26.9,
+      "reale": 28.9,
+      "tomtom": 20.4,
+      "incidente": true
+     },
+     {
       "slot": "07:30",
       "direzione": "ritorno",
       "previsto": 33.2,
@@ -10363,6 +10380,16 @@
       "alto": 25.1,
       "reale": 27.4,
       "tomtom": 21.1,
+      "incidente": true
+     },
+     {
+      "slot": "10:30",
+      "direzione": "ritorno",
+      "previsto": 21.9,
+      "basso": 18.6,
+      "alto": 25.1,
+      "reale": 26.0,
+      "tomtom": 20.9,
       "incidente": true
      }
     ]
@@ -17455,7 +17482,7 @@
   ]
  },
  "stato": {
-  "rilevamenti": 852,
+  "rilevamenti": 854,
   "giorni_raccolti": 13,
   "primo_giorno": "2026-12-09",
   "fattori_correzione": {
@@ -17510,6 +17537,22 @@
   "giorni_pioggia": 2
  },
  "ultimi": [
+  {
+   "timestamp": "2026-12-21T10:30:06+01:00",
+   "slot": "10:30",
+   "direzione": "andata",
+   "durata_min": "28.9",
+   "senza_traffico_min": "18.2",
+   "pioggia_mm": "0.0"
+  },
+  {
+   "timestamp": "2026-12-21T10:30:06+01:00",
+   "slot": "10:30",
+   "direzione": "ritorno",
+   "durata_min": "26.0",
+   "senza_traffico_min": "17.5",
+   "pioggia_mm": "0.0"
+  },
   {
    "timestamp": "2026-12-21T10:15:05+01:00",
    "slot": "10:15",
@@ -17589,22 +17632,6 @@
    "durata_min": "33.1",
    "senza_traffico_min": "16.3",
    "pioggia_mm": "0.0"
-  },
-  {
-   "timestamp": "2026-12-21T09:00:05+01:00",
-   "slot": "09:00",
-   "direzione": "andata",
-   "durata_min": "39.0",
-   "senza_traffico_min": "15.6",
-   "pioggia_mm": "0.13"
-  },
-  {
-   "timestamp": "2026-12-21T09:00:05+01:00",
-   "slot": "09:00",
-   "direzione": "ritorno",
-   "durata_min": "35.3",
-   "senza_traffico_min": "16.3",
-   "pioggia_mm": "0.13"
   }
  ]
 }
