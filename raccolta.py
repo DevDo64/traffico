@@ -10,7 +10,7 @@ import csv
 import json
 import sys
 
-from comune import (PERCORSO_ID, percorso_configurato, CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
+from comune import (giorno_lavorativo, scarica_incidenti, PERCORSO_ID, percorso_configurato, CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
                     incidenti_sul_percorso, ora_locale, percorso, pioggia_adesso, slot_piu_vicino,
                     vacanza_scolastica)
 
@@ -65,14 +65,19 @@ def main() -> None:
     punti = estremi()
     righe, stato_adesso = [], {"timestamp": adesso.isoformat(timespec="seconds"), "slot": slot,
                                "pioggia_mm": pioggia, "direzioni": {}}
-    for direzione in DIREZIONI:
-        r = percorso(*punti[direzione], con_punti=True)
+    tempi = {d: percorso(*punti[d], con_punti=True) for d in DIREZIONI}
+    # incidenti: una sola richiesta per andata e ritorno, e solo nei giorni lavorativi
+    # (la quota gratuita TomTom per gli incidenti è di 2.500 richieste al mese)
+    dati_inc = None
+    if giorno_lavorativo(oggi) or CONFIG.get("incidenti_nel_weekend", False):
         try:
-            incidenti = incidenti_sul_percorso(r.pop("_punti"))
+            dati_inc = scarica_incidenti([p for d in DIREZIONI for p in tempi[d]["_punti"]])
         except Exception as e:   # gli incidenti sono un di più: se TomTom non risponde, si va avanti
             print(f"Incidenti non disponibili: {e}")
-            r.pop("_punti", None)
-            incidenti = None
+    for direzione in DIREZIONI:
+        r = tempi[direzione]
+        pts = r.pop("_punti")
+        incidenti = incidenti_sul_percorso(pts, dati=dati_inc) if dati_inc is not None else None
         if not CONFIG.get("mostra_strade_incidenti", False) and incidenti:
             for i in incidenti:   # repository pubblico: niente nomi di strade, salvo scelta esplicita
                 i["da"] = i["a"] = i["strade"] = ""

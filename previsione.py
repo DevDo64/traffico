@@ -80,8 +80,17 @@ def scarica_tomtom(giorni: list[date]) -> None:
     indice = {(r["data"], r["slot"], r["direzione"]): r for r in vecchie}
     punti = estremi()
     nuove = 0
-    for g in giorni:
+    # quota gratuita TomTom: 20.000 calcoli di percorso al mese per tutto (raccolta compresa).
+    # Le stime per i giorni futuri si scaricano una sola volta, ogni mezz'ora (i quarti d'ora
+    # intermedi si ricavano), solo per i prossimi giorni e con un tetto per esecuzione.
+    passo = CONFIG.get("passo_stime_tomtom_min", 30)
+    tetto = CONFIG.get("max_stime_tomtom_per_esecuzione", 150)
+    for g in giorni[:CONFIG.get("giorni_stime_tomtom", 3)]:
         for slot in slot_di_raccolta(g):
+            if hhmm_a_minuti(slot) % passo:
+                continue
+            if all((g.isoformat(), slot, d) in indice for d in DIREZIONI) or nuove >= tetto:
+                continue
             h, m = map(int, slot.split(":"))
             quando = datetime(g.year, g.month, g.day, h, m, tzinfo=TZ)
             if quando <= adesso + timedelta(minutes=2):
@@ -409,6 +418,14 @@ def main() -> None:
     tutti = leggi_csv(FILE_RILEVAMENTI)
     storico = [r for r in tutti if r["data"] >= limite]   # festivi compresi: servono per weekend e festivi
     tomtom = {(r["data"], r["slot"], r["direzione"]): r["tomtom_min"] for r in leggi_csv(FILE_TOMTOM)}
+    # quarti d'ora senza stima: media tra la mezz'ora prima e quella dopo
+    for (d, s, dr) in list(tomtom):
+        for delta in (15,):
+            m = hhmm_a_minuti(s) + delta
+            k = (d, f"{m // 60:02d}:{m % 60:02d}", dr)
+            dopo = tomtom.get((d, f"{(m + 15) // 60:02d}:{(m + 15) % 60:02d}", dr))
+            if k not in tomtom:
+                tomtom[k] = round((float(tomtom[(d, s, dr)]) + float(dopo)) / 2, 1) if dopo else tomtom[(d, s, dr)]
     global fattore_correzione_live
     fattore_correzione_live = {d: fattore_correzione(storico, d) for d in DIREZIONI}
     fattori = {(d, b): fattore_correzione_live[d] for d in DIREZIONI for b in ("mattina", "pomeriggio", "festivo")}

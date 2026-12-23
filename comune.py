@@ -243,17 +243,24 @@ def _distanza_m(a, b) -> float:
     return math.hypot(dx, dy)
 
 
-def incidenti_sul_percorso(punti: list, soglia_m: float = 80) -> list[dict]:
-    """Incidenti TomTom in corso che toccano la strada del percorso."""
-    if len(punti) < 2:
-        return []
+def scarica_incidenti(punti: list) -> dict:
+    """Una sola richiesta a TomTom per tutta la zona dei punti (andata e ritorno insieme):
+    la quota gratuita degli incidenti è piccola (2.500 richieste al mese)."""
     lats, lons = [p[0] for p in punti], [p[1] for p in punti]
     margine = 0.005
     bbox = f"{min(lons) - margine},{min(lats) - margine},{max(lons) + margine},{max(lats) + margine}"
     campi = "{incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,events{description},from,to,length,delay,roadNumbers}}}"
-    dati = _get(f"{BASE_URL}/traffic/services/5/incidentDetails",
+    return _get(f"{BASE_URL}/traffic/services/5/incidentDetails",
                 {"key": chiave_api(), "bbox": bbox, "fields": campi, "language": "it-IT",
                  "timeValidityFilter": "present"})
+
+
+def incidenti_sul_percorso(punti: list, soglia_m: float = 80, dati: dict | None = None) -> list[dict]:
+    """Incidenti TomTom in corso che toccano la strada del percorso."""
+    if len(punti) < 2:
+        return []
+    if dati is None:
+        dati = scarica_incidenti(punti)
     campione = punti[::3] if len(punti) > 600 else punti
     trovati = []
     for inc in dati.get("incidents", []):
