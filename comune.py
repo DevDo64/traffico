@@ -138,7 +138,9 @@ def _get(url: str, params: dict, tentativi: int = 3) -> dict:
             if r.status_code == 429 or r.status_code >= 500:
                 raise requests.HTTPError(f"HTTP {r.status_code}")
             if r.status_code == 403:
-                sys.exit("TomTom ha rifiutato la chiave (403): controlla TOMTOM_API_KEY.")
+                # il messaggio di TomTom dice il motivo (chiave non valida, limite giornaliero, servizio non abilitato...)
+                motivo = r.text[:300].replace(chiave_api(), "***")
+                sys.exit(f"TomTom ha rifiutato la richiesta (403): {motivo}")
             r.raise_for_status()
             return r.json()
         except (requests.RequestException, ValueError) as e:
