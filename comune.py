@@ -131,6 +131,28 @@ def chiave_api() -> str:
     return k
 
 
+class QuotaEsaurita(Exception):
+    """I crediti gratuiti TomTom del mese sono finiti: si riprende da soli al rinnovo."""
+
+
+FILE_STATO_TOMTOM = CARTELLA / "data" / "stato_tomtom.json"
+
+
+def segna_quota(esaurita: bool) -> None:
+    attuale = json.loads(FILE_STATO_TOMTOM.read_text(encoding="utf-8")) if FILE_STATO_TOMTOM.exists() else {}
+    if esaurita and not attuale.get("esaurita_dal"):
+        FILE_STATO_TOMTOM.parent.mkdir(exist_ok=True)
+        FILE_STATO_TOMTOM.write_text(json.dumps({"esaurita_dal": datetime.now(TZ).isoformat(timespec="minutes")}), encoding="utf-8")
+    elif not esaurita and attuale.get("esaurita_dal"):
+        FILE_STATO_TOMTOM.write_text("{}", encoding="utf-8")
+
+
+def quota_esaurita_dal() -> str | None:
+    if not FILE_STATO_TOMTOM.exists():
+        return None
+    return json.loads(FILE_STATO_TOMTOM.read_text(encoding="utf-8")).get("esaurita_dal")
+
+
 def _get(url: str, params: dict, tentativi: int = 3) -> dict:
     for i in range(tentativi):
         try:
@@ -140,6 +162,9 @@ def _get(url: str, params: dict, tentativi: int = 3) -> dict:
             if r.status_code == 403:
                 # il messaggio di TomTom dice il motivo (chiave non valida, limite giornaliero, servizio non abilitato...)
                 motivo = r.text[:300].replace(chiave_api(), "***")
+                if "InsufficientFunds" in motivo:
+                    segna_quota(True)
+                    raise QuotaEsaurita(motivo)
                 sys.exit(f"TomTom ha rifiutato la richiesta (403): {motivo}")
             r.raise_for_status()
             return r.json()

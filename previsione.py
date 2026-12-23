@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta
 
 import chiusure
 import contesto
-from comune import (FILE_PREVISIONE, PERCORSI, PERCORSO, PERCORSO_ID, percorso_configurato, fasce_del_giorno, tipo_giorno, CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
+from comune import (QuotaEsaurita, quota_esaurita_dal, FILE_PREVISIONE, PERCORSI, PERCORSO, PERCORSO_ID, percorso_configurato, fasce_del_giorno, tipo_giorno, CARTELLA, CONFIG, DATI, DIREZIONI, DOCS, SOGLIA_PIOGGIA_MM, TZ, estremi, evento_attivo,
                     festivo, giorno_lavorativo, hhmm_a_minuti, ora_locale, percorso, pioggia_prevista,
                     slot_di_raccolta, vacanza_scolastica)
 
@@ -412,7 +412,10 @@ def main() -> None:
     giorni = giorni_da_prevedere(adesso)
     scarica = "--scarica" in sys.argv
     if scarica:
-        scarica_tomtom(giorni)
+        try:
+            scarica_tomtom(giorni)
+        except QuotaEsaurita:
+            print("Crediti TomTom del mese esauriti: previsione calcolata solo con lo storico già raccolto.")
 
     limite = (adesso.date() - timedelta(weeks=SETTIMANE_STORICO)).isoformat()
     tutti = leggi_csv(FILE_RILEVAMENTI)
@@ -483,6 +486,7 @@ def main() -> None:
         "margine_centrale_min": CONFIG.get("margine_centrale_min", 30),
         "giorni": out_giorni,
         "festivi_esclusi": esclusi,
+        "quota_esaurita_dal": quota_esaurita_dal(),
         "chiusure_tangenziale": chiusure.leggi(),
         "adesso": stato_attuale(fattori, adesso),
         "precisione": precisione(tutti, adesso),

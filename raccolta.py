@@ -10,7 +10,7 @@ import csv
 import json
 import sys
 
-from comune import (giorno_lavorativo, scarica_incidenti, PERCORSO_ID, percorso_configurato, CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
+from comune import (QuotaEsaurita, segna_quota, giorno_lavorativo, scarica_incidenti, PERCORSO_ID, percorso_configurato, CONFIG, DATI, DIREZIONI, estremi, evento_attivo, festivo, giorno_lavorativo,
                     incidenti_sul_percorso, ora_locale, percorso, pioggia_adesso, slot_piu_vicino,
                     vacanza_scolastica)
 
@@ -118,4 +118,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+        segna_quota(False)
+    except QuotaEsaurita:
+        print("Crediti TomTom del mese esauriti: raccolta in pausa fino al rinnovo della quota.")

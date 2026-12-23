@@ -245,6 +245,7 @@ function intestazione() {
   const orari = [...new Map(DATI.fasce.map(f => [f.nome, `${f.raccolta_da}–${f.raccolta_a}`])).values()].join(' e ');
   $('dir').innerHTML = `<b>Andata</b> ${nomiDir.andata} · <b>Ritorno</b> ${nomiDir.ritorno}<br>Feriali ${orari} · Weekend e festivi 8–21`;
   const avvisi = [];
+  if (DATI.quota_esaurita_dal) avvisi.push(`Raccolta dei tempi reali in pausa dal ${new Date(DATI.quota_esaurita_dal).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}: i crediti gratuiti TomTom del mese sono finiti. Riprende da sola al rinnovo; intanto le previsioni usano lo storico già raccolto.`);
   if ((DATI.festivi_esclusi || []).length) avvisi.push('Festivi esclusi: ' + DATI.festivi_esclusi.join(' · '));
   $('avviso').innerHTML = avvisi.map(a => `<div class="warn">${a}</div>`).join('');
 }
