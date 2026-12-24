@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-24T08:00+01:00",
+ "generato_il": "2026-12-24T08:15+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -9758,7 +9758,7 @@
  "chiusure_tangenziale": [],
  "adesso": {
   "timestamp": "2026-12-22T15:45:06+01:00",
-  "eta_min": 2415,
+  "eta_min": 2430,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
