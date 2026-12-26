@@ -44,7 +44,10 @@
     {"data": "2026-12-16", "da": "18:00", "a": "19:00", "nome": "Napoli-Fiorentina (Coppa Italia, ore 21, Maradona)", "impatto_percento": 20},
     {"data": "2026-12-23", "da": "18:30", "a": "19:00", "nome": "Irama al Palapartenope (ore 21)", "impatto_percento": 10},
     {"data": "2026-12-28", "da": "18:30", "a": "19:00", "nome": "Rosario Miraggio al Palapartenope (ore 21)", "impatto_percento": 10},
+    {"data": "2027-01-04", "da": "18:30", "a": "19:00", "nome": "Concerto dell'Epifania alla Mostra d'Oltremare (ore 19)", "impatto_percento": 10},
     {"data": "2027-01-07", "da": "18:00", "a": "19:00", "nome": "Napoli-Cagliari (Serie A, ore 20:45, Maradona)", "impatto_percento": 15},
+    {"data": "2027-01-16", "da": "18:00", "a": "20:45", "nome": "Napoli-Fiorentina (Serie A, ore 20:45, Maradona)", "impatto_percento": 20},
+    {"data": "2027-01-16", "da": "20:45", "a": "21:00", "nome": "Fabiana e Bema al Palapartenope (ore 21)", "impatto_percento": 10},
     {"data": "2027-01-18", "da": "09:00", "a": "10:30", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-18", "da": "17:30", "a": "19:00", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-19", "da": "09:00", "a": "10:30", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
@@ -53,6 +56,9 @@
     {"data": "2027-01-20", "da": "17:30", "a": "19:00", "nome": "Tuttohotel alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-25", "da": "09:00", "a": "10:30", "nome": "Meet Italian Brands alla Mostra d'Oltremare", "impatto_percento": 10},
     {"data": "2027-01-26", "da": "09:00", "a": "10:30", "nome": "Meet Italian Brands alla Mostra d'Oltremare", "impatto_percento": 10},
-    {"data": "2027-01-27", "da": "18:00", "a": "19:00", "nome": "Napoli-Viking (Champions, ore 21, Maradona)", "impatto_percento": 15}
+    {"data": "2027-01-27", "da": "18:00", "a": "19:00", "nome": "Napoli-Viking (Champions, ore 21, Maradona)", "impatto_percento": 15},
+    {"data": "2027-01-30", "da": "19:00", "a": "21:00", "nome": "La musica delle leggende mondiali al Palapartenope (ore 21)", "impatto_percento": 10},
+    {"data": "2027-01-31", "da": "17:45", "a": "21:00", "nome": "Napoli-Inter (Serie A, Maradona, orario da confermare)", "impatto_percento": 20},
+    {"data": "2027-02-13", "da": "19:00", "a": "21:00", "nome": "Gianluca Capozzi al Palapartenope (ore 21)", "impatto_percento": 10}
   ]
 }
