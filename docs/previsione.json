@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-26T11:15+01:00",
+ "generato_il": "2026-12-26T11:30+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -6207,7 +6207,7 @@
       "storico": 25.2,
       "n": 4.5,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.4,
+      "pioggia_mm": 0.3,
       "note": [],
       "direzione": "andata"
      },
@@ -6221,7 +6221,7 @@
       "storico": 30.6,
       "n": 4.5,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.4,
+      "pioggia_mm": 0.3,
       "note": [],
       "direzione": "andata"
      },
@@ -6619,7 +6619,7 @@
       "storico": 31.6,
       "n": 4.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.4,
+      "pioggia_mm": 0.3,
       "note": [],
       "direzione": "ritorno"
      },
@@ -6633,7 +6633,7 @@
       "storico": 35.4,
       "n": 4.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.4,
+      "pioggia_mm": 0.3,
       "note": [],
       "direzione": "ritorno"
      },
@@ -12850,7 +12850,7 @@
  "chiusure_tangenziale": [],
  "adesso": {
   "timestamp": "2026-12-22T15:45:06+01:00",
-  "eta_min": 5490,
+  "eta_min": 5505,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
