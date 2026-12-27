@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-27T08:45+01:00",
+ "generato_il": "2026-12-27T09:00+01:00",
  "partenza": "Punto 1",
  "arrivo": "Punto 2",
  "fasce": [
@@ -7121,7 +7121,7 @@
     }
    ],
    "vacanza_scolastica": "Vacanze di Natale",
-   "pioggia_max_mm": 0.3,
+   "pioggia_max_mm": 0.4,
    "eventi": [],
    "direzioni": {
     "andata": [
@@ -7303,7 +7303,7 @@
       "storico": 25.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7317,7 +7317,7 @@
       "storico": 21.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7331,7 +7331,7 @@
       "storico": 21.4,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7345,7 +7345,7 @@
       "storico": 22.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7359,7 +7359,7 @@
       "storico": 22.8,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7373,7 +7373,7 @@
       "storico": 21.9,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7387,7 +7387,7 @@
       "storico": 22.5,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7401,7 +7401,7 @@
       "storico": 21.2,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7415,7 +7415,7 @@
       "storico": 22.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7429,7 +7429,7 @@
       "storico": 23.9,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7443,7 +7443,7 @@
       "storico": 24.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7457,7 +7457,7 @@
       "storico": 20.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7471,7 +7471,7 @@
       "storico": 19.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7485,7 +7485,7 @@
       "storico": 18.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7499,7 +7499,7 @@
       "storico": 17.5,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7513,7 +7513,7 @@
       "storico": 17.3,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7527,7 +7527,7 @@
       "storico": 17.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7541,7 +7541,7 @@
       "storico": 16.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7555,7 +7555,7 @@
       "storico": 16.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7569,7 +7569,7 @@
       "storico": 16.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7583,7 +7583,7 @@
       "storico": 16.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7597,7 +7597,7 @@
       "storico": 18.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7611,7 +7611,7 @@
       "storico": 17.3,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7625,7 +7625,7 @@
       "storico": 17.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -7807,7 +7807,7 @@
       "storico": 18.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -7821,7 +7821,7 @@
       "storico": 17.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -7835,7 +7835,7 @@
       "storico": 18.4,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -7849,7 +7849,7 @@
       "storico": 18.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      },
@@ -7863,7 +7863,7 @@
       "storico": 16.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "andata"
      }
@@ -8047,7 +8047,7 @@
       "storico": 19.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8061,7 +8061,7 @@
       "storico": 20.5,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8075,7 +8075,7 @@
       "storico": 20.5,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8089,7 +8089,7 @@
       "storico": 21.2,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8103,7 +8103,7 @@
       "storico": 20.3,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8117,7 +8117,7 @@
       "storico": 21.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8131,7 +8131,7 @@
       "storico": 22.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8145,7 +8145,7 @@
       "storico": 22.4,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8159,7 +8159,7 @@
       "storico": 22.9,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8173,7 +8173,7 @@
       "storico": 23.5,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8187,7 +8187,7 @@
       "storico": 24.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8201,7 +8201,7 @@
       "storico": 23.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8215,7 +8215,7 @@
       "storico": 23.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8229,7 +8229,7 @@
       "storico": 20.7,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8243,7 +8243,7 @@
       "storico": 17.5,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8257,7 +8257,7 @@
       "storico": 17.3,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8271,7 +8271,7 @@
       "storico": 17.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8285,7 +8285,7 @@
       "storico": 17.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8299,7 +8299,7 @@
       "storico": 17.4,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8313,7 +8313,7 @@
       "storico": 17.4,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8327,7 +8327,7 @@
       "storico": 17.5,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8341,7 +8341,7 @@
       "storico": 17.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8355,7 +8355,7 @@
       "storico": 18.6,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8369,7 +8369,7 @@
       "storico": 18.8,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.1,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8551,7 +8551,7 @@
       "storico": 21.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8565,7 +8565,7 @@
       "storico": 23.0,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8579,7 +8579,7 @@
       "storico": 22.9,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8593,7 +8593,7 @@
       "storico": 24.8,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -8607,7 +8607,7 @@
       "storico": 22.3,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      }
@@ -8641,7 +8641,7 @@
       "storico": 25.1,
       "n": 2.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.3,
+      "pioggia_mm": 0.0,
       "note": [],
       "direzione": "andata"
      },
@@ -8675,7 +8675,7 @@
       "storico": 24.8,
       "n": 1.0,
       "peso_storico": 1.0,
-      "pioggia_mm": 0.0,
+      "pioggia_mm": 0.4,
       "note": [],
       "direzione": "ritorno"
      },
@@ -11246,7 +11246,7 @@
  "chiusure_tangenziale": [],
  "adesso": {
   "timestamp": "2026-12-22T15:45:06+01:00",
-  "eta_min": 6780,
+  "eta_min": 6795,
   "pioggia_mm": 0.0,
   "direzioni": {
    "andata": {
