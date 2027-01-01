@@ -917,3 +917,5 @@ timestamp,data,giorno_settimana,slot,direzione,durata_min,senza_traffico_min,tip
 2027-01-01T13:45:06+01:00,2027-01-01,4,13:45,ritorno,19.1,16.9,22.1,0.0,16.2,Capodanno,Vacanze di Natale,0.0,,,,
 2027-01-01T14:00:06+01:00,2027-01-01,4,14:00,andata,16.4,14.7,18.4,0.0,14.3,Capodanno,Vacanze di Natale,0.0,,,,
 2027-01-01T14:00:06+01:00,2027-01-01,4,14:00,ritorno,19.0,16.9,22.2,0.0,16.2,Capodanno,Vacanze di Natale,0.0,,,,
+2027-01-01T14:15:06+01:00,2027-01-01,4,14:15,andata,16.2,14.7,18.5,0.0,14.3,Capodanno,Vacanze di Natale,0.0,,,,
+2027-01-01T14:15:06+01:00,2027-01-01,4,14:15,ritorno,18.8,16.9,22.4,0.0,16.2,Capodanno,Vacanze di Natale,0.0,,,,
