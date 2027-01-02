@@ -1,20 +1,20 @@
 {
- "timestamp": "2027-01-02T12:00:06+01:00",
- "slot": "12:00",
+ "timestamp": "2027-01-02T12:15:06+01:00",
+ "slot": "12:15",
  "pioggia_mm": 0.0,
  "direzioni": {
   "andata": {
-   "durata_min": 29.5,
-   "senza_traffico_min": 25.1,
-   "tipico_min": 30.1,
-   "ritardo_min": 0.8,
-   "distanza_km": 26.2,
+   "durata_min": 28.4,
+   "senza_traffico_min": 24.4,
+   "tipico_min": 29.4,
+   "ritardo_min": 0.0,
+   "distanza_km": 25.8,
    "incidenti": null
   },
   "ritorno": {
-   "durata_min": 28.4,
-   "senza_traffico_min": 24.6,
-   "tipico_min": 30.5,
+   "durata_min": 28.7,
+   "senza_traffico_min": 24.2,
+   "tipico_min": 30.0,
    "ritardo_min": 0.0,
    "distanza_km": 25.5,
    "incidenti": null
